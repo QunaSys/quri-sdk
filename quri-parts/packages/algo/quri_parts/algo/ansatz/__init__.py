@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Ansatz circuits (:mod:`quri_parts.algo.ansatz`)
+===================================================
+
+Parametric ansatz circuits for variational quantum algorithms.
+
+Key classes / functions (for quick orientation):
+
+- :class:`TwoLocal` -- generic two-local rotation+entanglement circuit
+- :class:`HardwareEfficient` -- hardware-efficient ansatz (Ry-Rz + CZ)
+- :class:`SymmetryPreserving` -- particle-number preserving ansatz
+- :func:`build_entangler_map` -- build qubit-pair maps for entanglement
+"""
+
 from .hardware_efficient import HardwareEfficient, HardwareEfficientReal
 from .symmetry_preserving import SymmetryPreserving, SymmetryPreservingReal
 from .two_local import (

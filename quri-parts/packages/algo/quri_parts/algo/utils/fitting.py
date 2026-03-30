@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Curve-fitting utilities (:mod:`quri_parts.algo.utils.fitting`)
+==================================================================
+
+Polynomial and exponential curve-fitting helpers used by the ZNE and
+CDR error-mitigation methods.
+
+Key classes / functions (for quick orientation):
+
+- :class:`FittedResult` -- dataclass holding fitted params and value
+- :func:`polynomial_fitting` -- polynomial least-squares fit
+- :func:`exp_fitting` -- exponential ansatz ``a + b exp(p(x))`` fit
+- :func:`exp_fitting_with_const` -- exponential fit with known offset
+"""
+
 from dataclasses import dataclass
 from typing import Sequence, cast
 

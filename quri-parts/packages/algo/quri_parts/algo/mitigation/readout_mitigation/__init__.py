@@ -8,6 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Readout mitigation (:mod:`quri_parts.algo.mitigation.readout_mitigation`)
+=============================================================================
+
+Re-exports from :mod:`~.readout_mitigation.readout_mitigation` for
+measurement-error mitigation via an inverse confusion matrix.
+"""
+
 from .readout_mitigation import (
     create_filter_matrix,
     create_readout_mitigation_concurrent_sampler,

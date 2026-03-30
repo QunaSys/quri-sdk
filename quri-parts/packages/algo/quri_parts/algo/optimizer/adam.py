@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Adam / AdaBelief optimizers (:mod:`quri_parts.algo.optimizer.adam`)
+======================================================================
+
+Adaptive-moment gradient-based optimizers for variational parameter
+tuning.
+
+Key classes (for quick orientation):
+
+- :class:`Adam` -- Adam optimizer (Kingma & Ba, 2014)
+- :class:`AdaBelief` -- AdaBelief variant (Zhuang et al., 2020)
+- :class:`OptimizerStateAdam` -- frozen state dataclass for Adam steps
+"""
+
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Callable, Optional
