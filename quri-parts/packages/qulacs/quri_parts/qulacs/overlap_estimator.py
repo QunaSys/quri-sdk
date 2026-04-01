@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Overlap estimators for Qulacs (:mod:`quri_parts.qulacs.overlap_estimator`)
+==============================================================================
+
+Estimators that compute magnitude-squared overlaps and weighted-sum overlaps
+between quantum states using Qulacs statevector simulation.
+
+Key functions:
+
+- :func:`create_qulacs_vector_overlap_estimator`
+- :func:`create_qulacs_vector_overlap_weighted_sum_estimator`
+- :func:`create_qulacs_vector_parametric_overlap_weighted_sum_estimator`
+"""
+
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, NamedTuple, Optional, Union, cast
 

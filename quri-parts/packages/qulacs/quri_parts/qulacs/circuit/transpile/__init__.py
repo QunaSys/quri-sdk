@@ -8,6 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qulacs circuit transpilation (:mod:`quri_parts.qulacs.circuit.transpile`)
+=============================================================================
+
+Transpilation passes that rewrite circuits into gate sets supported by
+Qulacs.
+
+Key functions:
+
+- :func:`transpile_ecr_gates` -- decompose ECR gates into native Qulacs gates
+"""
+
 from typing import Optional, cast
 
 from quri_parts.circuit import ImmutableQuantumCircuit, QuantumCircuit, gates

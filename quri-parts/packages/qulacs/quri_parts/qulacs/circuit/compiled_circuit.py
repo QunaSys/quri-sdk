@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Compiled Qulacs circuits (:mod:`quri_parts.qulacs.circuit.compiled_circuit`)
+================================================================================
+
+Pre-compiled circuit wrappers that cache the Qulacs circuit object in memory
+so repeated executions skip the conversion step.
+
+Key functions:
+
+- :func:`compile_circuit` -- compile a non-parametric circuit
+- :func:`compile_parametric_circuit` -- compile a parametric circuit
+"""
+
 from copy import copy
 from typing import Callable, Sequence, Union, overload
 

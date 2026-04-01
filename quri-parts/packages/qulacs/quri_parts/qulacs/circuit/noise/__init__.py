@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Noisy circuit conversion (:mod:`quri_parts.qulacs.circuit.noise`)
+=====================================================================
+
+Re-exports the Rust-accelerated noise-model circuit converter.
+
+- :func:`convert_circuit_with_noise_model`
+"""
+
 from quri_parts.rust.qulacs import convert_circuit_with_noise_model
 
 __all__ = [

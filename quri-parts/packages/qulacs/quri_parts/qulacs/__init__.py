@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qulacs backend (:mod:`quri_parts.qulacs`)
+=============================================
+
+Qulacs-based simulator backend for QURI Parts providing statevector and
+density-matrix simulation with support for noise models.
+
+Re-exported public objects:
+
+- :func:`create_qulacs_general_vector_estimator`
+- :func:`create_qulacs_general_density_matrix_estimator`
+- :func:`create_qulacs_general_vector_sampler`
+- :func:`create_qulacs_density_matrix_general_sampler`
+- :func:`evaluate_state_to_vector`
+"""
+
 from .estimator import (
     create_qulacs_general_density_matrix_estimator,
     create_qulacs_general_vector_estimator,
