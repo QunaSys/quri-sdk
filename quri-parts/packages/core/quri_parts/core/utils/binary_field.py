@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Binary field (:mod:`quri_parts.core.utils.binary_field`)
+========================================================
+
+Array and matrix types over GF(2) with element-wise
+and linear-algebra operations.
+
+Key classes / functions:
+
+- :class:`BinaryArray` — Array with elements in the binary field.
+- :class:`BinaryMatrix` — Matrix with elements in the binary field.
+- :func:`hstack`
+- :func:`vstack`
+- :func:`inverse` — Returns an inverse of the matrix.
+"""
+
+
 import copy
 from collections.abc import Iterable, Iterator, Sequence, Sized
 from itertools import chain

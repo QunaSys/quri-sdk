@@ -8,6 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Default sampler (:mod:`quri_parts.core.sampling.default_sampler`)
+=================================================================
+"""
+
+
 from quri_parts.qulacs.sampler import create_qulacs_general_vector_sampler
 
 DEFAULT_SAMPLER = create_qulacs_general_vector_sampler()

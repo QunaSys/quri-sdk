@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Overlap estimator (:mod:`quri_parts.core.estimator.sampling.overlap_estimator`)
+===============================================================================
+
+Sampling-based overlap (fidelity) estimators between pairs
+of quantum states.
+
+Key functions:
+
+- :func:`sampling_overlap_estimate` — estimate |<a|b>|^2 from samples
+- :func:`create_sampling_overlap_estimator` — factory for overlap estimator
+- :func:`sampling_overlap_weighted_sum_estimate` — weighted sum of overlaps
+- :func:`create_sampling_overlap_weighted_sum_estimator` — factory for weighted-sum overlap estimator
+"""
+
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import cached_property

@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Pauli (:mod:`quri_parts.core.operator.pauli`)
+=============================================
+
+Pauli-string primitives: individual Pauli labels, multi-qubit
+Pauli strings, and their algebraic products.
+
+Key classes / functions:
+
+- :class:`SinglePauli` — enum for X, Y, Z Pauli matrices
+- :class:`PauliLabelProvider` — protocol exposing Pauli-label info
+- :class:`PauliLabel` — immutable multi-qubit Pauli string
+- :func:`pauli_name` — name string for a SinglePauli
+- :func:`pauli_label` — create a PauliLabel from indices
+- :func:`pauli_product` — multiply two PauliLabels
+"""
+
+
 import re
 from abc import abstractmethod
 from collections.abc import Collection, Iterable, Mapping, Sequence, Set

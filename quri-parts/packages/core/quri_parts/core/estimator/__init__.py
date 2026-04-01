@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Estimator (:mod:`quri_parts.core.estimator`)
+============================================
+
+Protocols and data classes for quantum expectation-value
+estimation, including concurrent and parametric variants.
+"""
+
+
 from abc import abstractproperty
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass

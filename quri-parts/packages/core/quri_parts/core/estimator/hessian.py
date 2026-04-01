@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Hessian (:mod:`quri_parts.core.estimator.hessian`)
+==================================================
+
+Hessian estimation of parametric expectation values via
+the parameter-shift rule.
+
+Key functions:
+
+- :func:`parameter_shift_hessian_estimates` — parameter-shift Hessian estimate
+- :func:`create_parameter_shift_hessian_estimator` — factory for parameter-shift Hessian estimator
+"""
+
+
 from dataclasses import dataclass
 from typing import Optional, Sequence, TypeVar, Union, cast
 

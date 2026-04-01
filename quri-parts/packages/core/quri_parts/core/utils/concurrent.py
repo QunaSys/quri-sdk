@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Concurrent (:mod:`quri_parts.core.utils.concurrent`)
+====================================================
+
+Concurrent execution helper using Python futures.
+
+Key functions:
+
+- :func:`execute_concurrently` — run a callable on each input in parallel
+"""
+
+
 from collections.abc import Iterable, Sequence
 from itertools import chain
 from typing import TYPE_CHECKING, Callable, Optional, TypeVar

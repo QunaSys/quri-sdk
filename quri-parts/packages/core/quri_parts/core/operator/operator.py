@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Operator (:mod:`quri_parts.core.operator.operator`)
+===================================================
+
+The :class:`Operator` class, a weighted sum of Pauli strings,
+and algebraic helper functions.
+
+Key classes / functions:
+
+- :class:`Operator` — weighted sum of PauliLabel terms
+- :func:`zero` — return the zero operator
+- :func:`commutator` — compute [op1, op2]
+- :func:`is_ops_close` — approximate equality check
+- :func:`truncate` — drop terms with small coefficients
+"""
+
+
 import cmath
 
 from .pauli import PAULI_IDENTITY, PauliLabel, pauli_product

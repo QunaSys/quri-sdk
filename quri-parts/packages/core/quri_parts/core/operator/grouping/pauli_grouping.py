@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Pauli grouping (:mod:`quri_parts.core.operator.grouping.pauli_grouping`)
+========================================================================
+
+Algorithms for grouping Pauli operators into commuting sets
+to reduce the number of measurement circuits.
+
+Key functions:
+
+- :func:`individual_pauli_grouping` — one group per Pauli (no grouping)
+- :func:`bitwise_pauli_grouping` — group by bitwise commutativity
+- :func:`sorted_injection_grouping` — greedy sorted-injection grouping
+"""
+
+
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Union

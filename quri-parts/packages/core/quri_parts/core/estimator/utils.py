@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Utils (:mod:`quri_parts.core.estimator.utils`)
+==============================================
+
+Validation helpers for estimator inputs.
+
+Key functions:
+
+- :func:`is_estimatable` — check operator/state qubit-count compatibility
+"""
+
+
 from quri_parts.core.estimator import Estimatable
 from quri_parts.core.operator import PAULI_IDENTITY, Operator, PauliLabel, zero
 from quri_parts.core.state import QuantumState

@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Pauli (:mod:`quri_parts.core.estimator.sampling.pauli`)
+=======================================================
+
+Low-level Pauli expectation value and covariance estimators
+that operate on raw measurement counts.
+
+Key functions:
+
+- :func:`general_pauli_expectation_estimator` — estimate <P> from counts
+- :func:`general_pauli_sum_expectation_estimator` — estimate <sum_i c_i P_i> from counts
+- :func:`general_pauli_covariance_estimator` — estimate Cov(P, Q) from counts
+- :func:`general_pauli_sum_sample_variance` — sample variance of a Pauli sum
+"""
+
+
 from collections import defaultdict
 from collections.abc import Mapping
 from typing import Union, cast

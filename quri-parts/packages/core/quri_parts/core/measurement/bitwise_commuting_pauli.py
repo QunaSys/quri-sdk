@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Bitwise-commuting Pauli measurement
+(:mod:`quri_parts.core.measurement.bitwise_commuting_pauli`)
+==============================================================
+
+Measurement-circuit generation and value reconstruction for
+bitwise-commuting sets of Pauli operators.
+
+Key functions:
+
+- :func:`bitwise_commuting_pauli_measurement_circuit` — build a measurement circuit for commuting Paulis
+- :func:`bitwise_pauli_reconstructor_factory` — create a value-reconstruction callable
+- :func:`bitwise_commuting_pauli_measurement` — group Paulis into bitwise-commuting sets
+- :func:`individual_pauli_measurement` — one measurement scheme per Pauli operator
+"""
+
+
 from collections.abc import Collection, Iterable, Sequence
 from typing import Union
 

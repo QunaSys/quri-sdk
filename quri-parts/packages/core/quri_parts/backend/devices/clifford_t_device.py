@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Clifford + T device (:mod:`quri_parts.backend.devices.clifford_t_device`)
+============================================================================
+
+Generates a :class:`~DeviceProperty` for a lattice-surgery-based
+Clifford + T architecture with surface-code QEC, supporting fast,
+intermediate, and compact layout modes.
+
+Key classes / functions:
+
+- :func:`generate_device_property` -- build a DeviceProperty
+"""
+
 from math import ceil, log2, sqrt
 from typing import cast
 

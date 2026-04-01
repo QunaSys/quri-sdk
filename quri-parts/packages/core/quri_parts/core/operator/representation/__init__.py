@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Representation (:mod:`quri_parts.core.operator.representation`)
+===============================================================
+
+Binary symplectic form (BSF) representations of Pauli
+operators for efficient commutativity checks.
+"""
+
+
 from collections import defaultdict
 from typing import TYPE_CHECKING, Mapping, Sequence
 

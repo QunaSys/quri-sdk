@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_parts.core.measurement.interface`)
+========================================================
+
+Protocols and data classes defining measurement schemes for
+sets of commutable Pauli operators.
+
+Key classes:
+
+- :class:`CommutablePauliSetMeasurement` — measurement scheme for commutable Paulis
+- :class:`CommutablePauliSetMeasurementTuple` — named-tuple variant of the above
+"""
+
+
 from abc import abstractmethod
 from collections.abc import Iterable, Sequence
 from typing import Callable, NamedTuple, Protocol, Union

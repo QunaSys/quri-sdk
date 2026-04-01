@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Statistics (:mod:`quri_parts.core.utils.statistics`)
+====================================================
+
+Statistical estimators operating on count dictionaries
+(mapping from values to occurrence counts).
+
+Key functions:
+
+- :func:`count_mean` — mean from count statistics
+- :func:`count_var` — sample variance from count statistics
+"""
+
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, TypeVar, Union, cast
 

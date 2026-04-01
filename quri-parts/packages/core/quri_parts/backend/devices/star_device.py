@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""STAR architecture device (:mod:`quri_parts.backend.devices.star_device`)
+===========================================================================
+
+Generates a :class:`~DeviceProperty` for the STAR (State Teleportation
+And Rotation) FTQC architecture, which uses repeat-until-success (RUS)
+rotation gates and surface-code QEC.
+
+Key classes / functions:
+
+- :func:`generate_device_property` -- build a DeviceProperty
+"""
+
 from math import ceil
 from typing import cast
 
