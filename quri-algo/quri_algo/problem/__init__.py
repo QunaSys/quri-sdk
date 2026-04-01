@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Problem (:mod:`quri_algo.problem`)
+===================================
+
+Problem definitions and Hamiltonian representations for
+quantum algorithm targets.
+"""
+
+
 from .interface import Problem, ProblemT
 from .operators.hamiltonian import (
     FermionicHamiltonian,

@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Fourier (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier`)
+==================================================================
+
+Fourier package.
+"""
+
+
 from .coefficient import SPEFourierCoefficient
 from .gaussian_coefficient import GaussianSampler
 from .step_func_coefficient import StepFunctionSampler

@@ -8,6 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Deprecated (:mod:`quri_algo.qsub.time_evolution.interface`)
+===============================================================
+
+Deprecated; use :mod:`quri_algo.circuit.time_evolution` instead.
+"""
+
 import warnings
 
 warnings.warn(

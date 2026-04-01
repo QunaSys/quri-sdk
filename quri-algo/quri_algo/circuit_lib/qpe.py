@@ -8,6 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Qpe (:mod:`quri_algo.circuit_lib.qpe`)
+========================================
+"""
+
+
 # =============================================================================
 # NOTE: Consider adding critical bug fixes to the deprecated module at
 # quri_parts/packages/qsub/quri_parts/qsub/lib/qpe.py as well

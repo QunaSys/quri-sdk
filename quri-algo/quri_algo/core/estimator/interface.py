@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_algo.core.estimator.interface`)
+=====================================================
+
+Abstract interfaces for expectation-value estimators used
+throughout the algorithm layer.
+
+Key classes:
+
+- :class:`ExpectationValueEstimator` — protocol for <O> estimation
+- :class:`OperatorPowerEstimatorBase` — base for <O^k> power estimators
+"""
+
+
 from abc import abstractmethod
 from typing import Any, Protocol, TypeVar, Union
 

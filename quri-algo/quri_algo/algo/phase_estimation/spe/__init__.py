@@ -8,6 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Statistical phase estimation (:mod:`quri_algo.algo.phase_estimation.spe`)
+=============================================================================
+
+Re-exports for SPE algorithms: Gaussian fitting and LT22 variants.
+"""
+
 from .gaussian.fitting import GaussianFittingGSEE, GaussianFittingPhaseEstimation
 from .gaussian.param_choice import get_recommended_gaussian_parameter
 from .lt22 import (

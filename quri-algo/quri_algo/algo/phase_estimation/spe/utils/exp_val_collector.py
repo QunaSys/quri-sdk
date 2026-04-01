@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Expectation-value collector
+(:mod:`quri_algo.algo.phase_estimation.spe.utils.exp_val_collector`)
+================================================================================================
+
+Collect unitary power expectation values <psi|U^k|psi>
+for statistical phase estimation.
+
+Key classes:
+
+- :class:`SPESample` — sampled Fourier coefficient and mode
+- :class:`ExpectationValueCollector` — compute <psi|U^k|psi> for sampled k
+"""
+
+
 from typing import Callable, Generic, NamedTuple, Optional, Sequence
 
 from quri_parts.core.estimator import Estimate

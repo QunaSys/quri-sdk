@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_algo.problem.models.interface`)
+=====================================================
+
+Abstract base class for physical system models that expose
+a Hamiltonian.
+
+Key classes / functions:
+
+- :class:`HamiltonianMixin`
+"""
+
+
 from abc import ABC, abstractmethod
 from typing import Any
 

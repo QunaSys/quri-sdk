@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Exact unitary (:mod:`quri_algo.core.estimator.time_evolution.exact_unitary`)
+============================================================================
+
+Exact unitary time-evolution estimator using the Hadamard
+test with the full unitary matrix.
+
+Key classes:
+
+- :class:`ExactUnitaryTimeEvolutionHadamardTest` — <exp(-iHt)> via exact unitary Hadamard test
+"""
+
+
 from typing import Union
 
 from quri_parts.circuit.transpile import CircuitTranspiler

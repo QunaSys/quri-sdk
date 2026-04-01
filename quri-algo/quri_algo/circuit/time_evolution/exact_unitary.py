@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Exact unitary (:mod:`quri_algo.circuit.time_evolution.exact_unitary`)
+=====================================================================
+
+Circuit factories that build time-evolution circuits from the
+exact unitary matrix exp(-iHt).
+
+Key classes:
+
+- :class:`ExactUnitaryTimeEvolutionCircuitFactory` — exp(-iHt) via exact unitary
+- :class:`ExactUnitaryControlledTimeEvolutionCircuitFactory` — controlled exp(-iHt) via exact unitary
+"""
+
+
 
 from typing import cast
 

@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Signal (:mod:`quri_algo.algo.phase_estimation.spe.utils.signal`)
+================================================================
+
+Discrete signal functions Z_F(x) constructed from Fourier
+coefficient samples for statistical phase estimation.
+
+Key classes:
+
+- :class:`SPEDiscreteSignalFunction` — discrete Fourier signal Z_F(x)
+- :class:`SPEDiscreteSignalGenerator` — base class for signal generators
+- :class:`StepFunctionSignalGenerator` — step-function convolution signal
+- :class:`GaussianSignalGenerator` — Gaussian convolution signal
+"""
+
+
 
 from functools import cached_property
 from typing import Callable, Generic, Sequence, cast, overload

@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""QPE algorithm (:mod:`quri_algo.algo.phase_estimation.qpe.qpe`)
+=================================================================
+
+Quantum Phase Estimation (QPE) algorithm implementation using
+qsub-compiled circuits and sampling-based eigenvalue readout.
+
+Key classes / functions (for quick orientation):
+
+- :class:`QPE` -- standard QPE with pre-compiled machine subroutine
+- :class:`TimeEvolutionQPE` -- QPE driven by Hamiltonian time evolution
+- :class:`QPEResult` -- eigenvalue result container
+- :func:`execute_qpe` -- execute a QPE circuit and extract eigenvalues
+"""
+
 from math import pi
 from typing import Any, Final, Mapping, Optional, Sequence
 

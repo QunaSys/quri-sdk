@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Fourier coefficient (:mod:`...fourier.coefficient`)
+===================================================
+
+Base types for SPE Fourier coefficients and their samplers.
+
+Key classes / functions:
+
+- :class:`SPEFourierCoefficient` — Fourier coefficient for SPE.
+- :class:`FourierCoefficientSampler` — Sampler that samples from the discrete Fourier coefficients.
+"""
+
+
 from abc import ABC, abstractmethod
 from typing import NamedTuple, Sequence, cast
 

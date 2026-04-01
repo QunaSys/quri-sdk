@@ -9,12 +9,16 @@
 # limitations under the License.
 
 """
-Molecular System (:mod:`quri_algo.problem.models.mol`)
-======================================================
+Mol (:mod:`quri_algo.problem.models.mol`)
+=========================================
 
-PySCF-backed molecular problem model providing the fermionic and qubit
-Hamiltonians and a Hartree-Fock reference state.
+Molecular system model backed by PySCF.
+
+Key classes / functions:
+
+- :class:`MolecularSystem` — Represents a molecular system using PySCF as a backend.
 """
+
 
 from dataclasses import dataclass
 from functools import cached_property

@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Condensed-matter models (:mod:`quri_algo.problem.models.cond_mat`)
+==================================================================
+
+Condensed-matter model definitions for lattice Hamiltonians.
+
+Key classes / functions:
+
+- :class:`FermiHubbardSystem`
+"""
+
+
 from __future__ import annotations
 
 from dataclasses import dataclass

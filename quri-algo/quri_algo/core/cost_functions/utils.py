@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Utils (:mod:`quri_algo.core.cost_functions.utils`)
+==================================================
+
+Circuit and operator utilities for Hilbert-Schmidt test
+cost functions.
+
+Key classes / functions:
+
+- :func:`prepare_circuit_hilbert_schmidt_test`
+- :func:`get_local_hs_operator`
+- :func:`get_hs_operator`
+- :func:`expand_circuit` — Expand circuit.
+"""
+
+
 from math import prod
 from typing import cast
 

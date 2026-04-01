@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Gaussian Fourier coefficient
+(:mod:`...fourier.gaussian_coefficient`)
+=====================================================================
+
+Gaussian-distribution Fourier coefficient sampler for
+Gaussian SPE.
+
+Key classes / functions:
+
+- :class:`GaussianParam` — Gaussian hyper-parameters (T, N, sigma)
+- :class:`GaussianSampler` — sample Fourier coefficients
+- :func:`get_kn` — compute Fourier mode labels
+- :func:`get_classical_samples` — draw classical samples from distribution
+"""
+
+
 from collections import Counter
 from dataclasses import dataclass
 from typing import Sequence, cast

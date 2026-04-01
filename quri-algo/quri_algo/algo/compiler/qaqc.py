@@ -8,6 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""QAQC compiler (:mod:`quri_algo.algo.compiler.qaqc`)
+=======================================================
+
+Quantum-Assisted Quantum Compilation (QAQC) implementation using
+variational optimization with the Hilbert-Schmidt cost function.
+
+Key classes / functions (for quick orientation):
+
+- :class:`QAQC` -- variational quantum compiler
+"""
+
 from typing import Any, Final, Optional, Sequence
 
 import numpy as np

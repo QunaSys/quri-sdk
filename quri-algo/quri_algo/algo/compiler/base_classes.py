@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Compiler base classes (:mod:`quri_algo.algo.compiler.base_classes`)
+======================================================================
+
+Abstract base classes for variational quantum compilation algorithms
+and their result / analysis containers.
+
+Key classes / functions (for quick orientation):
+
+- :class:`QuantumCompiler` -- abstract compiler with cost function and solver
+- :class:`CompilationResult` -- stores optimized circuit and history
+- :class:`CompilationAnalysis` -- resource analysis for compilation
+"""
+
 from abc import ABC, abstractmethod
 from typing import Any, Optional, Sequence
 

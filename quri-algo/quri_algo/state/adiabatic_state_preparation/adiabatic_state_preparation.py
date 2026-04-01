@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Adiabatic state prep (:mod:`...adiabatic_state_preparation`)
+==============================================================
+
+Concrete adiabatic state-preparation factory with configurable
+Hamiltonian scheduling.
+
+Key classes / functions:
+
+- :class:`AdiabaticTimeEvolutionStateFactory` — adiabatic state factory with scheduling
+- :func:`get_linear_hamiltonian_mapping` — linear interpolation schedule
+"""
+
+
 from typing import Any, Callable, Optional
 
 import numpy as np

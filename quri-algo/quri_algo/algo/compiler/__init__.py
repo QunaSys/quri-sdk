@@ -8,6 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Quantum compiler (:mod:`quri_algo.algo.compiler`)
+=====================================================
+
+Re-exports the QAQC variational quantum compiler.
+"""
+
 from quri_algo.algo.compiler.qaqc import QAQC
 
 __all__ = ["QAQC"]

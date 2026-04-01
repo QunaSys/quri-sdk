@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Variational solvers (:mod:`quri_algo.algo.utils.variational_solvers`)
+=====================================================================
+
+Wrappers for classical optimisers used in variational
+quantum algorithms (VQE, QAQC).
+
+Key classes / functions:
+
+- :class:`VariationalSolver` — abstract variational solver protocol
+- :class:`QURIPartsVariationalSolver` — solver using QURI Parts optimisers
+- :class:`SciPyVariationalSolver` — solver using scipy.optimize.minimize
+- :func:`create_default_variational_solver` — factory with default settings
+"""
+
+
 from abc import ABC, abstractmethod
 from typing import Any, Sequence
 
