@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Molecular Hamiltonians (:mod:`quri_parts.openfermion.mol`)
+==========================================================
+
+Molecular Hamiltonian construction via OpenFermion.
+
+Re-exports:
+
+- :func:`get_qubit_mapped_hamiltonian` -- end-to-end Hamiltonian builder
+- :func:`get_fermionic_hamiltonian` -- InteractionOperator from integrals
+- :func:`operator_from_of_fermionic_op` -- map fermionic op to qubits
+"""
+
 from .hamiltonian import (
     get_fermionic_hamiltonian,
     get_qubit_mapped_hamiltonian,

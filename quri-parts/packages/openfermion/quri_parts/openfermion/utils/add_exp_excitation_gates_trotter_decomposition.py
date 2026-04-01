@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Excitation-gate Trotter decomposition
+(:mod:`...add_exp_excitation_gates_trotter_decomposition`)
+============================================================
+
+Appends parametric Pauli-rotation gates to a circuit that implement
+the first-order Trotter decomposition of exponentiated single and
+double excitation operators, mapped to qubits via OpenFermion.
+
+Key functions:
+
+- :func:`add_exp_excitation_gates_trotter_decomposition`
+- :func:`create_anti_hermitian_sd_excitation_operator`
+"""
+
 from typing import Sequence, TypeVar, Union, cast
 
 from openfermion.ops import FermionOperator

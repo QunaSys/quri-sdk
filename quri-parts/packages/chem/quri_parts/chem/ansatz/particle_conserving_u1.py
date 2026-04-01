@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Particle-conserving U1 (:mod:`quri_parts.chem.ansatz.particle_conserving_u1`)
+==============================================================================
+
+Particle-conserving U1 ansatz (Barkoutsos et al.).
+
+Provides a parametric quantum circuit that conserves the number of
+particles and spin under the Jordan-Wigner mapping, using controlled
+rotation gates.
+
+Key classes:
+
+- :class:`ParticleConservingU1` -- the U1 parametric circuit
+"""
+
 import numpy as np
 
 from quri_parts.circuit import (

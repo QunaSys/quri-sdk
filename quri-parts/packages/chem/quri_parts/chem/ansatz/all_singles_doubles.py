@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+All singles-doubles (:mod:`quri_parts.chem.ansatz.all_singles_doubles`)
+========================================================================
+
+All singles-and-doubles (ASD) excitation ansatz for VQE.
+
+Provides a parametric circuit that applies all single and double
+particle-conserving excitation gates, preserving particle number and
+spin under the Jordan-Wigner mapping.
+
+Key classes:
+
+- :class:`AllSinglesDoubles` -- the ASD parametric circuit
+"""
+
 from quri_parts.chem.utils.excitations import (
     add_double_excitation_circuit,
     add_single_excitation_circuit,

@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Transforms (:mod:`quri_parts.chem.transforms`)
+===============================================
+
+Abstract fermion-to-qubit mapping interfaces.
+
+Defines backend-agnostic protocols and base classes for Jordan-Wigner,
+Bravyi-Kitaev, and symmetry-conserving Bravyi-Kitaev transformations,
+including state mappers between Fock-space occupations and
+computational-basis states.
+
+Key classes:
+
+- :class:`FermionQubitMapperFactory` -- mapping factory protocol
+- :class:`FermionQubitMapping` -- mapping instance protocol
+- :class:`JordanWignerMapperFactory` -- JW base factory
+- :class:`BravyiKitaevMapperFactory` -- BK base factory
+- :class:`SymmetryConservingBravyiKitaevMapperFactory` -- SCBK factory
+"""
+
 from abc import ABC, abstractmethod, abstractproperty
 from collections.abc import Collection, Sequence
 from typing import Callable, Optional, Protocol

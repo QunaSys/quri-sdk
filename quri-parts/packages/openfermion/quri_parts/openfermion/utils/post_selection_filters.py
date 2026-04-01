@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+:mod:`quri_parts.openfermion.utils.post_selection_filters`
+==========================================================
+
+Post-selection filter factories for measurement results obtained under
+different fermion-to-qubit mappings, checking electron number and
+optionally spin conservation.
+
+Key functions:
+
+- :func:`create_jw_electron_number_post_selection_filter_fn`
+- :func:`create_bk_electron_number_post_selection_filter_fn`
+- :func:`create_scbk_electron_number_post_selection_filter_fn`
+"""
+
 from typing import Optional
 
 from quri_parts.algo.mitigation.post_selection import PostSelectionFilterFunction

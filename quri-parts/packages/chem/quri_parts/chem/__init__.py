@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+QURI Parts Chemistry (:mod:`quri_parts.chem`)
+==============================================
+
+Top-level package for quantum chemistry support in QURI Parts.
+
+Re-exports the :func:`cas` convenience constructor for active spaces.
+"""
 
 from .mol import cas
 

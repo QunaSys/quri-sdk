@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Molecular models (:mod:`quri_parts.chem.mol.models`)
+=====================================================
+
+Core data models for molecular orbitals and electron integrals.
+
+Defines protocol classes for atomic-orbital (AO) and molecular-orbital
+(MO) electron integrals in both spatial and spin representations, as
+well as the :class:`ActiveSpace` dataclass and
+:class:`ActiveSpaceMolecularOrbitals` container.
+
+Key classes:
+
+- :class:`ActiveSpace` -- frozen dataclass for CAS specification
+- :class:`MolecularOrbitals` -- protocol for molecular orbital data
+- :class:`ActiveSpaceMolecularOrbitals` -- concrete active-space data
+- :class:`SpinMOeIntSet` / :class:`SpatialMOeIntSet` -- integral sets
+- :class:`AOeIntSet` -- AO integral protocol
+"""
+
 from abc import ABC, abstractmethod, abstractproperty
 from dataclasses import dataclass
 from enum import Enum, auto

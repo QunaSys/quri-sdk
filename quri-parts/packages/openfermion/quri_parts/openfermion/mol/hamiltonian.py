@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Hamiltonian builders (:mod:`quri_parts.openfermion.mol.hamiltonian`)
+====================================================================
+
+Construct qubit-mapped molecular Hamiltonians from electron integrals
+using OpenFermion's ``InteractionOperator`` and fermion-to-qubit
+transformations.
+
+Key functions:
+
+- :func:`get_qubit_mapped_hamiltonian` -- integrals to qubit Operator
+- :func:`get_fermionic_hamiltonian` -- integrals to InteractionOperator
+- :func:`operator_from_of_fermionic_op` -- fermionic op to qubit op
+"""
+
 from typing import Optional, Union
 
 from openfermion import FermionOperator, InteractionOperator, MajoranaOperator

@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Properties (:mod:`quri_parts.chem.properties`)
+===============================================
+
+Estimators for molecular properties beyond total energy.
+
+Provides :data:`EnergyGradientEstimator`, a callable type for computing
+the gradient of the energy with respect to Hamiltonian parameters, and
+a factory function to create such estimators from a quantum estimator.
+
+Key items:
+
+- :data:`EnergyGradientEstimator` -- gradient estimator type alias
+- :func:`create_energy_gradient_estimator` -- factory function
+"""
+
 from typing import Callable, Sequence, TypeVar, Union
 
 from typing_extensions import TypeAlias

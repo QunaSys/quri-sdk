@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+UCC utilities (:mod:`quri_parts.openfermion.utils`)
+===================================================
+
+Utility functions for building UCC-style circuits with OpenFermion.
+
+Re-exports:
+
+- :func:`add_exp_excitation_gates_trotter_decomposition`
+- :func:`create_anti_hermitian_sd_excitation_operator`
+"""
+
 from .add_exp_excitation_gates_trotter_decomposition import (
     add_exp_excitation_gates_trotter_decomposition,
     create_anti_hermitian_sd_excitation_operator,
