@@ -17,7 +17,7 @@ estimators.
 
 Key classes / functions:
 
-- :class:`TimeEvolutionExpectationValueEstimator` — Estimator that computes :math:`\langle e^{-iHt} \rangle`
+- :class:`TimeEvolutionExpectationValueEstimator` — estimator for :math:`\\langle e^{-iHt} \\rangle`
 - :class:`TimeEvolutionHadamardTest` — Hadamard-test estimator for time evolution
 - :class:`TimeEvolutionPowerEstimator` — compose single-step estimator into multi-step
 """
