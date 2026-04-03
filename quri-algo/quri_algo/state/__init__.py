@@ -15,4 +15,3 @@ State (:mod:`quri_algo.state`)
 State preparation factories and adiabatic state-preparation
 protocols.
 """
-

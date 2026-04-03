@@ -20,7 +20,6 @@ Key classes:
 """
 
 
-
 from typing import Union
 
 from quri_parts.circuit.transpile import CircuitTranspiler

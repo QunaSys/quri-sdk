@@ -14,4 +14,3 @@ Models (:mod:`quri_algo.problem.models`)
 
 Physical system model definitions (molecular, condensed-matter).
 """
-

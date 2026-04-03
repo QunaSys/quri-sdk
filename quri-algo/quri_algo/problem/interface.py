@@ -21,7 +21,6 @@ Key classes:
 """
 
 
-
 from typing import Protocol, TypeVar
 
 

@@ -22,7 +22,6 @@ Key classes:
 """
 
 
-
 from typing import cast
 
 import numpy as np

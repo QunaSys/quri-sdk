@@ -24,7 +24,6 @@ Key classes:
 """
 
 
-
 from functools import cached_property
 from typing import Callable, Generic, Sequence, cast, overload
 
