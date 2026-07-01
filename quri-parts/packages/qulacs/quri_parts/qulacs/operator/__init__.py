@@ -12,7 +12,7 @@
 ======================================================================
 
 Converts QURI Parts operators and Pauli labels to
-:class:`qulacs.GeneralQuantumOperator` with result caching.
+``qulacs.GeneralQuantumOperator`` with result caching.
 
 Key functions:
 
@@ -41,7 +41,7 @@ def convert_operator(
     operator: Union[Operator, PauliLabel], n_qubits: int
 ) -> GeneralQuantumOperator:
     """Convert an :class:`~Operator` or a :class:`~PauliLabel` to a
-    :class:`qulacs.GeneralQuantumOperator`."""
+    ``qulacs.GeneralQuantumOperator``."""
     op_key: _OperatorKey
     if isinstance(operator, PauliLabel):
         op_key = frozenset({(operator, 1.0)})

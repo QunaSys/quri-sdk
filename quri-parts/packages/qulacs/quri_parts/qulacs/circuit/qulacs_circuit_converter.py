@@ -11,7 +11,7 @@
 """Qulacs-to-QURI-Parts converter (:mod:`quri_parts.qulacs.circuit.qulacs_circuit_converter`)
 ==============================================================================================
 
-Converts a :class:`qulacs.QuantumCircuit` back into a QURI Parts
+Converts a ``qulacs.QuantumCircuit`` back into a QURI Parts
 :class:`~ImmutableQuantumCircuit`.
 
 Key functions:
@@ -78,7 +78,7 @@ _mc_gate_qulacs_quri_parts: Mapping[str, MCGateNameType] = {}
 
 
 def circuit_from_qulacs(qulacs_circuit: QulacsQuantumCircuit) -> NPQC:
-    """Converts a :class:`qulacs.QuantumCircuit` to
+    """Converts a ``qulacs.QuantumCircuit`` to
     :class:`ImmutableQuantumCircuit`."""
     qubit_count = qulacs_circuit.get_qubit_count()
     circuit = QuantumCircuit(qubit_count)
