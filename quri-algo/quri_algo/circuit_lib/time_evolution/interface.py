@@ -19,7 +19,7 @@ Protocol for qsub-based time-evolution operator factories.
 
 Key classes:
 
-- :class:`TimeEvolutionOpFactory` — protocol for time-evolution Op builders
+- :class:`TimeEvolutionOpFactory` -- protocol for time-evolution Op builders
 """
 
 from typing import Any, Protocol

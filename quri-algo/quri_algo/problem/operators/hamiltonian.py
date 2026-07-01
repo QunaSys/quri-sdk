@@ -16,9 +16,9 @@ Hamiltonian representations in fermionic and qubit forms.
 
 Key classes:
 
-- :class:`Hamiltonian` — abstract encoded Hamiltonian
-- :class:`QubitHamiltonian` — Hamiltonian as a qubit Operator
-- :class:`FermionicHamiltonian` — Hamiltonian in second-quantised form
+- :class:`Hamiltonian` -- abstract encoded Hamiltonian
+- :class:`QubitHamiltonian` -- Hamiltonian as a qubit Operator
+- :class:`FermionicHamiltonian` -- Hamiltonian in second-quantised form
 """
 
 

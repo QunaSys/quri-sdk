@@ -17,9 +17,9 @@ that evaluate circuit quality during compilation.
 
 Key classes:
 
-- :class:`CostFunction` — protocol for callable cost functions
-- :class:`NonLocalCostFunction` — cost function using full state
-- :class:`LocalCostFunction` — cost function using local estimates
+- :class:`CostFunction` -- protocol for callable cost functions
+- :class:`NonLocalCostFunction` -- cost function using full state
+- :class:`LocalCostFunction` -- cost function using local estimates
 """
 
 

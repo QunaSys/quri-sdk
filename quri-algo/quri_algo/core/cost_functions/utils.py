@@ -20,7 +20,7 @@ Key classes / functions:
 - :func:`prepare_circuit_hilbert_schmidt_test`
 - :func:`get_local_hs_operator`
 - :func:`get_hs_operator`
-- :func:`expand_circuit` — Expand circuit.
+- :func:`expand_circuit` -- Expand circuit.
 """
 
 

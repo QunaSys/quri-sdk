@@ -17,7 +17,7 @@ must implement.
 
 Key classes:
 
-- :class:`Problem` — protocol for algorithm target problems
+- :class:`Problem` -- protocol for algorithm target problems
 """
 
 

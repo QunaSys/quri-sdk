@@ -17,8 +17,8 @@ exact unitary matrix exp(-iHt).
 
 Key classes:
 
-- :class:`ExactUnitaryTimeEvolutionCircuitFactory` — exp(-iHt) via exact unitary
-- :class:`ExactUnitaryControlledTimeEvolutionCircuitFactory` — controlled exp(-iHt) via exact unitary
+- :class:`ExactUnitaryTimeEvolutionCircuitFactory` -- exp(-iHt) via exact unitary
+- :class:`ExactUnitaryControlledTimeEvolutionCircuitFactory` -- controlled exp(-iHt) via exact unitary
 """
 
 

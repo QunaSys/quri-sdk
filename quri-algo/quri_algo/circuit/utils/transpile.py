@@ -16,7 +16,7 @@ Decorator for applying a transpiler to circuit factory output.
 
 Key functions:
 
-- :func:`apply_transpiler` — decorator that transpiles returned circuits
+- :func:`apply_transpiler` -- decorator that transpiles returned circuits
 """
 
 

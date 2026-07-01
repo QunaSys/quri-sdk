@@ -17,8 +17,8 @@ throughout the algorithm layer.
 
 Key classes:
 
-- :class:`ExpectationValueEstimator` — protocol for <O> estimation
-- :class:`OperatorPowerEstimatorBase` — base for <O^k> power estimators
+- :class:`ExpectationValueEstimator` -- protocol for <O> estimation
+- :class:`OperatorPowerEstimatorBase` -- base for <O^k> power estimators
 """
 
 

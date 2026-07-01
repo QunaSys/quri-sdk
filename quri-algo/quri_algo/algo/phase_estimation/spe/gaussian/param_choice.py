@@ -18,10 +18,10 @@ standard deviation, search grid, and Fourier norm.
 
 Key functions:
 
-- :func:`get_gaussian_integration_bound` — convolution integration bound T
-- :func:`get_gaussian_sigma` — Gaussian standard deviation sigma
-- :func:`get_number_of_search_points` — eigenvalue search grid size
-- :func:`get_fourier_coeff_1_norm` — 1-norm of Fourier coefficients
+- :func:`get_gaussian_integration_bound` -- convolution integration bound T
+- :func:`get_gaussian_sigma` -- Gaussian standard deviation sigma
+- :func:`get_number_of_search_points` -- eigenvalue search grid size
+- :func:`get_fourier_coeff_1_norm` -- 1-norm of Fourier coefficients
 """
 
 

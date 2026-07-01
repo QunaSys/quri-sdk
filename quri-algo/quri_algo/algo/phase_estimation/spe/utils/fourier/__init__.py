@@ -12,7 +12,7 @@
 Fourier (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier`)
 ==================================================================
 
-Fourier package.
+Fourier-coefficient samplers for statistical phase estimation.
 """
 
 

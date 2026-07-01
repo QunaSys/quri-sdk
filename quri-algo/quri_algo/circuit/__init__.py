@@ -12,7 +12,7 @@
 Circuit (:mod:`quri_algo.circuit`)
 ========================================
 
-Circuit package.
+Circuit factories and interfaces for quri-algo algorithms.
 """
 
 

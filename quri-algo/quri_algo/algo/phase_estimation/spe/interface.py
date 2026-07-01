@@ -17,8 +17,8 @@ algorithms and their results.
 
 Key classes:
 
-- :class:`SPEResult` — result dataclass with phase and confidence
-- :class:`StatisticalPhaseEstimation` — base class for SPE algorithms
+- :class:`SPEResult` -- result dataclass with phase and confidence
+- :class:`StatisticalPhaseEstimation` -- base class for SPE algorithms
 """
 
 

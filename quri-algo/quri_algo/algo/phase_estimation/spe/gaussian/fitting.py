@@ -17,9 +17,9 @@ and extract the phase from the fitted mean.
 
 Key classes:
 
-- :class:`GaussianFitter` — least-squares Gaussian distribution fitter
-- :class:`GaussianFittingPhaseEstimation` — Gaussian-fitting SPE algorithm
-- :class:`GaussianFittingGSEE` — ground-state energy via Gaussian fitting
+- :class:`GaussianFitter` -- least-squares Gaussian distribution fitter
+- :class:`GaussianFittingPhaseEstimation` -- Gaussian-fitting SPE algorithm
+- :class:`GaussianFittingGSEE` -- ground-state energy via Gaussian fitting
 """
 
 

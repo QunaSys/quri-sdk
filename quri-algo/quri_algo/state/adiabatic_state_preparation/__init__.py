@@ -9,8 +9,8 @@
 # limitations under the License.
 
 """
-Adiabatic state preparation (:mod:`...adiabatic_state_preparation`)
-====================================================================
+Adiabatic state preparation (:mod:`quri_algo.state.adiabatic_state_preparation`)
+================================================================================
 
 Adiabatic state-preparation protocols that evolve an initial
 state toward a target ground state via a time-dependent Hamiltonian.

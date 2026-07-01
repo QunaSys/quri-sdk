@@ -17,7 +17,7 @@ test with the full unitary matrix.
 
 Key classes:
 
-- :class:`ExactUnitaryTimeEvolutionHadamardTest` — <exp(-iHt)> via exact unitary Hadamard test
+- :class:`ExactUnitaryTimeEvolutionHadamardTest` -- <exp(-iHt)> via exact unitary Hadamard test
 """
 
 

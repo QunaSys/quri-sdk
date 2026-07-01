@@ -16,7 +16,7 @@ Circuit-keyed mapping that hashes circuits by gate content.
 
 Key classes / functions:
 
-- :class:`CircuitMapping` — Map an immutable quantum circuit to a value.
+- :class:`CircuitMapping` -- Map an immutable quantum circuit to a value.
 """
 
 

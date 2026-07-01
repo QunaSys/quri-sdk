@@ -16,8 +16,8 @@ Abstract state-preparation factory protocols.
 
 Key classes / functions:
 
-- :class:`StateFactory` — Base class for state preparation.
-- :class:`TimeEvolutionStateFactory` — Base class for state preparation that relies on Hamiltonian
+- :class:`StateFactory` -- Base class for state preparation.
+- :class:`TimeEvolutionStateFactory` -- Base class for state preparation that relies on Hamiltonian
 """
 
 

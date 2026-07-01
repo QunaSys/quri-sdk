@@ -17,7 +17,7 @@ factories.
 
 Key classes / functions:
 
-- :class:`AdiabaticTimeEvolutionStateFactoryBase` — Base class for adiabatic state preparation.
+- :class:`AdiabaticTimeEvolutionStateFactoryBase` -- Base class for adiabatic state preparation.
 """
 
 

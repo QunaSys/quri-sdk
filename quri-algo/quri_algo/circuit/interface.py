@@ -16,7 +16,7 @@ Base protocol for circuit factory callables.
 
 Key classes:
 
-- :class:`CircuitFactory` — protocol for circuit-producing callables
+- :class:`CircuitFactory` -- protocol for circuit-producing callables
 """
 
 

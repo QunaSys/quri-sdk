@@ -9,14 +9,14 @@
 # limitations under the License.
 
 """
-Mol (:mod:`quri_algo.problem.models.mol`)
-=========================================
+Molecular (:mod:`quri_algo.problem.models.mol`)
+===============================================
 
 Molecular system model backed by PySCF.
 
 Key classes / functions:
 
-- :class:`MolecularSystem` — Represents a molecular system using PySCF as a backend.
+- :class:`MolecularSystem` -- Represents a molecular system using PySCF as a backend.
 """
 
 

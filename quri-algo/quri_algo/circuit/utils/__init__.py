@@ -12,7 +12,7 @@
 Utils (:mod:`quri_algo.circuit.utils`)
 ========================================
 
-Utils package.
+Utilities for circuit transpilation.
 """
 
 

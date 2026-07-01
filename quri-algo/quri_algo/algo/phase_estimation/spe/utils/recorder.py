@@ -17,7 +17,7 @@ resource costs (T_max, T_total, sample counts).
 
 Key classes:
 
-- :class:`SPEGSEERecorder` — record T_max, T_total, and sample count
+- :class:`SPEGSEERecorder` -- record T_max, T_total, and sample count
 """
 
 

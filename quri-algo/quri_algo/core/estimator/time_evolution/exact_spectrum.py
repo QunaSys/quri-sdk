@@ -17,7 +17,7 @@ exponentiation of the Hamiltonian spectrum.
 
 Key classes / functions:
 
-- :class:`ExactTimeEvolutionExpectationValueEstimator` — Estimate with matrix multiplication.
+- :class:`ExactTimeEvolutionExpectationValueEstimator` -- Estimate with matrix multiplication.
 """
 
 

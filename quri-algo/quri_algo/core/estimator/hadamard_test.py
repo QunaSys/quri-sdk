@@ -17,12 +17,12 @@ Hadamard-test-based estimation of unitary expectation values
 
 Key classes / functions:
 
-- :class:`HadamardTestMeasurementCount` — counts container for Hadamard test
-- :class:`HadamardTest` — estimate <U> via ancilla measurement
-- :func:`shift_state_circuit` — shift qubit indices by one
-- :func:`remap_state_for_hadamard_test` — remap state for ancilla qubit
-- :func:`get_hadamard_test_ancilla_qubit_counter` — extract ancilla counts
-- :func:`get_expectation_val_from_hadamard_counter` — compute <U> from ancilla counts
+- :class:`HadamardTestMeasurementCount` -- counts container for Hadamard test
+- :class:`HadamardTest` -- estimate <U> via ancilla measurement
+- :func:`shift_state_circuit` -- shift qubit indices by one
+- :func:`remap_state_for_hadamard_test` -- remap state for ancilla qubit
+- :func:`get_hadamard_test_ancilla_qubit_counter` -- extract ancilla counts
+- :func:`get_expectation_val_from_hadamard_counter` -- compute <U> from ancilla counts
 """
 
 

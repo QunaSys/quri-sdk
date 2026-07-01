@@ -17,10 +17,10 @@ quantum algorithms (VQE, QAQC).
 
 Key classes / functions:
 
-- :class:`VariationalSolver` — abstract variational solver protocol
-- :class:`QURIPartsVariationalSolver` — solver using QURI Parts optimisers
-- :class:`SciPyVariationalSolver` — solver using scipy.optimize.minimize
-- :func:`create_default_variational_solver` — factory with default settings
+- :class:`VariationalSolver` -- abstract variational solver protocol
+- :class:`QURIPartsVariationalSolver` -- solver using QURI Parts optimisers
+- :class:`SciPyVariationalSolver` -- solver using scipy.optimize.minimize
+- :func:`create_default_variational_solver` -- factory with default settings
 """
 
 

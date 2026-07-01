@@ -17,10 +17,10 @@ coefficient samples for statistical phase estimation.
 
 Key classes:
 
-- :class:`SPEDiscreteSignalFunction` — discrete Fourier signal Z_F(x)
-- :class:`SPEDiscreteSignalGenerator` — base class for signal generators
-- :class:`StepFunctionSignalGenerator` — step-function convolution signal
-- :class:`GaussianSignalGenerator` — Gaussian convolution signal
+- :class:`SPEDiscreteSignalFunction` -- discrete Fourier signal Z_F(x)
+- :class:`SPEDiscreteSignalGenerator` -- base class for signal generators
+- :class:`StepFunctionSignalGenerator` -- step-function convolution signal
+- :class:`GaussianSignalGenerator` -- Gaussian convolution signal
 """
 
 

@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """
-Lt22 (:mod:`quri_algo.algo.phase_estimation.spe.lt22`)
+LT22 (:mod:`quri_algo.algo.phase_estimation.spe.lt22`)
 ======================================================
 
 Lin-Tong 2022 statistical phase estimation and ground-state
@@ -17,10 +17,10 @@ energy estimation algorithms.
 
 Key classes:
 
-- :class:`LT22PostProcessParam` — post-processing hyper-parameters
-- :class:`LT22PhaseEstimation` — LT22 phase estimation via CDF inversion
-- :class:`LT22GSEE` — LT22-based ground-state energy estimation
-- :class:`SingleSignalLT22PhaseEstimation` — single-signal LT22 variant
+- :class:`LT22PostProcessParam` -- post-processing hyper-parameters
+- :class:`LT22PhaseEstimation` -- LT22 phase estimation via CDF inversion
+- :class:`LT22GSEE` -- LT22-based ground-state energy estimation
+- :class:`SingleSignalLT22PhaseEstimation` -- single-signal LT22 variant
 """
 
 

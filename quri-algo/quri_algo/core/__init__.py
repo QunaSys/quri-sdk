@@ -12,7 +12,7 @@
 Core (:mod:`quri_algo.core`)
 ========================================
 
-Core package.
+Core cost functions and estimators for quri-algo.
 """
 
 

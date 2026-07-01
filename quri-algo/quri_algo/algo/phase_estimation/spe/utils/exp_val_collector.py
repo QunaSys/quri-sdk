@@ -18,8 +18,8 @@ for statistical phase estimation.
 
 Key classes:
 
-- :class:`SPESample` — sampled Fourier coefficient and mode
-- :class:`ExpectationValueCollector` — compute <psi|U^k|psi> for sampled k
+- :class:`SPESample` -- sampled Fourier coefficient and mode
+- :class:`ExpectationValueCollector` -- compute <psi|U^k|psi> for sampled k
 """
 
 

@@ -16,8 +16,8 @@ Protocols for time-evolution circuit factories.
 
 Key classes:
 
-- :class:`TimeEvolutionCircuitFactory` — build exp(-iHt) circuits
-- :class:`ControlledTimeEvolutionCircuitFactory` — build controlled exp(-iHt) circuits
+- :class:`TimeEvolutionCircuitFactory` -- build exp(-iHt) circuits
+- :class:`ControlledTimeEvolutionCircuitFactory` -- build controlled exp(-iHt) circuits
 """
 
 

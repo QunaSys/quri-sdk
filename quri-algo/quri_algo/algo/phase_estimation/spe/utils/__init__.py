@@ -12,7 +12,7 @@
 Utils (:mod:`quri_algo.algo.phase_estimation.spe.utils`)
 ========================================================
 
-Utils package.
+Signal-processing and Fourier utilities for statistical phase estimation.
 """
 
 
