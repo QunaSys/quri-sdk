@@ -18,10 +18,10 @@ bitwise-commuting sets of Pauli operators.
 
 Key functions:
 
-- :func:`bitwise_commuting_pauli_measurement_circuit` — build a measurement circuit for commuting Paulis
-- :func:`bitwise_pauli_reconstructor_factory` — create a value-reconstruction callable
-- :func:`bitwise_commuting_pauli_measurement` — group Paulis into bitwise-commuting sets
-- :func:`individual_pauli_measurement` — one measurement scheme per Pauli operator
+- :func:`bitwise_commuting_pauli_measurement_circuit` -- build a measurement circuit for commuting Paulis
+- :func:`bitwise_pauli_reconstructor_factory` -- create a value-reconstruction callable
+- :func:`bitwise_commuting_pauli_measurement` -- group Paulis into bitwise-commuting sets
+- :func:`individual_pauli_measurement` -- one measurement scheme per Pauli operator
 """
 
 

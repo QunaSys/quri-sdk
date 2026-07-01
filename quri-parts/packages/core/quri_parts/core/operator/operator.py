@@ -17,11 +17,11 @@ and algebraic helper functions.
 
 Key classes / functions:
 
-- :class:`Operator` — weighted sum of PauliLabel terms
-- :func:`zero` — return the zero operator
-- :func:`commutator` — compute [op1, op2]
-- :func:`is_ops_close` — approximate equality check
-- :func:`truncate` — drop terms with small coefficients
+- :class:`Operator` -- weighted sum of PauliLabel terms
+- :func:`zero` -- return the zero operator
+- :func:`commutator` -- compute [op1, op2]
+- :func:`is_ops_close` -- approximate equality check
+- :func:`truncate` -- drop terms with small coefficients
 """
 
 

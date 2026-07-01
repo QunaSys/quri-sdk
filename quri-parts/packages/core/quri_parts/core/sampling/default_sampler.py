@@ -11,6 +11,13 @@
 """
 Default sampler (:mod:`quri_parts.core.sampling.default_sampler`)
 =================================================================
+
+The default sampler instance used when no sampler is explicitly
+provided, backed by the Qulacs vector simulator.
+
+Key items:
+
+- :data:`DEFAULT_SAMPLER` -- default Qulacs-based sampler instance
 """
 
 

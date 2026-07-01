@@ -16,7 +16,7 @@ Sparse-matrix construction from Pauli operators.
 
 Key functions:
 
-- :func:`get_sparse_matrix` — convert PauliLabel/Operator to scipy sparse matrix
+- :func:`get_sparse_matrix` -- convert PauliLabel/Operator to scipy sparse matrix
 """
 
 

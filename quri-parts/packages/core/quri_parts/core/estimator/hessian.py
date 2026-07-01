@@ -17,8 +17,8 @@ the parameter-shift rule.
 
 Key functions:
 
-- :func:`parameter_shift_hessian_estimates` — parameter-shift Hessian estimate
-- :func:`create_parameter_shift_hessian_estimator` — factory for parameter-shift Hessian estimator
+- :func:`parameter_shift_hessian_estimates` -- parameter-shift Hessian estimate
+- :func:`create_parameter_shift_hessian_estimator` -- factory for parameter-shift Hessian estimator
 """
 
 

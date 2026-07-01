@@ -17,7 +17,7 @@ unbound circuit parameters.
 
 Key classes:
 
-- :class:`ParametricQuantumStateVector` — parametric state with vector representation
+- :class:`ParametricQuantumStateVector` -- parametric state with vector representation
 """
 
 

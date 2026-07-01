@@ -17,8 +17,8 @@ sets of commutable Pauli operators.
 
 Key classes:
 
-- :class:`CommutablePauliSetMeasurement` — measurement scheme for commutable Paulis
-- :class:`CommutablePauliSetMeasurementTuple` — named-tuple variant of the above
+- :class:`CommutablePauliSetMeasurement` -- measurement scheme for commutable Paulis
+- :class:`CommutablePauliSetMeasurementTuple` -- named-tuple variant of the above
 """
 
 

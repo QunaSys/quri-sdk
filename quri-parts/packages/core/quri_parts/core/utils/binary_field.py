@@ -17,11 +17,11 @@ and linear-algebra operations.
 
 Key classes / functions:
 
-- :class:`BinaryArray` — Array with elements in the binary field.
-- :class:`BinaryMatrix` — Matrix with elements in the binary field.
+- :class:`BinaryArray` -- Array with elements in the binary field.
+- :class:`BinaryMatrix` -- Matrix with elements in the binary field.
 - :func:`hstack`
 - :func:`vstack`
-- :func:`inverse` — Returns an inverse of the matrix.
+- :func:`inverse` -- Returns an inverse of the matrix.
 """
 
 

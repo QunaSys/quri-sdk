@@ -18,7 +18,7 @@ sum of mutually commuting Pauli terms.
 
 Key functions:
 
-- :func:`add_parametric_commuting_paulis_exp_gate` — append exp(i*theta*P) gates for commuting Paulis
+- :func:`add_parametric_commuting_paulis_exp_gate` -- append exp(i*theta*P) gates for commuting Paulis
 """
 
 

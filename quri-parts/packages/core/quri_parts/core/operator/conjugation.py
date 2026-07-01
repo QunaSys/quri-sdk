@@ -17,7 +17,7 @@ P to U^dag P U for Clifford gates U.
 
 Key functions:
 
-- :func:`clifford_gate_conjugation` — conjugate a PauliLabel by a Clifford gate
+- :func:`clifford_gate_conjugation` -- conjugate a PauliLabel by a Clifford gate
 """
 
 

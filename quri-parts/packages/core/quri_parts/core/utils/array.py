@@ -16,7 +16,7 @@ NumPy array utilities for creating immutable views.
 
 Key functions:
 
-- :func:`readonly_array` — return a read-only view of an ndarray
+- :func:`readonly_array` -- return a read-only view of an ndarray
 """
 
 

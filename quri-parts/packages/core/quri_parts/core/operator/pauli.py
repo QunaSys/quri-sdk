@@ -17,12 +17,12 @@ Pauli strings, and their algebraic products.
 
 Key classes / functions:
 
-- :class:`SinglePauli` — enum for X, Y, Z Pauli matrices
-- :class:`PauliLabelProvider` — protocol exposing Pauli-label info
-- :class:`PauliLabel` — immutable multi-qubit Pauli string
-- :func:`pauli_name` — name string for a SinglePauli
-- :func:`pauli_label` — create a PauliLabel from indices
-- :func:`pauli_product` — multiply two PauliLabels
+- :class:`SinglePauli` -- enum for X, Y, Z Pauli matrices
+- :class:`PauliLabelProvider` -- protocol exposing Pauli-label info
+- :class:`PauliLabel` -- immutable multi-qubit Pauli string
+- :func:`pauli_name` -- name string for a SinglePauli
+- :func:`pauli_label` -- create a PauliLabel from indices
+- :func:`pauli_product` -- multiply two PauliLabels
 """
 
 

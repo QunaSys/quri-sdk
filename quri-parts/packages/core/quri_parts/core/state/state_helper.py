@@ -17,8 +17,8 @@ circuits and initial conditions.
 
 Key functions:
 
-- :func:`apply_circuit` — apply a circuit to a quantum state
-- :func:`quantum_state` — create a state from qubit count and optional circuit
+- :func:`apply_circuit` -- apply a circuit to a quantum state
+- :func:`quantum_state` -- create a state from qubit count and optional circuit
 """
 
 

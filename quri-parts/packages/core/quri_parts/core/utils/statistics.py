@@ -17,8 +17,8 @@ Statistical estimators operating on count dictionaries
 
 Key functions:
 
-- :func:`count_mean` — mean from count statistics
-- :func:`count_var` — sample variance from count statistics
+- :func:`count_mean` -- mean from count statistics
+- :func:`count_var` -- sample variance from count statistics
 """
 
 

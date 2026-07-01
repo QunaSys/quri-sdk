@@ -17,10 +17,10 @@ states defined by circuits applied to an initial state.
 
 Key classes:
 
-- :class:`QuantumState` — abstract quantum state protocol
-- :class:`CircuitQuantumState` — state defined by a circuit
-- :class:`CircuitQuantumStateMixin` — mixin with circuit property
-- :class:`GeneralCircuitQuantumState` — concrete circuit-based state
+- :class:`QuantumState` -- abstract quantum state protocol
+- :class:`CircuitQuantumState` -- state defined by a circuit
+- :class:`CircuitQuantumStateMixin` -- mixin with circuit property
+- :class:`GeneralCircuitQuantumState` -- concrete circuit-based state
 """
 
 

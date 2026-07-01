@@ -16,7 +16,7 @@ Concurrent execution helper using Python futures.
 
 Key functions:
 
-- :func:`execute_concurrently` — run a callable on each input in parallel
+- :func:`execute_concurrently` -- run a callable on each input in parallel
 """
 
 

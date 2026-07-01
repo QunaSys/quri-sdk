@@ -17,9 +17,9 @@ a total shot budget across commuting Pauli groups.
 
 Key functions:
 
-- :func:`create_equipartition_shots_allocator` — equal shots per group
-- :func:`create_proportional_shots_allocator` — shots proportional to coefficient weights
-- :func:`create_weighted_random_shots_allocator` — randomised weighted allocation
+- :func:`create_equipartition_shots_allocator` -- equal shots per group
+- :func:`create_proportional_shots_allocator` -- shots proportional to coefficient weights
+- :func:`create_weighted_random_shots_allocator` -- randomised weighted allocation
 """
 
 

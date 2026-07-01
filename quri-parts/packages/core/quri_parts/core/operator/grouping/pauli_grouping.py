@@ -17,9 +17,9 @@ to reduce the number of measurement circuits.
 
 Key functions:
 
-- :func:`individual_pauli_grouping` — one group per Pauli (no grouping)
-- :func:`bitwise_pauli_grouping` — group by bitwise commutativity
-- :func:`sorted_injection_grouping` — greedy sorted-injection grouping
+- :func:`individual_pauli_grouping` -- one group per Pauli (no grouping)
+- :func:`bitwise_pauli_grouping` -- group by bitwise commutativity
+- :func:`sorted_injection_grouping` -- greedy sorted-injection grouping
 """
 
 

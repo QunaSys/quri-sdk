@@ -16,7 +16,7 @@ Validation helpers for estimator inputs.
 
 Key functions:
 
-- :func:`is_estimatable` — check operator/state qubit-count compatibility
+- :func:`is_estimatable` -- check operator/state qubit-count compatibility
 """
 
 

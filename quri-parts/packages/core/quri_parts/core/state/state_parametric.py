@@ -17,8 +17,8 @@ parameters, resolved at evaluation time.
 
 Key classes:
 
-- :class:`ParametricCircuitQuantumStateMixin` — mixin for parametric circuit states
-- :class:`ParametricCircuitQuantumState` — concrete parametric circuit state
+- :class:`ParametricCircuitQuantumStateMixin` -- mixin for parametric circuit states
+- :class:`ParametricCircuitQuantumState` -- concrete parametric circuit state
 """
 
 

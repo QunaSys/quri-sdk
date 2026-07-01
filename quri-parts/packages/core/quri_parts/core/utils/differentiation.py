@@ -17,11 +17,11 @@ functions of parameter vectors.
 
 Key classes / functions:
 
-- :class:`DifferentiableObjectProtocol` — protocol for objects supporting +, -, /
-- :func:`forward_difference_gradient_formula` — forward-difference gradient
-- :func:`backward_difference_gradient_formula` — backward-difference gradient
-- :func:`central_difference_gradient_formula` — central-difference gradient
-- :func:`forward_difference_hessian_formula` — forward-difference Hessian
+- :class:`DifferentiableObjectProtocol` -- protocol for objects supporting +, -, /
+- :func:`forward_difference_gradient_formula` -- forward-difference gradient
+- :func:`backward_difference_gradient_formula` -- backward-difference gradient
+- :func:`central_difference_gradient_formula` -- central-difference gradient
+- :func:`forward_difference_hessian_formula` -- forward-difference Hessian
 """
 
 

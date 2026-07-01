@@ -16,8 +16,8 @@ Quantum states defined by explicit state-vector arrays.
 
 Key classes:
 
-- :class:`QuantumStateVectorMixin` — mixin providing vector property
-- :class:`QuantumStateVector` — concrete state-vector quantum state
+- :class:`QuantumStateVectorMixin` -- mixin providing vector property
+- :class:`QuantumStateVector` -- concrete state-vector quantum state
 """
 
 import ast

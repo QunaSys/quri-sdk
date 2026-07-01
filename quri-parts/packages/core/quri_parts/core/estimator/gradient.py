@@ -17,10 +17,10 @@ numerical differentiation and parameter-shift rules.
 
 Key functions:
 
-- :func:`numerical_gradient_estimates` — finite-difference gradient estimate
-- :func:`create_numerical_gradient_estimator` — factory for numerical gradient estimator
-- :func:`parameter_shift_gradient_estimates` — parameter-shift gradient estimate
-- :func:`create_parameter_shift_gradient_estimator` — factory for parameter-shift gradient estimator
+- :func:`numerical_gradient_estimates` -- finite-difference gradient estimate
+- :func:`create_numerical_gradient_estimator` -- factory for numerical gradient estimator
+- :func:`parameter_shift_gradient_estimates` -- parameter-shift gradient estimate
+- :func:`create_parameter_shift_gradient_estimator` -- factory for parameter-shift gradient estimator
 """
 
 

@@ -11,8 +11,8 @@
 """STAR architecture device (:mod:`quri_parts.backend.devices.star_device`)
 ===========================================================================
 
-Generates a :class:`~DeviceProperty` for the STAR (State Teleportation
-And Rotation) FTQC architecture, which uses repeat-until-success (RUS)
+Generates a :class:`~DeviceProperty` for the STAR (Space-Time efficient
+Analog Rotation) FTQC architecture, which uses repeat-until-success (RUS)
 rotation gates and surface-code QEC.
 
 Key classes / functions:

@@ -17,8 +17,8 @@ and preparing the (circuit, shots) pairs for sampling.
 
 Key functions:
 
-- :func:`distribute_shots_among_pauli_sets` — allocate shots to commuting Pauli groups
-- :func:`get_sampling_circuits_and_shots` — build (circuit, shots) pairs for sampling
+- :func:`distribute_shots_among_pauli_sets` -- allocate shots to commuting Pauli groups
+- :func:`get_sampling_circuits_and_shots` -- build (circuit, shots) pairs for sampling
 """
 
 

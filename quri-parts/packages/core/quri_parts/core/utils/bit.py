@@ -16,10 +16,10 @@ Low-level bit-manipulation helpers for integer bit-strings.
 
 Key classes / functions:
 
-- :func:`bit_length` — Computes the bit length of an integer.
-- :func:`get_bit` — Returns if the bit at 'index' is set or not.
-- :func:`different_bit_index` — Returns the index of the lowest different bit.
-- :func:`lowest_bit_index` — Returns the index of the lowest bit that is set.
+- :func:`bit_length` -- Computes the bit length of an integer.
+- :func:`get_bit` -- Returns if the bit at 'index' is set or not.
+- :func:`different_bit_index` -- Returns the index of the lowest different bit.
+- :func:`lowest_bit_index` -- Returns the index of the lowest bit that is set.
 """
 
 

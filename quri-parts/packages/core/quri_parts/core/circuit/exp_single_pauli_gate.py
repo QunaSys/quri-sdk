@@ -18,7 +18,7 @@ rotation gates.
 
 Key functions:
 
-- :func:`convert_exp_single_pauli_gate` — decompose exp(i*a*P) into rotation gates
+- :func:`convert_exp_single_pauli_gate` -- decompose exp(i*a*P) into rotation gates
 """
 
 

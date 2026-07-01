@@ -17,8 +17,8 @@ exponentials into sequences of single-Pauli exponentials.
 
 Key classes / functions:
 
-- :class:`ExponentialSinglePauli` — single-Pauli exponential term (label + coefficient)
-- :func:`trotter_suzuki_decomposition` — recursive Trotter-Suzuki product formula
+- :class:`ExponentialSinglePauli` -- single-Pauli exponential term (label + coefficient)
+- :func:`trotter_suzuki_decomposition` -- recursive Trotter-Suzuki product formula
 """
 
 
