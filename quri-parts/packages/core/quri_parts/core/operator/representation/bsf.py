@@ -8,18 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Bsf (:mod:`quri_parts.core.operator.representation.bsf`)
-========================================================
+"""Bsf (:mod:`quri_parts.core.operator.representation.bsf`)
+===========================================================
 
 Binary symplectic vector (BSV) encoding of Pauli operators
 for efficient commutativity and product computations.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
-- :class:`BinarySymplecticVector` -- Binary symplectic vector representation for Pauli operators.
-- :func:`pauli_label_to_bsv` -- Represent a PauliLabel as a binary symplectic vector.
-- :func:`bsv_bitwise_commute` -- Return if two Pauli strings are bitwise commuting.
+- :class:`BinarySymplecticVector` -- binary symplectic vector representation of a Pauli operator
+- :func:`pauli_label_to_bsv` -- represent a PauliLabel as a binary symplectic vector
+- :func:`bsv_bitwise_commute` -- whether two Pauli strings are bitwise commuting
 """
 
 

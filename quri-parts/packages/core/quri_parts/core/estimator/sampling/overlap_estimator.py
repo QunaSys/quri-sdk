@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Overlap estimator (:mod:`quri_parts.core.estimator.sampling.overlap_estimator`)
-===============================================================================
+"""Overlap estimator (:mod:`quri_parts.core.estimator.sampling.overlap_estimator`)
+==================================================================================
 
 Sampling-based overlap (fidelity) estimators between pairs
 of quantum states.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`sampling_overlap_estimate` -- estimate |<a|b>|^2 from samples
 - :func:`create_sampling_overlap_estimator` -- factory for overlap estimator

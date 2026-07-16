@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Pauli grouping (:mod:`quri_parts.core.operator.grouping.pauli_grouping`)
-========================================================================
+"""Pauli grouping (:mod:`quri_parts.core.operator.grouping.pauli_grouping`)
+===========================================================================
 
 Algorithms for grouping Pauli operators into commuting sets
 to reduce the number of measurement circuits.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`individual_pauli_grouping` -- one group per Pauli (no grouping)
 - :func:`bitwise_pauli_grouping` -- group by bitwise commutativity

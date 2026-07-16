@@ -15,7 +15,7 @@ Generates a :class:`~DeviceProperty` for a lattice-surgery-based
 Clifford + T architecture with surface-code QEC, supporting fast,
 intermediate, and compact layout modes.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :func:`generate_device_property` -- build a DeviceProperty
 """

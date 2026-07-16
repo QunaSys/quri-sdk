@@ -8,8 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Top-level package (:mod:`quri_parts.core`)
-==============================================
+"""Core abstractions (:mod:`quri_parts.core`)
+=============================================
 
 Provides the core abstractions for QURI Parts: operators, quantum
 states, estimators, sampling, and measurement.

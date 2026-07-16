@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Estimator (:mod:`quri_parts.core.estimator.sampling.estimator`)
-===============================================================
+"""Estimator (:mod:`quri_parts.core.estimator.sampling.estimator`)
+==================================================================
 
 Construct expectation-value estimators that measure circuits
 and reconstruct operator estimates from sampling counts.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`get_estimate_from_sampling_result` -- convert counts to an operator estimate
 - :func:`sampling_estimate` -- estimate one operator on one state

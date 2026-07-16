@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Differentiation (:mod:`quri_parts.core.utils.differentiation`)
-==============================================================
+"""Differentiation (:mod:`quri_parts.core.utils.differentiation`)
+=================================================================
 
 Numerical differentiation via finite differences for
 functions of parameter vectors.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`DifferentiableObjectProtocol` -- protocol for objects supporting +, -, /
 - :func:`forward_difference_gradient_formula` -- forward-difference gradient

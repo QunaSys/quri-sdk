@@ -9,12 +9,12 @@
 # limitations under the License.
 
 """Qubit mapping (:mod:`quri_parts.backend.qubit_mapping`)
-===========================================================
+==========================================================
 
 Utilities for remapping qubit indices between logical and physical
 layouts, including transparent unmapping of sampling results.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`BackendQubitMapping` -- stores a mapping and its transpiler
 - :class:`QubitMappedSamplingResult` -- unmaps counts automatically

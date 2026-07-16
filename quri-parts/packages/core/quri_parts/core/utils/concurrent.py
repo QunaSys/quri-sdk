@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Concurrent (:mod:`quri_parts.core.utils.concurrent`)
-====================================================
+"""Concurrent (:mod:`quri_parts.core.utils.concurrent`)
+=======================================================
 
 Concurrent execution helper using Python futures.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`execute_concurrently` -- run a callable on each input in parallel
 """

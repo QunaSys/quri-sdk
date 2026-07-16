@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Array (:mod:`quri_parts.core.utils.array`)
-==========================================
+"""Array (:mod:`quri_parts.core.utils.array`)
+=============================================
 
 NumPy array utilities for creating immutable views.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`readonly_array` -- return a read-only view of an ndarray
 """

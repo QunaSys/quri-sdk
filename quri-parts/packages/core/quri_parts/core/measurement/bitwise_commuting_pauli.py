@@ -10,13 +10,14 @@
 
 """
 Bitwise-commuting Pauli measurement
-(:mod:`quri_parts.core.measurement.bitwise_commuting_pauli`)
-==============================================================
+===================================
+
+:mod:`quri_parts.core.measurement.bitwise_commuting_pauli`
 
 Measurement-circuit generation and value reconstruction for
 bitwise-commuting sets of Pauli operators.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`bitwise_commuting_pauli_measurement_circuit` -- build a measurement circuit for commuting Paulis
 - :func:`bitwise_pauli_reconstructor_factory` -- create a value-reconstruction callable

@@ -9,12 +9,12 @@
 # limitations under the License.
 
 """Backend interfaces (:mod:`quri_parts.backend`)
-===================================================
+=================================================
 
 Protocols and data classes for quantum computing backends, including
 sampling jobs, results, and the backend interface itself.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`SamplingBackend` -- protocol for backends that sample circuits
 - :class:`SamplingJob` -- protocol representing an in-flight sampling job

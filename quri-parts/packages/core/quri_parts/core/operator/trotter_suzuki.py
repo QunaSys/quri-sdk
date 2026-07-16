@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Trotter-Suzuki decomposition (:mod:`quri_parts.core.operator.trotter_suzuki`)
-=============================================================================
+"""Trotter-Suzuki decomposition (:mod:`quri_parts.core.operator.trotter_suzuki`)
+================================================================================
 
 Trotter-Suzuki product-formula decomposition of operator
 exponentials into sequences of single-Pauli exponentials.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`ExponentialSinglePauli` -- single-Pauli exponential term (label + coefficient)
 - :func:`trotter_suzuki_decomposition` -- recursive Trotter-Suzuki product formula

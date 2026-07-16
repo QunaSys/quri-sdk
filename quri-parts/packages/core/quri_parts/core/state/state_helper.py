@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-State helper (:mod:`quri_parts.core.state.state_helper`)
-========================================================
+"""State helper (:mod:`quri_parts.core.state.state_helper`)
+===========================================================
 
 Convenience functions for constructing quantum states from
 circuits and initial conditions.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`apply_circuit` -- apply a circuit to a quantum state
 - :func:`quantum_state` -- create a state from qubit count and optional circuit

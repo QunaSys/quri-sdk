@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-State (:mod:`quri_parts.core.state.state`)
-==========================================
+"""State (:mod:`quri_parts.core.state.state`)
+=============================================
 
 Protocols and concrete classes for representing quantum
 states defined by circuits applied to an initial state.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`QuantumState` -- abstract quantum state protocol
 - :class:`CircuitQuantumState` -- state defined by a circuit

@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Computational basis states (:mod:`quri_parts.core.state.comp_basis`)
-====================================================================
+"""Computational basis states (:mod:`quri_parts.core.state.comp_basis`)
+=======================================================================
 
 Computational-basis quantum states and superposition helpers.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`ComputationalBasisState` -- a single computational-basis state
 - :func:`comp_basis_superposition` -- build a superposition of basis states

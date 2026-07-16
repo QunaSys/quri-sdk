@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Gradient (:mod:`quri_parts.core.estimator.gradient`)
-====================================================
+"""Gradient (:mod:`quri_parts.core.estimator.gradient`)
+=======================================================
 
 Gradient estimation of parametric expectation values via
 numerical differentiation and parameter-shift rules.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`numerical_gradient_estimates` -- finite-difference gradient estimate
 - :func:`create_numerical_gradient_estimator` -- factory for numerical gradient estimator

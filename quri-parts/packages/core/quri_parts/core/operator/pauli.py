@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Pauli (:mod:`quri_parts.core.operator.pauli`)
-=============================================
+"""Pauli (:mod:`quri_parts.core.operator.pauli`)
+================================================
 
 Pauli-string primitives: individual Pauli labels, multi-qubit
 Pauli strings, and their algebraic products.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`SinglePauli` -- enum for X, Y, Z Pauli matrices
 - :class:`PauliLabelProvider` -- protocol exposing Pauli-label info

@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Operator (:mod:`quri_parts.core.operator`)
-==========================================
+"""Operator (:mod:`quri_parts.core.operator`)
+=============================================
 
 Pauli operators, labels, and algebraic utilities for
 representing Hamiltonians and observables.

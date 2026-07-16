@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Estimator helpers (:mod:`quri_parts.core.estimator.sampling.estimator_helpers`)
-===============================================================================
+"""Estimator helpers (:mod:`quri_parts.core.estimator.sampling.estimator_helpers`)
+==================================================================================
 
 Helpers for distributing shots across commuting Pauli groups
 and preparing the (circuit, shots) pairs for sampling.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`distribute_shots_among_pauli_sets` -- allocate shots to commuting Pauli groups
 - :func:`get_sampling_circuits_and_shots` -- build (circuit, shots) pairs for sampling
