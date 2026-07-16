@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """NFT optimizer (:mod:`quri_parts.algo.optimizer.nft`)
-========================================================
+=======================================================
 
 Nakanishi-Fujii-Todo (NFT) sequential parameter optimizer that
 exploits the sinusoidal structure of parametric quantum circuits to

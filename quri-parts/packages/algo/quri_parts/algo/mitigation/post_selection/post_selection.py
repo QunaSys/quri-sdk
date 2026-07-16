@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Post-selection (:mod:`quri_parts.algo.mitigation.post_selection.post_selection`)
-=====================================================================================
+===================================================================================
 
 Filter measurement results by a user-defined predicate, discarding
 bit-strings that do not satisfy physical constraints (e.g. fixed

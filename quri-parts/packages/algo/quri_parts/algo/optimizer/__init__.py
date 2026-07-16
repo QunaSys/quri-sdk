@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Optimizers (:mod:`quri_parts.algo.optimizer`)
-=================================================
+================================================
 
 Classical optimizers for variational quantum algorithms.
 

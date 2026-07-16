@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Convergence tolerances (:mod:`quri_parts.algo.optimizer.tolerance`)
-=======================================================================
+======================================================================
 
 Factory functions that return convergence-check callables used by
 the optimizers to decide when to stop iterating.

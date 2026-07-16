@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Two-local circuit (:mod:`quri_parts.algo.ansatz.two_local`)
-===============================================================
+==============================================================
 
 Generic two-local parametric circuit composed of alternating rotation
 and entanglement layers. This module is the foundation for all ansatz

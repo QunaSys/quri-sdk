@@ -1,5 +1,5 @@
 """Z2-symmetry ansatz (:mod:`quri_parts.algo.ansatz.z2_symmetry_preserving`)
-=============================================================================
+============================================================================
 
 Z2-symmetry-preserving real ansatz using Rxx and Rz entanglement gates,
 based on eq.(5) of Garg, Ahmed & Thomasen (2024).

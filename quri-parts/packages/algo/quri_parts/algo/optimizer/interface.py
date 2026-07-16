@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Optimizer interface (:mod:`quri_parts.algo.optimizer.interface`)
-====================================================================
+===================================================================
 
 Abstract types and protocols shared by all optimizers.
 

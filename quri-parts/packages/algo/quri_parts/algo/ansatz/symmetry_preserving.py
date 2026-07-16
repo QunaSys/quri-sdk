@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Symmetry-preserving ansatz (:mod:`quri_parts.algo.ansatz.symmetry_preserving`)
-==================================================================================
+=================================================================================
 
 Particle-number-conserving variational ansatz circuits based on Gard
 et al. (npj Quantum Inf 6, 10, 2020).

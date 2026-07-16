@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Readout mitigation (:mod:`quri_parts.algo.mitigation.readout_mitigation`)
-=============================================================================
+============================================================================
 
 Re-exports from :mod:`~.readout_mitigation.readout_mitigation` for
 measurement-error mitigation via an inverse confusion matrix.

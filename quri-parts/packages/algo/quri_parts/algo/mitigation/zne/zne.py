@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """ZNE implementation (:mod:`quri_parts.algo.mitigation.zne.zne`)
-==================================================================
+=================================================================
 
 Zero-noise extrapolation (ZNE) error mitigation. ZNE scales circuit
 noise by gate folding, evaluates expectation values at multiple noise

@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """CDR implementation (:mod:`quri_parts.algo.mitigation.cdr.cdr`)
-==================================================================
+=================================================================
 
 Clifford data regression (CDR) error mitigation. CDR trains a
 regression model on near-Clifford circuits whose ideal expectation

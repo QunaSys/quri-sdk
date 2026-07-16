@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """L-BFGS optimizer (:mod:`quri_parts.algo.optimizer.lbfgs`)
-=============================================================
+============================================================
 
 Limited-memory BFGS quasi-Newton optimizer with Wolfe line search,
 partially inspired by the SciPy implementation.

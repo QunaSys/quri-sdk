@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Curve-fitting utilities (:mod:`quri_parts.algo.utils.fitting`)
-==================================================================
+=================================================================
 
 Polynomial and exponential curve-fitting helpers used by the ZNE and
 CDR error-mitigation methods.

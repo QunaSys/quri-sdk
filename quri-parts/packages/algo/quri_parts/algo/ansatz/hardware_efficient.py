@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Hardware-efficient ansatz (:mod:`quri_parts.algo.ansatz.hardware_efficient`)
-================================================================================
+===============================================================================
 
 Hardware-efficient variational ansatz circuits using Ry-Rz rotation
 layers and CZ entanglement gates, following Kandala et al. (Nature 549,

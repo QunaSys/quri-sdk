@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Ansatz circuits (:mod:`quri_parts.algo.ansatz`)
-===================================================
+==================================================
 
 Parametric ansatz circuits for variational quantum algorithms.
 

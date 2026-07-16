@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """SPSA optimizer (:mod:`quri_parts.algo.optimizer.spsa`)
-==========================================================
+=========================================================
 
 Simultaneous Perturbation Stochastic Approximation (SPSA) optimizer.
 SPSA estimates the gradient with only two cost-function evaluations

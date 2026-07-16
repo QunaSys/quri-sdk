@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Utility helpers (:mod:`quri_parts.algo.utils`)
-===================================================
+=================================================
 
 Re-exports curve-fitting utilities used by the error-mitigation
 modules (ZNE, CDR).

@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """QURI Parts algo (:mod:`quri_parts.algo`)
-============================================
+===========================================
 
 Top-level package for quantum algorithm building blocks.
 
