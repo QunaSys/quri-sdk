@@ -1,3 +1,13 @@
+"""Utilities (:mod:`quri_parts.qulacs.utils`)
+=============================================
+
+Small helpers working around Qulacs's overly strict type annotations.
+
+Key classes / functions (for quick orientation):
+
+- :func:`cast_to_list` -- cast a numeric sequence or array-like to a list
+"""
+
 from typing import Sequence, TypeVar, Union, cast
 
 import numpy as np

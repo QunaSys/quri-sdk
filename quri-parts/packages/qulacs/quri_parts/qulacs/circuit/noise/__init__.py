@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Noisy circuit conversion (:mod:`quri_parts.qulacs.circuit.noise`)
-=====================================================================
+====================================================================
 
 Re-exports the Rust-accelerated noise-model circuit converter.
 

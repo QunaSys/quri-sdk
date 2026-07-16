@@ -9,12 +9,12 @@
 # limitations under the License.
 
 """Operator conversion for Qulacs (:mod:`quri_parts.qulacs.operator`)
-======================================================================
+=====================================================================
 
 Converts QURI Parts operators and Pauli labels to
 ``qulacs.GeneralQuantumOperator`` with result caching.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`convert_operator` -- convert an Operator or PauliLabel to Qulacs
 """

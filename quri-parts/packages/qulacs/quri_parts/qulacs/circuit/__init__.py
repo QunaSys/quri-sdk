@@ -9,11 +9,11 @@
 # limitations under the License.
 
 """Circuit conversion for Qulacs (:mod:`quri_parts.qulacs.circuit`)
-====================================================================
+===================================================================
 
 Converts QURI Parts gates and circuits to Qulacs objects and vice versa.
 
-Key functions / classes:
+Key functions / classes (for quick orientation):
 
 - :func:`convert_gate` -- convert a single gate to a Qulacs gate
 - :func:`convert_circuit` -- convert a non-parametric circuit to Qulacs

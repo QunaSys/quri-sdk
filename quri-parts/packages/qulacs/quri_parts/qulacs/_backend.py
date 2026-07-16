@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qulacs backend abstraction (:mod:`quri_parts.qulacs._backend`)
+=================================================================
+
+Abstracts state and density-matrix construction so simulator code can
+run against either the default in-memory Qulacs simulator or an
+alternative backend without branching.
+
+Key classes / functions (for quick orientation):
+
+- :class:`QulacsBackend` -- abstract backend interface
+- :class:`DefaultQulacsBackend` -- default in-memory Qulacs backend
+"""
+
 from abc import ABC, abstractmethod
 from typing import cast
 

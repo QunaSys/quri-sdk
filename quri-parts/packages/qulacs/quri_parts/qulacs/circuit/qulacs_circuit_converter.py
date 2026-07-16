@@ -8,13 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qulacs-to-QURI-Parts converter (:mod:`quri_parts.qulacs.circuit.qulacs_circuit_converter`)
-==============================================================================================
+"""
+Qulacs-to-QURI-Parts converter
+==============================
+
+:mod:`quri_parts.qulacs.circuit.qulacs_circuit_converter`
 
 Converts a ``qulacs.QuantumCircuit`` back into a QURI Parts
 :class:`~ImmutableQuantumCircuit`.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`circuit_from_qulacs` -- convert a Qulacs circuit to QURI Parts
 """
