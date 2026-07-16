@@ -8,15 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Active space (:mod:`quri_parts.chem.mol.active_space`)
-======================================================
+"""Active space (:mod:`quri_parts.chem.mol.active_space`)
+=========================================================
 
 Utilities for computing core and active orbital index sets from an
 active-space specification, and converting spatial orbital indices to
 spin-orbital indices.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`get_core_and_active_orbital_indices` -- split orbitals
 - :func:`convert_to_spin_orbital_indices` -- spatial to spin indices

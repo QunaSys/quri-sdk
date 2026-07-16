@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Operator conversion (:mod:`quri_parts.openfermion.operator`)
-=============================================================
+"""Operator conversion (:mod:`quri_parts.openfermion.operator`)
+===============================================================
 
 Conversions between OpenFermion operators and QURI Parts operators.
 

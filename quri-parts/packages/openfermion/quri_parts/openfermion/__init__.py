@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-OpenFermion integration (:mod:`quri_parts.openfermion`)
-=======================================================
+"""OpenFermion integration (:mod:`quri_parts.openfermion`)
+==========================================================
 
 OpenFermion integration for QURI Parts chemistry workflows.
 

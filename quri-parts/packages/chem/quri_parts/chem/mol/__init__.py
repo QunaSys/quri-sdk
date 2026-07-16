@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Molecular data (:mod:`quri_parts.chem.mol`)
-============================================
+"""Molecular data (:mod:`quri_parts.chem.mol`)
+==============================================
 
 Molecular orbital data models and electron integral representations.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`ActiveSpace` / :func:`cas` -- active-space specification
 - :class:`MolecularOrbitals` -- molecular orbital protocol

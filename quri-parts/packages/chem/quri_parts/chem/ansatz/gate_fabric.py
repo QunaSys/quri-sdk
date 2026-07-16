@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Gate-fabric ansatz (:mod:`quri_parts.chem.ansatz.gate_fabric`)
-==============================================================
+"""Gate-fabric ansatz (:mod:`quri_parts.chem.ansatz.gate_fabric`)
+=================================================================
 
 Gate-fabric ansatz for fermionic systems.
 
@@ -18,7 +17,7 @@ Implements the local, expressive, quantum-number-preserving gate-fabric
 ansatz from Anselmetti et al. (2021). Conserves particle number under
 the Jordan-Wigner mapping.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`GateFabric` -- the gate-fabric parametric circuit
 """

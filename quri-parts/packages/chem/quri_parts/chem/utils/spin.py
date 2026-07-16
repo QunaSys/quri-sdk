@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Spin helpers (:mod:`quri_parts.chem.utils.spin`)
-=================================================
+"""Spin helpers (:mod:`quri_parts.chem.utils.spin`)
+===================================================
 
 Spin helper utilities for occupied orbital indices.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`occupation_state_sz` -- compute Sz from occupied orbital indices
 """

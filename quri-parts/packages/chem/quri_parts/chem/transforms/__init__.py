@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Transforms (:mod:`quri_parts.chem.transforms`)
-===============================================
+"""Transforms (:mod:`quri_parts.chem.transforms`)
+=================================================
 
 Abstract fermion-to-qubit mapping interfaces.
 
@@ -19,7 +18,7 @@ Bravyi-Kitaev, and symmetry-conserving Bravyi-Kitaev transformations,
 including state mappers between Fock-space occupations and
 computational-basis states.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`FermionQubitMapperFactory` -- mapping factory protocol
 - :class:`FermionQubitMapping` -- mapping instance protocol

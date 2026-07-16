@@ -8,15 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-k-UpCCGSD (:mod:`quri_parts.openfermion.ansatz.kupccgsd`)
-=========================================================
+"""k-UpCCGSD (:mod:`quri_parts.openfermion.ansatz.kupccgsd`)
+============================================================
 
 k-unitary pair coupled-cluster generalized singles and doubles
 (k-UpCCGSD) ansatz using OpenFermion operator mappings and first-order
 Trotter decomposition.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`KUpCCGSD` -- the k-UpCCGSD parametric circuit
 """

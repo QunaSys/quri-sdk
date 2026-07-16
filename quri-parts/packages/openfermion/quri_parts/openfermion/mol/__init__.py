@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Molecular Hamiltonians (:mod:`quri_parts.openfermion.mol`)
-==========================================================
+"""Molecular Hamiltonians (:mod:`quri_parts.openfermion.mol`)
+=============================================================
 
 Molecular Hamiltonian construction via OpenFermion.
 

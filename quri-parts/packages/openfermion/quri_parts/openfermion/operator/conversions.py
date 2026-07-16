@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-QubitOperator conversion (:mod:`quri_parts.openfermion.operator.conversions`)
-==============================================================================
+"""QubitOperator conversion (:mod:`quri_parts.openfermion.operator.conversions`)
+================================================================================
 
 Convert an OpenFermion ``QubitOperator`` into a QURI Parts
 :class:`~quri_parts.core.operator.Operator`.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`operator_from_openfermion_op` -- QubitOperator to Operator
 """

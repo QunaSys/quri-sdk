@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Qubit mappings (:mod:`quri_parts.openfermion.transforms`)
-=========================================================
+"""Qubit mappings (:mod:`quri_parts.openfermion.transforms`)
+============================================================
 
 Fermion-to-qubit mappings backed by OpenFermion.
 
@@ -19,7 +18,7 @@ from :mod:`quri_parts.chem.transforms`, including operator, state, and
 inverse-state mappers for Jordan-Wigner, Bravyi-Kitaev, and
 symmetry-conserving Bravyi-Kitaev transformations.
 
-Key classes / objects:
+Key classes / objects (for quick orientation):
 
 - :data:`jordan_wigner` -- JW mapper factory singleton
 - :data:`bravyi_kitaev` -- BK mapper factory singleton

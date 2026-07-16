@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-UCC utilities (:mod:`quri_parts.openfermion.utils`)
-===================================================
+"""UCC utilities (:mod:`quri_parts.openfermion.utils`)
+======================================================
 
 Utility functions for building UCC-style circuits with OpenFermion.
 

@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Chemistry ansatze (:mod:`quri_parts.chem.ansatz`)
-==================================================
+"""Chemistry ansatze (:mod:`quri_parts.chem.ansatz`)
+====================================================
 
 Chemistry-motivated parametric quantum circuit ansatze.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`AllSinglesDoubles` -- all singles-and-doubles excitation ansatz
 - :class:`GateFabric` -- gate-fabric ansatz with orbital rotations
