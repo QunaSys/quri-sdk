@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Stim Clifford estimators (:mod:`quri_parts.stim.estimator`)
+==============================================================
+
+Expectation-value estimators that run circuits through stim's
+``stim.TableauSimulator`` for stabilizer-state simulation.
+
+Key functions (for quick orientation):
+
+- :func:`create_stim_clifford_estimator` -- single-state expectation value
+  estimator
+- :func:`create_stim_clifford_concurrent_estimator` -- concurrent
+  expectation value estimator over multiple operators/states
+"""
+
 from typing import TYPE_CHECKING, Any, NamedTuple, Optional, Sequence
 
 import stim

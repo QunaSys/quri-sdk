@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Circuit conversion (:mod:`quri_parts.tensornetwork.circuit`)
+===============================================================
+
+Converts QURI Parts quantum circuits into ``tensornetwork`` node collections,
+representing each circuit as a layer of connected gate tensors with
+per-qubit input and output edges that can be composed or contracted.
+
+Key classes / functions (for quick orientation):
+
+- :class:`TensorNetworkLayer` -- tensor-network representation of a circuit or operator
+- :func:`convert_circuit` -- convert an :class:`~ImmutableQuantumCircuit` to a layer
+- :func:`connect_layers` -- join two :class:`TensorNetworkLayer` instances edge-to-edge
+- :func:`connect_gate` -- wire a converted gate tensor into the running edge map
+- :data:`TensorNetworkTranspiler` -- transpiler decomposing gates into the supported set
+"""
+
 from typing import Any, Callable, Mapping, Optional, Sequence, Union
 
 import tensornetwork as tn

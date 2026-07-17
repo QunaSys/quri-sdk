@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qiskit-based circuit transpiler (:mod:`quri_parts.qiskit.circuit.transpile`)
+===============================================================================
+
+Wraps Qiskit's own transpiler as a QURI Parts
+:class:`~quri_parts.circuit.transpile.CircuitTranspilerProtocol`: converts
+the circuit to Qiskit, runs Qiskit's gate-set decomposition and optimization
+passes, then converts the result back to QURI Parts.
+
+Key classes (for quick orientation):
+
+- :class:`QiskitTranspiler` -- transpile a QURI Parts circuit through
+  Qiskit's transpiler and convert the result back
+"""
+
 from collections.abc import Mapping, Sequence
 from typing import Optional, Union
 

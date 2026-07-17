@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qiskit sampling backend (:mod:`quri_parts.qiskit.backend.sampling`)
+======================================================================
+
+Sampling backend that runs circuits directly on a Qiskit
+``qiskit.providers.backend.Backend`` (e.g. a simulator or device), converting
+and transpiling the circuit, distributing shots across batches, and
+optionally recording data for later replay.
+
+Key classes (for quick orientation):
+
+- :class:`QiskitSamplingBackend` -- run circuits on a Qiskit
+  ``qiskit.providers.backend.Backend``
+- :class:`QiskitSamplingJob` -- sampling job wrapping a Qiskit
+  ``qiskit.providers.Job``
+- :class:`QiskitSamplingResult` -- sampling result parsed from a Qiskit
+  ``qiskit.result.Result``
+"""
+
 from collections.abc import Mapping
 from typing import Any, Optional, Sequence
 

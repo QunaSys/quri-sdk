@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Braket sampling backend (:mod:`quri_parts.braket.backend.sampling`)
+======================================================================
+
+Implements a :class:`~quri_parts.backend.SamplingBackend` that submits QURI
+Parts circuits to a Braket device or simulator, splitting/rounding shot
+counts to respect device limits and optionally recording raw circuit/shot
+data for later replay via :mod:`~quri_parts.braket.backend.saved_sampling`.
+
+Key classes (for quick orientation):
+
+- :class:`BraketSamplingBackend` -- runs circuits on a ``braket.devices.Device``
+- :class:`BraketSamplingJob` -- wraps a ``braket.tasks.QuantumTask``
+- :class:`BraketSamplingResult` -- converts a \
+``braket.tasks.GateModelQuantumTaskResult`` into quri-parts sampling counts
+"""
+
 from collections import Counter
 from collections.abc import Mapping
 from typing import Any, Optional, Sequence, cast

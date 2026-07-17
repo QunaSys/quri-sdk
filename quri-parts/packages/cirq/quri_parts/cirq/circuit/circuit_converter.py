@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""QURI Parts to Cirq conversion (:mod:`quri_parts.cirq.circuit.circuit_converter`)
+===================================================================================
+
+Converts QURI Parts gates/circuits into ``cirq.Operation``/``cirq.Circuit``
+objects, including custom U1/U2/U3 gate classes for phase-shift gates not
+natively provided by Cirq, and defines the transpiler used to prepare
+circuits beforehand.
+
+Key classes / functions (for quick orientation):
+
+- :class:`U1` -- ``cirq.Gate`` implementing a single-qubit phase-shift gate
+- :class:`U2` -- ``cirq.Gate`` implementing the U2 gate as a special case of U3
+- :class:`U3` -- ``cirq.Gate`` implementing the general single-qubit U3 gate
+- :data:`CirqSetTranspiler` -- factory for a transpiler decomposing Pauli \
+and Pauli-rotation gates
+- :func:`convert_gate` -- convert a :class:`~quri_parts.circuit.QuantumGate` \
+to a ``cirq.Operation``
+- :func:`convert_circuit` -- convert a QURI Parts circuit to a ``cirq.Circuit``
+"""
+
 from collections.abc import Mapping
 from typing import Callable, Union
 

@@ -8,6 +8,25 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Braket sampling backends (:mod:`quri_parts.braket.backend`)
+==============================================================
+
+Sampling backends for executing QURI Parts circuits on Amazon Braket
+devices and simulators, including a variant that records raw execution
+data and can later replay it without re-running the device.
+
+Key classes / functions (for quick orientation):
+
+- :class:`BraketSamplingBackend` -- runs circuits via ``braket.devices.Device.run``
+- :class:`BraketSamplingJob` -- job wrapper around a ``braket.tasks.QuantumTask``
+- :class:`BraketSamplingResult` -- result wrapper around a \
+``braket.tasks.GateModelQuantumTaskResult``
+- :class:`BraketSavedDataSamplingBackend` -- replays previously saved sampling data
+- :class:`BraketSavedDataSamplingJob` -- job wrapper for a replayed saved sampling result
+- :class:`BraketSavedDataSamplingResult` -- result wrapper around saved raw counts data
+- :func:`device_connectivity_graph` -- build a qubit connectivity graph for a device
+"""
+
 from .device import device_connectivity_graph
 from .sampling import BraketSamplingBackend, BraketSamplingJob, BraketSamplingResult
 from .saved_sampling import (

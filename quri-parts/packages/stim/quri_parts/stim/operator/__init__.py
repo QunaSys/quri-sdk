@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Stim operator conversion (:mod:`quri_parts.stim.operator`)
+=============================================================
+
+Converts QURI Parts :class:`~Operator`/:class:`~PauliLabel` objects into
+sequences of ``stim.PauliString`` and coefficient pairs, with a per-qubit-count
+cache to avoid re-conversion.
+
+Key functions (for quick orientation):
+
+- :func:`convert_operator` -- convert an operator or Pauli label to
+  ``stim.PauliString`` terms
+"""
+
 from typing import Iterable, Sequence, Union
 
 from stim import PauliString

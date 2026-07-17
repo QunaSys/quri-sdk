@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+IonQ native gate transpilers
+============================
+
+:mod:`quri_parts.ionq.circuit.transpile.ionq_native_transpiler`
+
+Implements the two transpilers that together convert a circuit into IonQ's
+native gate set: :class:`CNOT2RXRYXXTranspiler` decomposes CNOT gates into
+RX/RY/XX gates, and :class:`IonQNativeTranspiler` converts RX/RY/RZ/XX
+gates into GPi/GPi2/MS gates, tracking a running per-qubit phase
+introduced by RZ gates along the way.
+
+Key classes (for quick orientation):
+
+- :class:`IonQNativeTranspiler` -- converts RX, RY, RZ, and XX gates into \
+GPi, GPi2, and MS gates
+- :class:`CNOT2RXRYXXTranspiler` -- decomposes CNOT gates into RX, RY, and \
+XX gates
+"""
+
 from collections import defaultdict
 from collections.abc import MutableMapping, Sequence
 

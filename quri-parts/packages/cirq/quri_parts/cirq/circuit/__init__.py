@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Cirq circuit conversion (:mod:`quri_parts.cirq.circuit`)
+===========================================================
+
+Converts between QURI Parts circuits/gates and ``cirq.Circuit``/
+``cirq.Operation`` objects in both directions, and defines the transpiler
+used to prepare circuits for Cirq's supported gate set.
+
+Key classes / functions (for quick orientation):
+
+- :data:`CirqSetTranspiler` -- factory for a transpiler decomposing Pauli \
+and Pauli-rotation gates for Cirq
+- :func:`convert_gate` -- convert a :class:`~quri_parts.circuit.QuantumGate` \
+to a ``cirq.Operation``
+- :func:`convert_circuit` -- convert a QURI Parts circuit to a ``cirq.Circuit``
+- :func:`circuit_from_cirq` -- convert a ``cirq.Circuit`` to a QURI Parts \
+:class:`~quri_parts.circuit.ImmutableQuantumCircuit`
+"""
+
 from .circuit_converter import CirqSetTranspiler, convert_circuit, convert_gate
 from .cirq_circuit_converter import circuit_from_cirq
 

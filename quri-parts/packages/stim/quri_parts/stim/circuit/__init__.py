@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Stim circuit conversion (:mod:`quri_parts.stim.circuit`)
+===========================================================
+
+Converts QURI Parts Clifford circuits to ``stim.Circuit`` objects, decomposing
+non-native Clifford gates (including Pauli and general Clifford gates) into
+the gate set stim supports.
+
+Key functions (for quick orientation):
+
+- :func:`convert_gate` -- convert a single Clifford gate to stim gate names
+  and target indices
+- :func:`convert_circuit` -- convert an entire circuit to a ``stim.Circuit``
+"""
+
 from typing import Literal, Mapping, Sequence
 
 from stim import Circuit as StimCircuit

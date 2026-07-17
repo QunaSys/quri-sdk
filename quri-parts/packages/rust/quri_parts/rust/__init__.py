@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Rust extension bootstrap (:mod:`quri_parts.rust`)
+====================================================
+
+Loads the compiled `quri_parts_rust` extension and registers its `circuit`
+and `qulacs` submodules under ``sys.modules`` so they are importable as
+`quri_parts.rust.circuit` and `quri_parts.rust.qulacs`. Also patches
+`ParametricQuantumCircuit.__iadd__` to return `NotImplemented` instead of
+raising, so Python falls back to `__radd__` correctly.
+
+Key items (for quick orientation):
+
+- `circuit` -- compiled circuit submodule (gates, parametric circuits,
+  noise, etc.)
+- `qulacs` -- compiled Qulacs-conversion submodule
+"""
+
 import sys
 from typing import Any
 

@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Tensor-network states (:mod:`quri_parts.tensornetwork.state`)
+================================================================
+
+Represents quantum states as tensor networks: converts QURI Parts
+circuit-based states into contractable node collections, provides the zero
+state as a starting point, and supplies MPS/MPO-style node wrappers that
+track per-qubit input/output edges and bond dimension across contractions.
+
+Key classes / functions (for quick orientation):
+
+- :class:`TensorNetworkState` -- tensor-network representation of a quantum state
+- :class:`MultiMappedNode` -- ``tensornetwork.AbstractNode`` wrapper tracking multi-qubit edges
+- :class:`MappedNode` -- single-qubit specialization of :class:`MultiMappedNode`
+- :func:`convert_state` -- convert a :class:`~CircuitQuantumState` to a :class:`TensorNetworkState`
+- :func:`get_zero_state` -- build the all-zeros :class:`TensorNetworkState`
+- :func:`quantum_state_vector_from_tensor_network_state` -- contract into a :class:`~QuantumStateVector`
+"""
+
 from typing import Any, List, Mapping, Optional, Sequence, Text, Union
 
 import numpy as np

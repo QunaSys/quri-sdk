@@ -8,6 +8,34 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Non-relativistic PySCF integrals (:mod:`quri_parts.pyscf.mol.non_relativistic`)
+==================================================================================
+
+Computes non-relativistic AO and MO 1- and 2-electron integrals with PySCF, including
+active-space integrals derived via ``pyscf.mcscf.CASCI``, and converts between spatial and
+spin orbital conventions.
+
+Key classes / functions (for quick orientation):
+
+- :class:`PySCFAO1eInt` -- AO 1-electron integrals computed from a ``pyscf.gto.Mole``
+- :class:`PySCFAO2eInt` -- AO 2-electron integrals computed from a ``pyscf.gto.Mole``
+- :class:`PySCFAOeIntSet` -- AO 1- and 2-electron integrals paired with the nuclear
+  constant
+- :class:`PySCFSpatialMO1eInt` -- spatial MO 1-electron integrals
+- :class:`PySCFSpatialMO2eInt` -- spatial MO 2-electron integrals
+- :class:`PySCFSpinMO1eInt` -- spin MO 1-electron integrals
+- :class:`PySCFSpinMO2eInt` -- spin MO 2-electron integrals
+- :func:`get_ao_1eint` -- build a :class:`PySCFAO1eInt` for a molecule
+- :func:`get_ao_2eint` -- build a :class:`PySCFAO2eInt` for a molecule
+- :func:`get_ao_eint_set` -- build a full AO electron-integral set, optionally
+  materialized in memory
+- :func:`get_active_space_spatial_integrals` -- active-space spatial MO integrals via
+  CASCI
+- :func:`get_active_space_spin_integrals` -- active-space spin MO integrals via CASCI
+- :func:`get_spin_mo_integrals_from_mole` -- spin MO integrals directly from a
+  ``pyscf.gto.Mole``
+"""
+
 from dataclasses import dataclass
 from typing import Optional, Union, cast
 

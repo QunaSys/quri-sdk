@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Qiskit backend helper utilities (:mod:`quri_parts.qiskit.backend.utils`)
+===========================================================================
+
+Shared helper functions used by the Qiskit sampling backends: distributing a
+shot count across batches, reading a backend's min/max shot limits, building
+a qubit-mapping job wrapper together with a default circuit transpiler, and
+converting Qiskit's measurement counts to QURI Parts format.
+
+Key functions (for quick orientation):
+
+- :func:`distribute_backend_shots` -- split a shot count into batches
+  respecting a backend's min/max shot limits
+- :func:`get_backend_min_max_shot` -- read the minimum and maximum shots
+  supported by a Qiskit backend
+- :func:`get_job_mapper_and_circuit_transpiler` -- build a qubit-mapping job
+  wrapper and circuit transpiler pair
+- :func:`convert_qiskit_sampling_count_to_qp_sampling_count` -- convert
+  Qiskit's string-keyed counts to QURI Parts int-keyed counts
+"""
+
 import warnings
 from typing import Callable, Mapping, MutableMapping, Optional, Sequence
 

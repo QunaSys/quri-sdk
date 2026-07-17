@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Cirq to QURI Parts conversion (:mod:`quri_parts.cirq.circuit.cirq_circuit_converter`)
+========================================================================================
+
+Converts ``cirq.Circuit`` objects back into QURI Parts circuits, mapping
+common Cirq gates (Pauli, Clifford, rotation, CNOT/CZ/SWAP, Toffoli) to
+their QURI Parts equivalents and falling back to a unitary-matrix gate for
+anything else.
+
+Key functions (for quick orientation):
+
+- :func:`circuit_from_cirq` -- convert a ``cirq.Circuit`` to a QURI Parts \
+:class:`~quri_parts.circuit.ImmutableQuantumCircuit`
+"""
+
 from collections.abc import Mapping
 from typing import cast
 

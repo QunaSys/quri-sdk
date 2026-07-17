@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Tensor-network samplers (:mod:`quri_parts.tensornetwork.sampler`)
+====================================================================
+
+Sampling backed by exact tensor-network contraction of the full statevector:
+computes measurement-outcome probabilities and draws either ideal
+(probability-weighted) or seeded random samples from them, with concurrent
+and general (state-based) variants matching the core sampler protocols.
+
+Key functions (for quick orientation):
+
+- :func:`create_tensornetwork_sampler` -- build a :class:`~Sampler` using random sampling
+- :func:`create_tensornetwork_ideal_sampler` -- build a :class:`~Sampler` using exact probabilities
+- :func:`create_tensornetwork_concurrent_sampler` -- build a :class:`~ConcurrentSampler`
+- :func:`create_tensornetwork_state_sampler` -- build a :class:`~StateSampler`
+- :func:`create_tensornetwork_general_sampler` -- build a :class:`~GeneralSampler`
+- :func:`tensor_network_state_probabilities` -- compute outcome probabilities for a circuit
+"""
+
 from typing import TYPE_CHECKING, Any, Iterable, Optional
 
 import numpy as np

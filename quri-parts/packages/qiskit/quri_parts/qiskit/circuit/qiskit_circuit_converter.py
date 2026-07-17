@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Circuit conversion from Qiskit
+==============================
+
+:mod:`quri_parts.qiskit.circuit.qiskit_circuit_converter`
+
+Converts a Qiskit ``qiskit.circuit.QuantumCircuit`` into a QURI Parts
+:class:`~quri_parts.circuit.ImmutableQuantumCircuit`, mapping each supported
+Qiskit instruction to its QURI Parts gate equivalent and falling back to a
+unitary-matrix gate for anything else.
+
+Key functions (for quick orientation):
+
+- :func:`circuit_from_qiskit` -- convert a Qiskit
+  ``qiskit.circuit.QuantumCircuit`` to a QURI Parts circuit
+"""
+
 from collections.abc import Mapping
 from typing import Union
 
