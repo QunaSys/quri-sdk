@@ -162,7 +162,7 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
 
     def reset(self) -> None:
         self._gates: list[QuantumGate] = []
-        self._qubit_map_stack: list[dict[Qubit, Qubit]] = []
+        self._qubit_map_undo: list[list[tuple[Qubit, Optional[Qubit]]]] = []
         self._qubit_map: Optional[dict[Qubit, Qubit]] = None
         self._allocator: Optional[QubitAllocator] = None
         self._cache: dict[
@@ -186,15 +186,38 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         circ.extend(self._gates)
         return circ
 
-    def _update_qubit_map(self) -> None:
-        self._qubit_map = {}
+    def _push_qubit_map(self, frame: Mapping[Qubit, Qubit]) -> None:
+        """Compose one frame onto the current qubit map, innermost last.
 
-        for qubit_map in reversed(self._qubit_map_stack):
-            rep = self._qubit_map.copy()
-            for k, v in self._qubit_map.items():
-                if v in qubit_map:
-                    rep[k] = qubit_map[v]
-            self._qubit_map = qubit_map | rep
+        A frame maps the qubits of the sub being entered onto the caller's
+        qubits, so its values are resolved through the map accumulated so far;
+        the entries already in the map are kept, which is what lets qubits of
+        the enclosing subs stay resolvable.  Composition is associative, so
+        doing it one frame at a time gives exactly the same map as folding the
+        whole frame stack from the inside out, at O(frame) instead of
+        O(stack x map) per sub call.
+
+        Values are read before any of them are written back: a frame's keys
+        (the callee's local qubits) and its values (the caller's qubits) are
+        both small local ids and so overlap freely, and composing in place
+        would let an entry resolve through another entry of the same frame.
+        """
+        assert self._qubit_map is not None
+        undo: list[tuple[Qubit, Optional[Qubit]]] = []
+        composed: list[tuple[Qubit, Qubit]] = []
+        for q, v in frame.items():
+            undo.append((q, self._qubit_map.get(q)))
+            composed.append((q, self._qubit_map.get(v, v)))
+        self._qubit_map.update(composed)
+        self._qubit_map_undo.append(undo)
+
+    def _pop_qubit_map(self) -> None:
+        assert self._qubit_map is not None
+        for q, previous in self._qubit_map_undo.pop():
+            if previous is None:
+                del self._qubit_map[q]
+            else:
+                self._qubit_map[q] = previous
 
     def enter_sub(
         self,
@@ -205,11 +228,11 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
     ) -> bool:
         if self._allocator is None:
             self._allocator = QubitAllocator()
-            self._qubit_map_stack.append(dict(self._allocator.allocate_map(sub.qubits)))
+            self._qubit_map = {}
+            self._push_qubit_map(dict(self._allocator.allocate_map(sub.qubits)))
         else:
-            self._qubit_map_stack.append(dict(zip(sub.qubits, qubits)))
-        self._qubit_map_stack.append(dict(self._allocator.allocate_map(sub.aux_qubits)))
-        self._update_qubit_map()
+            self._push_qubit_map(dict(zip(sub.qubits, qubits)))
+        self._push_qubit_map(dict(self._allocator.allocate_map(sub.aux_qubits)))
 
         assert self._qubit_map is not None
         mapped_qs = tuple(self._qubit_map[q].uid for q in sub.qubits)
@@ -231,9 +254,8 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         if self._allocator is None:
             raise ValueError("Uninitialized allocator")
         self._allocator.free_last(len(sub.aux_qubits))
-        self._qubit_map_stack.pop()
-        self._qubit_map_stack.pop()
-        self._update_qubit_map()
+        self._pop_qubit_map()
+        self._pop_qubit_map()
 
         if enter_sub:
             gates = self._gate_stack.pop()
