@@ -8,16 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.problem.models.interface`)
-=====================================================
+"""Interface (:mod:`quri_algo.problem.models.interface`)
+========================================================
 
 Abstract base class for physical system models that expose
 a Hamiltonian.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
-- :class:`HamiltonianMixin`
+- :class:`HamiltonianMixin` -- exposes fermionic and qubit Hamiltonian accessors
 """
 
 

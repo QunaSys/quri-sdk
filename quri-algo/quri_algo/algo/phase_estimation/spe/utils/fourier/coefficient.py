@@ -9,12 +9,14 @@
 # limitations under the License.
 
 """
-Fourier coefficient (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.coefficient`)
-==========================================================================================
+Fourier coefficient
+===================
+
+:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.coefficient`
 
 Base types for SPE Fourier coefficients and their samplers.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`SPEFourierCoefficient` -- Fourier coefficient for SPE.
 - :class:`FourierCoefficientSampler` -- Sampler that samples from the discrete Fourier coefficients.

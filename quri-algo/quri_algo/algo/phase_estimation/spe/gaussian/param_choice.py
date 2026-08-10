@@ -10,13 +10,14 @@
 
 """
 Gaussian parameter selection
-(:mod:`quri_algo.algo.phase_estimation.spe.gaussian.param_choice`)
-===============================================================================================
+============================
+
+:mod:`quri_algo.algo.phase_estimation.spe.gaussian.param_choice`
 
 Parameter selection for Gaussian SPE: integration bounds,
 standard deviation, search grid, and Fourier norm.
 
-Key functions:
+Key functions (for quick orientation):
 
 - :func:`get_gaussian_integration_bound` -- convolution integration bound T
 - :func:`get_gaussian_sigma` -- Gaussian standard deviation sigma

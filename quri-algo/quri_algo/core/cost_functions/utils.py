@@ -8,19 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Utils (:mod:`quri_algo.core.cost_functions.utils`)
-==================================================
+"""Utils (:mod:`quri_algo.core.cost_functions.utils`)
+=====================================================
 
 Circuit and operator utilities for Hilbert-Schmidt test
 cost functions.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
-- :func:`prepare_circuit_hilbert_schmidt_test`
-- :func:`get_local_hs_operator`
-- :func:`get_hs_operator`
-- :func:`expand_circuit` -- Expand circuit.
+- :func:`prepare_circuit_hilbert_schmidt_test` -- build the combined HS-test state
+- :func:`get_local_hs_operator` -- single-qubit-pair overlap operator
+- :func:`get_hs_operator` -- lattice-wide overlap operator, interpolated by alpha
+- :func:`expand_circuit` -- shift and pad a circuit onto a larger qubit register
+- :func:`complex_conjugate_circuit` -- complex-conjugate a circuit by negating rotation angles
 """
 
 
