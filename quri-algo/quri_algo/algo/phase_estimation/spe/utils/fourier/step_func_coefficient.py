@@ -17,7 +17,7 @@ Step-function Fourier coefficient
 Step-function convolution Fourier coefficient sampler for
 LT22-style SPE.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`StepFunctionParam` -- step-function hyper-parameters (d, delta)
 - :class:`StepFunctionSampler` -- sample step-function Fourier coefficients

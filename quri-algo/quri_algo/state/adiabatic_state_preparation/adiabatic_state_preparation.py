@@ -17,7 +17,7 @@ Adiabatic state prep
 Concrete adiabatic state-preparation factory with configurable
 Hamiltonian scheduling.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`AdiabaticTimeEvolutionStateFactory` -- adiabatic state factory with scheduling
 - :func:`get_linear_hamiltonian_mapping` -- linear interpolation schedule

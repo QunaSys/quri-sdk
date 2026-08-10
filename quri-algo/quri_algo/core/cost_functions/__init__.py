@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Cost functions (:mod:`quri_algo.core.cost_functions`)
-=====================================================
+"""Cost functions (:mod:`quri_algo.core.cost_functions`)
+========================================================
 
 Protocols and base classes for variational cost functions
 used in quantum compilation and optimisation.

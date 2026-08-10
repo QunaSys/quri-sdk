@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Models (:mod:`quri_algo.problem.models`)
-========================================
+"""Models (:mod:`quri_algo.problem.models`)
+===========================================
 
 Physical system model definitions (molecular, condensed-matter).
 """

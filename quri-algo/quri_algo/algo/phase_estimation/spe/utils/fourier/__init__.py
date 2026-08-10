@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Fourier (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier`)
-==================================================================
+"""Fourier (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier`)
+=====================================================================
 
 Fourier-coefficient samplers for statistical phase estimation.
 """

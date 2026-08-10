@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.state.adiabatic_state_preparation.interface`)
-========================================================================
+"""Interface (:mod:`quri_algo.state.adiabatic_state_preparation.interface`)
+===========================================================================
 
 Abstract base class for adiabatic state-preparation
 factories.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`AdiabaticTimeEvolutionStateFactoryBase` -- Base class for adiabatic state preparation.
 """

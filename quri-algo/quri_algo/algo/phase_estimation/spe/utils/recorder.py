@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Recorder (:mod:`quri_algo.algo.phase_estimation.spe.utils.recorder`)
-====================================================================
+"""Recorder (:mod:`quri_algo.algo.phase_estimation.spe.utils.recorder`)
+=======================================================================
 
 Recorder for tracking SPE ground-state energy estimation
 resource costs (T_max, T_total, sample counts).
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`SPEGSEERecorder` -- record T_max, T_total, and sample count
 """

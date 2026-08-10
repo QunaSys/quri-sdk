@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Utils (:mod:`quri_algo.circuit.utils`)
-========================================
+"""Utils (:mod:`quri_algo.circuit.utils`)
+=========================================
 
 Utilities for circuit transpilation.
 """

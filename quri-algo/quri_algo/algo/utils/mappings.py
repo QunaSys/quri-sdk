@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Mappings (:mod:`quri_algo.algo.utils.mappings`)
-===============================================
+"""Mappings (:mod:`quri_algo.algo.utils.mappings`)
+==================================================
 
 Circuit-keyed mapping that hashes circuits by gate content.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`CircuitMapping` -- Map an immutable quantum circuit to a value.
 """

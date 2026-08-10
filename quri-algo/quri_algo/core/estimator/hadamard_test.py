@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Hadamard test (:mod:`quri_algo.core.estimator.hadamard_test`)
-=============================================================
+"""Hadamard test (:mod:`quri_algo.core.estimator.hadamard_test`)
+================================================================
 
 Hadamard-test-based estimation of unitary expectation values
 <psi|U|psi> from ancilla qubit measurements.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`HadamardTestMeasurementCount` -- counts container for Hadamard test
 - :class:`HadamardTest` -- estimate <U> via ancilla measurement

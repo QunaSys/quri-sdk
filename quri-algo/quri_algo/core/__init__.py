@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Core (:mod:`quri_algo.core`)
-========================================
+"""Core (:mod:`quri_algo.core`)
+===============================
 
 Core cost functions and estimators for quri-algo.
 """

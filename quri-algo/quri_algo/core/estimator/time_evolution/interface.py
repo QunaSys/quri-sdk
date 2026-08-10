@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.core.estimator.time_evolution.interface`)
-====================================================================
+"""Interface (:mod:`quri_algo.core.estimator.time_evolution.interface`)
+=======================================================================
 
 Abstract interfaces for time-evolution expectation-value
 estimators.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`TimeEvolutionExpectationValueEstimator` -- estimator for :math:`\\langle e^{-iHt} \\rangle`
 - :class:`TimeEvolutionHadamardTest` -- Hadamard-test estimator for time evolution

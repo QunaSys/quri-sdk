@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Fitting (:mod:`quri_algo.algo.phase_estimation.spe.gaussian.fitting`)
-=====================================================================
+"""Fitting (:mod:`quri_algo.algo.phase_estimation.spe.gaussian.fitting`)
+========================================================================
 
 Gaussian-fitting SPE: fit a Gaussian to the discrete signal
 and extract the phase from the fitted mean.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`GaussianFitter` -- least-squares Gaussian distribution fitter
 - :class:`GaussianFittingPhaseEstimation` -- Gaussian-fitting SPE algorithm

@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Time evolution (:mod:`quri_algo.circuit.time_evolution`)
-========================================================
+"""Time evolution (:mod:`quri_algo.circuit.time_evolution`)
+===========================================================
 
 Circuit factories for Hamiltonian time-evolution operators,
 including exact-unitary and Trotter decompositions.

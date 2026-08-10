@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """QAQC compiler (:mod:`quri_algo.algo.compiler.qaqc`)
-=======================================================
+======================================================
 
 Quantum-Assisted Quantum Compilation (QAQC) implementation using
 variational optimization with the Hilbert-Schmidt cost function.

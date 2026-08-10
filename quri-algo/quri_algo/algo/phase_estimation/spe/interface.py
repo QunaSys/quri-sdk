@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.algo.phase_estimation.spe.interface`)
-================================================================
+"""Interface (:mod:`quri_algo.algo.phase_estimation.spe.interface`)
+===================================================================
 
 Abstract interfaces for statistical phase estimation (SPE)
 algorithms and their results.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`SPEResult` -- result dataclass with phase and confidence
 - :class:`StatisticalPhaseEstimation` -- base class for SPE algorithms

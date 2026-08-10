@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.state.interface`)
-============================================
+"""Interface (:mod:`quri_algo.state.interface`)
+===============================================
 
 Abstract state-preparation factory protocols.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`StateFactory` -- Base class for state preparation.
 - :class:`TimeEvolutionStateFactory` -- Base class for state preparation that relies on Hamiltonian

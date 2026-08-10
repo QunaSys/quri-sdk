@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Trotter (:mod:`quri_algo.core.estimator.time_evolution.trotter`)
-================================================================
+"""Trotter (:mod:`quri_algo.core.estimator.time_evolution.trotter`)
+===================================================================
 
 Trotterised time-evolution estimator using the Hadamard test.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`TrotterTimeEvolutionHadamardTest` -- <exp(-iHt)> via Trotter Hadamard test
 """

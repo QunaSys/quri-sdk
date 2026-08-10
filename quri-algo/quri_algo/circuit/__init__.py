@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Circuit (:mod:`quri_algo.circuit`)
-========================================
+"""Circuit (:mod:`quri_algo.circuit`)
+=====================================
 
 Circuit factories and interfaces for quri-algo algorithms.
 """

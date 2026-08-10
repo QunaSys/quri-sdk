@@ -8,13 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Interface (:mod:`quri_algo.circuit.time_evolution.interface`)
-=============================================================
+"""Interface (:mod:`quri_algo.circuit.time_evolution.interface`)
+================================================================
 
 Protocols for time-evolution circuit factories.
 
-Key classes:
+Key classes (for quick orientation):
 
 - :class:`TimeEvolutionCircuitFactory` -- build exp(-iHt) circuits
 - :class:`ControlledTimeEvolutionCircuitFactory` -- build controlled exp(-iHt) circuits

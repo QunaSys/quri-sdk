@@ -8,9 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-QPE (:mod:`quri_algo.circuit_lib.qpe`)
-======================================
+"""QPE (:mod:`quri_algo.circuit_lib.qpe`)
+=========================================
 
 Quantum phase estimation circuit subroutine defined with
 qsub primitives.

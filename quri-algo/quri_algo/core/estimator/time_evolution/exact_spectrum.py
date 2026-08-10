@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Exact spectrum (:mod:`quri_algo.core.estimator.time_evolution.exact_spectrum`)
-==============================================================================
+"""Exact spectrum (:mod:`quri_algo.core.estimator.time_evolution.exact_spectrum`)
+=================================================================================
 
 Exact time-evolution estimator using full matrix
 exponentiation of the Hamiltonian spectrum.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`ExactTimeEvolutionExpectationValueEstimator` -- Estimate with matrix multiplication.
 """

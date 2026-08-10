@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Statistical phase estimation (:mod:`quri_algo.algo.phase_estimation.spe`)
-=============================================================================
+============================================================================
 
 Re-exports for SPE algorithms: Gaussian fitting and LT22 variants.
 """

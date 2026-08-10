@@ -8,14 +8,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Hadamard test (:mod:`quri_algo.circuit.hadamard_test`)
-======================================================
+"""Hadamard test (:mod:`quri_algo.circuit.hadamard_test`)
+=========================================================
 
 Circuit factories for Hadamard-test circuits that estimate
 expectation values via an ancilla qubit.
 
-Key classes / functions:
+Key classes / functions (for quick orientation):
 
 - :class:`HadamardTestCircuitFactory` -- factory for Hadamard-test circuits
 - :func:`construct_hadamard_circuit` -- build a Hadamard-test circuit
