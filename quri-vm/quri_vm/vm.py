@@ -9,7 +9,7 @@
 # limitations under the License.
 
 """Quantum Virtual Machine (:mod:`quri_vm.vm`)
-===============================================
+==============================================
 
 Provides the :class:`VM` class, the main entry point for executing and
 analyzing quantum programs across different architectures and devices.
