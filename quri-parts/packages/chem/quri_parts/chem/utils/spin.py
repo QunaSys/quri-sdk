@@ -13,7 +13,7 @@
 
 Spin helper utilities for occupied orbital indices.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`occupation_state_sz` -- compute Sz from occupied orbital indices
 """

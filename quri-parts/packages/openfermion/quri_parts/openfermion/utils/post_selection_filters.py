@@ -15,7 +15,7 @@ Post-selection filter factories for measurement results obtained under
 different fermion-to-qubit mappings, checking electron number and
 optionally spin conservation.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_jw_electron_number_post_selection_filter_fn`
 - :func:`create_bk_electron_number_post_selection_filter_fn`

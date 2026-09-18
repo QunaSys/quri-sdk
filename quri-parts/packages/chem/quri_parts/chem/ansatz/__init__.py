@@ -13,7 +13,7 @@
 
 Chemistry-motivated parametric quantum circuit ansatze.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`AllSinglesDoubles` -- all singles-and-doubles excitation ansatz
 - :class:`GateFabric` -- gate-fabric ansatz with orbital rotations

@@ -18,7 +18,7 @@ Bravyi-Kitaev, and symmetry-conserving Bravyi-Kitaev transformations,
 including state mappers between Fock-space occupations and
 computational-basis states.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`FermionQubitMapperFactory` -- mapping factory protocol
 - :class:`FermionQubitMapping` -- mapping instance protocol

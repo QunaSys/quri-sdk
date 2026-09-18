@@ -17,7 +17,7 @@ Provides helpers to enumerate single and double excitations given a
 number of spin orbitals and fermions, and functions to append the
 corresponding Givens-rotation gates to a parametric circuit.
 
-Key functions / types (for quick orientation):
+Contents:
 
 - :func:`excitations` -- enumerate single and double excitation indices
 - :func:`add_single_excitation_circuit` -- Givens rotation gate

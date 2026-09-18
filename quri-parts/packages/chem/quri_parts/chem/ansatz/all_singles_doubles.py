@@ -17,7 +17,7 @@ Provides a parametric circuit that applies all single and double
 particle-conserving excitation gates, preserving particle number and
 spin under the Jordan-Wigner mapping.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`AllSinglesDoubles` -- the ASD parametric circuit
 """

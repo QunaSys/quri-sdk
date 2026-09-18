@@ -17,7 +17,7 @@ Provides a parametric quantum circuit that conserves the number of
 particles and spin under the Jordan-Wigner mapping, using controlled
 rotation gates.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ParticleConservingU1` -- the U1 parametric circuit
 """

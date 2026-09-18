@@ -14,7 +14,7 @@
 Convert an OpenFermion ``QubitOperator`` into a QURI Parts
 :class:`~quri_parts.core.operator.Operator`.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`operator_from_openfermion_op` -- QubitOperator to Operator
 """

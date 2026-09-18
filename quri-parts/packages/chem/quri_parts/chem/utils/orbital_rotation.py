@@ -17,7 +17,7 @@ Implements the particle-number-preserving orbital rotation gate
 from Anselmetti et al. (2021), composed of two single-excitation
 (Givens rotation) sub-gates.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`add_orbital_rotation_gate` -- append orbital rotation to circuit
 """

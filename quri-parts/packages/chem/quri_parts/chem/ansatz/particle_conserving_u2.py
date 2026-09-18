@@ -17,7 +17,7 @@ Provides a parametric quantum circuit that conserves particle number
 and spin under the Jordan-Wigner mapping, using per-qubit RZ rotations
 and controlled RX exchange gates.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ParticleConservingU2` -- the U2 parametric circuit
 """

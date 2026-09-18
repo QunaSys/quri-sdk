@@ -15,7 +15,7 @@ Construct qubit-mapped molecular Hamiltonians from electron integrals
 using OpenFermion's ``InteractionOperator`` and fermion-to-qubit
 transformations.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`get_qubit_mapped_hamiltonian` -- integrals to qubit Operator
 - :func:`get_fermionic_hamiltonian` -- integrals to InteractionOperator

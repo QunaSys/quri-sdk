@@ -15,7 +15,7 @@ Trotterised unitary coupled-cluster singles and doubles (UCCSD) ansatz
 using OpenFermion operator mappings, with optional spin-singlet symmetry
 adaptation.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TrotterUCCSD` -- the UCCSD parametric circuit
 """

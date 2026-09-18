@@ -18,7 +18,7 @@ Appends parametric Pauli-rotation gates to a circuit that implement
 the first-order Trotter decomposition of exponentiated single and
 double excitation operators, mapped to qubits via OpenFermion.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`add_exp_excitation_gates_trotter_decomposition`
 - :func:`create_anti_hermitian_sd_excitation_operator`

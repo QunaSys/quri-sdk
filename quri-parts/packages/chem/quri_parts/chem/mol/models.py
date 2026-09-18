@@ -18,7 +18,7 @@ Defines protocol classes for atomic-orbital (AO) and molecular-orbital
 well as the :class:`ActiveSpace` dataclass and
 :class:`ActiveSpaceMolecularOrbitals` container.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ActiveSpace` -- frozen dataclass for CAS specification
 - :class:`MolecularOrbitals` -- protocol for molecular orbital data

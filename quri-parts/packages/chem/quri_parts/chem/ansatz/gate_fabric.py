@@ -17,7 +17,7 @@ Implements the local, expressive, quantum-number-preserving gate-fabric
 ansatz from Anselmetti et al. (2021). Conserves particle number under
 the Jordan-Wigner mapping.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`GateFabric` -- the gate-fabric parametric circuit
 """

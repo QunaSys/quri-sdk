@@ -18,7 +18,7 @@ from :mod:`quri_parts.chem.transforms`, including operator, state, and
 inverse-state mappers for Jordan-Wigner, Bravyi-Kitaev, and
 symmetry-conserving Bravyi-Kitaev transformations.
 
-Key classes / objects (for quick orientation):
+Contents:
 
 - :data:`jordan_wigner` -- JW mapper factory singleton
 - :data:`bravyi_kitaev` -- BK mapper factory singleton

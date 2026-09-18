@@ -15,7 +15,7 @@ k-unitary pair coupled-cluster generalized singles and doubles
 (k-UpCCGSD) ansatz using OpenFermion operator mappings and first-order
 Trotter decomposition.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`KUpCCGSD` -- the k-UpCCGSD parametric circuit
 """

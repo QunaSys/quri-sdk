@@ -17,7 +17,7 @@ Provides :data:`EnergyGradientEstimator`, a callable type for computing
 the gradient of the energy with respect to Hamiltonian parameters, and
 a factory function to create such estimators from a quantum estimator.
 
-Key items (for quick orientation):
+Contents:
 
 - :data:`EnergyGradientEstimator` -- gradient estimator type alias
 - :func:`create_energy_gradient_estimator` -- factory function
