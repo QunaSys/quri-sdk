@@ -14,7 +14,7 @@
 Polynomial and exponential curve-fitting helpers used by the ZNE and
 CDR error-mitigation methods.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`FittedResult` -- dataclass holding fitted params and value
 - :func:`polynomial_fitting` -- polynomial least-squares fit

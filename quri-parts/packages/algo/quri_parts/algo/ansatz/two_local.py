@@ -15,7 +15,7 @@ Generic two-local parametric circuit composed of alternating rotation
 and entanglement layers. This module is the foundation for all ansatz
 circuits in :mod:`quri_parts.algo.ansatz`.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TwoLocal` -- two-local circuit with user-defined layers
 - :class:`EntanglementPatternType` -- FULL, LINEAR, CIRCULAR patterns

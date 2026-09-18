@@ -13,7 +13,7 @@
 
 Parametric ansatz circuits for variational quantum algorithms.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TwoLocal` -- generic two-local rotation+entanglement circuit
 - :class:`HardwareEfficient` -- hardware-efficient ansatz (Ry-Rz + CZ)
