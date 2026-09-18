@@ -14,7 +14,7 @@
 Discrete signal functions Z_F(x) constructed from Fourier
 coefficient samples for statistical phase estimation.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SPEDiscreteSignalFunction` -- discrete Fourier signal Z_F(x)
 - :class:`SPEDiscreteSignalGenerator` -- base class for signal generators

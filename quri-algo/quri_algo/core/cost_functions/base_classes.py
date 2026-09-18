@@ -14,7 +14,7 @@
 Abstract protocols and base classes for cost functions
 that evaluate circuit quality during compilation.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`CostFunction` -- protocol for callable cost functions
 - :class:`NonLocalCostFunction` -- cost function using full state

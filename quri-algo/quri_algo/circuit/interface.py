@@ -13,7 +13,7 @@
 
 Base protocol for circuit factory callables.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`CircuitFactory` -- protocol for circuit-producing callables
 """

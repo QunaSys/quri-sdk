@@ -14,7 +14,7 @@
 Recorder for tracking SPE ground-state energy estimation
 resource costs (T_max, T_total, sample counts).
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SPEGSEERecorder` -- record T_max, T_total, and sample count
 """

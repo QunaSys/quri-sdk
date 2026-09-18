@@ -14,7 +14,7 @@
 Abstract problem protocol that all algorithm targets
 must implement.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Problem` -- protocol for algorithm target problems
 """

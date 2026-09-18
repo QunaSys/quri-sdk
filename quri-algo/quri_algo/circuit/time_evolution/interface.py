@@ -13,7 +13,7 @@
 
 Protocols for time-evolution circuit factories.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TimeEvolutionCircuitFactory` -- build exp(-iHt) circuits
 - :class:`ControlledTimeEvolutionCircuitFactory` -- build controlled exp(-iHt) circuits

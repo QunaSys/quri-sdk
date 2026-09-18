@@ -16,7 +16,7 @@
 
 Protocol for qsub-based time-evolution operator factories.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TimeEvolutionOpFactory` -- protocol for time-evolution Op builders
 """

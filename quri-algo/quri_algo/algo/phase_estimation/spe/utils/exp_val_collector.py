@@ -17,7 +17,7 @@ Expectation-value collector
 Collect unitary power expectation values <psi|U^k|psi>
 for statistical phase estimation.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SPESample` -- sampled Fourier coefficient and mode
 - :class:`ExpectationValueCollector` -- compute <psi|U^k|psi> for sampled k

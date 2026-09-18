@@ -14,7 +14,7 @@
 Abstract interfaces for expectation-value estimators used
 throughout the algorithm layer.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ExpectationValueEstimator` -- protocol for <O> estimation
 - :class:`OperatorPowerEstimatorBase` -- base for <O^k> power estimators

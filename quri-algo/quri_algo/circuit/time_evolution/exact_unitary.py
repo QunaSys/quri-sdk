@@ -14,7 +14,7 @@
 Circuit factories that build time-evolution circuits from the
 exact unitary matrix exp(-iHt).
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ExactUnitaryTimeEvolutionCircuitFactory` -- exp(-iHt) via exact unitary
 - :class:`ExactUnitaryControlledTimeEvolutionCircuitFactory` -- controlled exp(-iHt) via exact unitary

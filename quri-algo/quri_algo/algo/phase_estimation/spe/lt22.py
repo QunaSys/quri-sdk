@@ -14,7 +14,7 @@
 Lin-Tong 2022 statistical phase estimation and ground-state
 energy estimation algorithms.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`LT22PostProcessParam` -- post-processing hyper-parameters
 - :class:`LT22PhaseEstimation` -- LT22 phase estimation via CDF inversion

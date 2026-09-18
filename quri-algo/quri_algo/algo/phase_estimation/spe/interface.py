@@ -14,7 +14,7 @@
 Abstract interfaces for statistical phase estimation (SPE)
 algorithms and their results.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SPEResult` -- result dataclass with phase and confidence
 - :class:`StatisticalPhaseEstimation` -- base class for SPE algorithms

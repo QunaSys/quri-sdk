@@ -14,7 +14,7 @@
 Gaussian-fitting SPE: fit a Gaussian to the discrete signal
 and extract the phase from the fitted mean.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`GaussianFitter` -- least-squares Gaussian distribution fitter
 - :class:`GaussianFittingPhaseEstimation` -- Gaussian-fitting SPE algorithm

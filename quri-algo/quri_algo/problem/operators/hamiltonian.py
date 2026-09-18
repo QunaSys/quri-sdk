@@ -13,7 +13,7 @@
 
 Hamiltonian representations in fermionic and qubit forms.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Hamiltonian` -- abstract encoded Hamiltonian
 - :class:`QubitHamiltonian` -- Hamiltonian as a qubit Operator

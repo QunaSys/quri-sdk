@@ -13,7 +13,7 @@
 
 Trotterised time-evolution estimator using the Hadamard test.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TrotterTimeEvolutionHadamardTest` -- <exp(-iHt)> via Trotter Hadamard test
 """

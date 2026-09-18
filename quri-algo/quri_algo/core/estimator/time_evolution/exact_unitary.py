@@ -14,7 +14,7 @@
 Exact unitary time-evolution estimator using the Hadamard
 test with the full unitary matrix.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ExactUnitaryTimeEvolutionHadamardTest` -- <exp(-iHt)> via exact unitary Hadamard test
 """

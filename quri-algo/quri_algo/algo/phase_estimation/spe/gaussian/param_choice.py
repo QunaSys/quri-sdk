@@ -17,7 +17,7 @@ Gaussian parameter selection
 Parameter selection for Gaussian SPE: integration bounds,
 standard deviation, search grid, and Fourier norm.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`get_gaussian_integration_bound` -- convolution integration bound T
 - :func:`get_gaussian_sigma` -- Gaussian standard deviation sigma
