@@ -17,7 +17,7 @@ Provides concrete array-backed AO integral classes and functions for
 computing effective active-space electron integrals (core energy,
 1e and 2e terms) as well as spatial-to-spin orbital conversions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`AO1eIntArray` / :class:`AO2eIntArray` -- array-backed AO ints
 - :class:`AOeIntArraySet` -- AO integral set stored in memory

@@ -13,7 +13,7 @@
 
 Molecular orbital data models and electron integral representations.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`ActiveSpace` / :func:`cas` -- active-space specification
 - :class:`MolecularOrbitals` -- molecular orbital protocol

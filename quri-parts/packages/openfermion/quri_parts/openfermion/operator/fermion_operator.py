@@ -14,7 +14,7 @@
 Thin wrapper around OpenFermion's ``FermionOperator`` and utilities for
 checking particle-number and spin symmetry.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`FermionOperator` -- wrapper with :meth:`hermitian_conjugated`
 - :func:`fermion_operator_from_openfermion_op` -- conversion helper
