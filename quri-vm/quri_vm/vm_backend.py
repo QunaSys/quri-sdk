@@ -14,7 +14,7 @@
 Defines the abstract backend interface and lowering levels used by the
 VM to translate and execute quantum programs on specific architectures.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`LoweringLevel` -- enum of circuit-lowering granularities
 - :class:`AnalyzeResult` -- dataclass holding cost-analysis results

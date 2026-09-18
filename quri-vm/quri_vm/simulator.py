@@ -14,7 +14,7 @@
 Provides the simulator interface and default Qulacs implementation used
 by the VM for sampling and estimation at the logical-circuit level.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`LogicalCircuitSimulator` -- abstract simulator interface
 - :class:`QulacsSimulator` -- Qulacs-backed implementation

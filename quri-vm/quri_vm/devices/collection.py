@@ -14,7 +14,7 @@
 Metadata records for real quantum devices and a chronological
 scatter-plot helper for comparing them.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`DeviceType` -- hardware modality (superconducting, ion-trap, neutral-atom)
 - :class:`DeviceMetadata` -- device record (provider, year, qec, DeviceProperty, ...)

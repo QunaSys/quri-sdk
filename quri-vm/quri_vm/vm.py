@@ -17,7 +17,7 @@ The :mod:`quri_vm` namespace package re-exports :class:`VM` together
 with the simulator and backend types defined in
 :mod:`quri_vm.simulator` and :mod:`quri_vm.vm_backend`.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`VM` -- executor and analyzer of quantum programs
 """
