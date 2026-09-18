@@ -14,7 +14,7 @@
 Construct expectation-value estimators that measure circuits
 and reconstruct operator estimates from sampling counts.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`get_estimate_from_sampling_result` -- convert counts to an operator estimate
 - :func:`sampling_estimate` -- estimate one operator on one state

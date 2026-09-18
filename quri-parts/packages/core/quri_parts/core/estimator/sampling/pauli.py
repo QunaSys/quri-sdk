@@ -14,7 +14,7 @@
 Low-level Pauli expectation value and covariance estimators
 that operate on raw measurement counts.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`general_pauli_expectation_estimator` -- estimate <P> from counts
 - :func:`general_pauli_sum_expectation_estimator` -- estimate <sum_i c_i P_i> from counts

@@ -14,7 +14,7 @@
 Statistical estimators operating on count dictionaries
 (mapping from values to occurrence counts).
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`count_mean` -- mean from count statistics
 - :func:`count_var` -- sample variance from count statistics

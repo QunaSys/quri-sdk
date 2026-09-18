@@ -14,7 +14,7 @@
 Protocols and concrete classes for representing quantum
 states defined by circuits applied to an initial state.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`QuantumState` -- abstract quantum state protocol
 - :class:`CircuitQuantumState` -- state defined by a circuit

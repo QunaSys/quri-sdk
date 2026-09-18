@@ -13,7 +13,7 @@
 
 Quantum states defined by explicit state-vector arrays.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`QuantumStateVectorMixin` -- mixin providing vector property
 - :class:`QuantumStateVector` -- concrete state-vector quantum state

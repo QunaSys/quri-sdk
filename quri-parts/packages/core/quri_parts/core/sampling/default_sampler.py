@@ -14,7 +14,7 @@
 The default sampler instance used when no sampler is explicitly
 provided, backed by the Qulacs vector simulator.
 
-Key items (for quick orientation):
+Contents:
 
 - :data:`DEFAULT_SAMPLER` -- default Qulacs-based sampler instance
 """

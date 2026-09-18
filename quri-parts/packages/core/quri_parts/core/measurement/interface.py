@@ -14,7 +14,7 @@
 Protocols and data classes defining measurement schemes for
 sets of commutable Pauli operators.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`CommutablePauliSetMeasurement` -- measurement scheme for commutable Paulis
 - :class:`CommutablePauliSetMeasurementTuple` -- named-tuple variant of the above

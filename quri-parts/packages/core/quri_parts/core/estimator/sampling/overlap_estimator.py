@@ -14,7 +14,7 @@
 Sampling-based overlap (fidelity) estimators between pairs
 of quantum states.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`sampling_overlap_estimate` -- estimate |<a|b>|^2 from samples
 - :func:`create_sampling_overlap_estimator` -- factory for overlap estimator

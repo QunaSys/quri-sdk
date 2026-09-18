@@ -13,7 +13,7 @@
 
 Sparse-matrix construction from Pauli operators.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`get_sparse_matrix` -- convert PauliLabel/Operator to scipy sparse matrix
 """

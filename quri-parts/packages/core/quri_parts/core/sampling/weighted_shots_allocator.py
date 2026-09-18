@@ -14,7 +14,7 @@
 Generic (type-parameterised) shot-allocation factories that
 work with user-defined weight types.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_equipartition_generic_shots_allocator` -- equal shots per group (generic)
 - :func:`create_proportional_generic_shots_allocator` -- proportional allocation (generic)

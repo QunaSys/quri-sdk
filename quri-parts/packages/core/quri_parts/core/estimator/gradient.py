@@ -14,7 +14,7 @@
 Gradient estimation of parametric expectation values via
 numerical differentiation and parameter-shift rules.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`numerical_gradient_estimates` -- finite-difference gradient estimate
 - :func:`create_numerical_gradient_estimator` -- factory for numerical gradient estimator

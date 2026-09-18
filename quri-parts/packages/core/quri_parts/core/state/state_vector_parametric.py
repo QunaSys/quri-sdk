@@ -14,7 +14,7 @@
 Parametric quantum states backed by a state vector with
 unbound circuit parameters.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ParametricQuantumStateVector` -- parametric state with vector representation
 """

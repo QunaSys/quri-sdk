@@ -14,7 +14,7 @@
 Factories for shot-allocation strategies that distribute
 a total shot budget across commuting Pauli groups.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_equipartition_shots_allocator` -- equal shots per group
 - :func:`create_proportional_shots_allocator` -- shots proportional to coefficient weights

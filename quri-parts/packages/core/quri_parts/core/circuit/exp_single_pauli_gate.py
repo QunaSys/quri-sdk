@@ -14,7 +14,7 @@
 Convert a single-Pauli exponential gate into native
 rotation gates.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_exp_single_pauli_gate` -- decompose exp(i*a*P) into rotation gates
 """

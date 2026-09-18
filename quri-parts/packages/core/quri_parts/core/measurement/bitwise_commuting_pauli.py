@@ -17,7 +17,7 @@ Bitwise-commuting Pauli measurement
 Measurement-circuit generation and value reconstruction for
 bitwise-commuting sets of Pauli operators.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`bitwise_commuting_pauli_measurement_circuit` -- build a measurement circuit for commuting Paulis
 - :func:`bitwise_pauli_reconstructor_factory` -- create a value-reconstruction callable

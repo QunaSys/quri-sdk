@@ -17,7 +17,7 @@ Commuting-Pauli exponentials
 Append parametric gates that implement the exponential of a
 sum of mutually commuting Pauli terms.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`add_parametric_commuting_paulis_exp_gate` -- append exp(i*theta*P) gates for commuting Paulis
 """

@@ -14,7 +14,7 @@
 Parametric quantum states whose circuits contain unbound
 parameters, resolved at evaluation time.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ParametricCircuitQuantumStateMixin` -- mixin for parametric circuit states
 - :class:`ParametricCircuitQuantumState` -- concrete parametric circuit state

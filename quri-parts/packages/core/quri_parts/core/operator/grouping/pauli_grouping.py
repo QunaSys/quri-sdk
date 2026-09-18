@@ -14,7 +14,7 @@
 Algorithms for grouping Pauli operators into commuting sets
 to reduce the number of measurement circuits.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`individual_pauli_grouping` -- one group per Pauli (no grouping)
 - :func:`bitwise_pauli_grouping` -- group by bitwise commutativity

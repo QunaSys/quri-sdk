@@ -14,7 +14,7 @@
 Hessian estimation of parametric expectation values via
 the parameter-shift rule.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`parameter_shift_hessian_estimates` -- parameter-shift Hessian estimate
 - :func:`create_parameter_shift_hessian_estimator` -- factory for parameter-shift Hessian estimator

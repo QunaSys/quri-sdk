@@ -14,7 +14,7 @@
 Clifford-gate conjugation of Pauli operators, mapping
 P to U^dag P U for Clifford gates U.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`clifford_gate_conjugation` -- conjugate a PauliLabel by a Clifford gate
 """

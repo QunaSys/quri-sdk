@@ -14,7 +14,7 @@
 Convenience functions for constructing quantum states from
 circuits and initial conditions.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`apply_circuit` -- apply a circuit to a quantum state
 - :func:`quantum_state` -- create a state from qubit count and optional circuit
