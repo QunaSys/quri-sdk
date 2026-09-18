@@ -16,7 +16,7 @@ from a live Braket device can be captured and serialized to JSON, then
 replayed deterministically later via :class:`BraketSavedDataSamplingBackend`
 without contacting the device again.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BraketSavedDataSamplingResult` -- rebuilds quri-parts sampling \
 counts from saved raw Braket measurement counts

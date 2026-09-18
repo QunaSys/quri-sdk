@@ -15,7 +15,7 @@ Sampling backends for executing QURI Parts circuits on Amazon Braket
 devices and simulators, including a variant that records raw execution
 data and can later replay it without re-running the device.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BraketSamplingBackend` -- runs circuits via ``braket.devices.Device.run``
 - :class:`BraketSamplingJob` -- job wrapper around a ``braket.tasks.QuantumTask``

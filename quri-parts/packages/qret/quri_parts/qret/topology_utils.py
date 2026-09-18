@@ -4,7 +4,7 @@
 Generates plane surface-code topology descriptions, sized to hold a requested qubit count
 plus slack and magic-state factories, and writes them out as YAML.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TopologySpec` -- derives grid width/height and site counts from required
   qubits, slack, and factory count

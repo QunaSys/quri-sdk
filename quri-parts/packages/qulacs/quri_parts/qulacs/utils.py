@@ -3,7 +3,7 @@
 
 Small helpers working around Qulacs's overly strict type annotations.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`cast_to_list` -- cast a numeric sequence or array-like to a list
 """

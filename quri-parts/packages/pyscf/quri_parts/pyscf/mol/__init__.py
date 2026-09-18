@@ -14,7 +14,7 @@
 Re-exports the molecular-orbital data model and the AO/MO electron-integral computation
 routines built on PySCF.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`PySCFMolecularOrbitals` -- molecular orbitals backed by a ``pyscf.gto.Mole`` and
   MO coefficients

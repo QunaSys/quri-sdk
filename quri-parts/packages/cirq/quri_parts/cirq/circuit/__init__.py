@@ -15,7 +15,7 @@ Converts between QURI Parts circuits/gates and ``cirq.Circuit``/
 ``cirq.Operation`` objects in both directions, and defines the transpiler
 used to prepare circuits for Cirq's supported gate set.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`CirqSetTranspiler` -- factory for a transpiler decomposing Pauli \
 and Pauli-rotation gates for Cirq

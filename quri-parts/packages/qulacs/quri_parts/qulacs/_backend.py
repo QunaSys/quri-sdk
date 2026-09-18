@@ -15,7 +15,7 @@ Abstracts state and density-matrix construction so simulator code can
 run against either the default in-memory Qulacs simulator or an
 alternative backend without branching.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QulacsBackend` -- abstract backend interface
 - :class:`DefaultQulacsBackend` -- default in-memory Qulacs backend

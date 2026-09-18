@@ -16,7 +16,7 @@ objects, including custom U1/U2/U3 gate classes for phase-shift gates not
 natively provided by Cirq, and defines the transpiler used to prepare
 circuits beforehand.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`U1` -- ``cirq.Gate`` implementing a single-qubit phase-shift gate
 - :class:`U2` -- ``cirq.Gate`` implementing the U2 gate as a special case of U3

@@ -14,7 +14,7 @@
 Defines the string literal identifiers used to name IonQ's native gates
 (GPi, GPi2, XX, MS) within QURI Parts gate objects.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`GPi` -- name of the native single-qubit GPi gate
 - :data:`GPi2` -- name of the native single-qubit GPi2 gate

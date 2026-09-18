@@ -15,7 +15,7 @@ Computes non-relativistic AO and MO 1- and 2-electron integrals with PySCF, incl
 active-space integrals derived via ``pyscf.mcscf.CASCI``, and converts between spatial and
 spin orbital conventions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`PySCFAO1eInt` -- AO 1-electron integrals computed from a ``pyscf.gto.Mole``
 - :class:`PySCFAO2eInt` -- AO 2-electron integrals computed from a ``pyscf.gto.Mole``

@@ -14,7 +14,7 @@
 Defines the PySCF-backed molecular-orbital data model used throughout the PySCF integral
 routines.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`PySCFMolecularOrbitals` -- molecular orbitals wrapping a ``pyscf.gto.Mole`` and MO
   coefficients

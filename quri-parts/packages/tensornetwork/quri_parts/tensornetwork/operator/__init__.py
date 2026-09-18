@@ -16,7 +16,7 @@ tensor-network form so they can be contracted against a
 :class:`~TensorNetworkState`, optionally compressing the result into a
 matrix product operator (MPO) via singular value decomposition.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TensorNetworkOperator` -- tensor-network representation of an operator
 - :func:`operator_to_tensor` -- convert an :class:`~Operator` or :class:`~PauliLabel` to a tensor

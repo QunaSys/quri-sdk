@@ -15,7 +15,7 @@ Converts QURI Parts quantum circuits into ``tensornetwork`` node collections,
 representing each circuit as a layer of connected gate tensors with
 per-qubit input and output edges that can be composed or contracted.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TensorNetworkLayer` -- tensor-network representation of a circuit or operator
 - :func:`convert_circuit` -- convert an :class:`~ImmutableQuantumCircuit` to a layer

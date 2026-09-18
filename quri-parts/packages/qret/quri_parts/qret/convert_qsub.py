@@ -5,7 +5,7 @@ Lowers qsub machine subroutines into pyqret `Module` objects, mapping each suppo
 primitive to its pyqret intrinsic gate and threading ancilla qubits and auxiliary
 registers through nested subroutine calls.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`create_module_from_qsub_op` -- lower a qsub :class:`~Op` entry point into a
   pyqret `Module`

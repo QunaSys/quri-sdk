@@ -4,7 +4,7 @@
 Package root for the QRET (Qsub-to-RET) backend; re-exports the qsub-to-Module conversion
 entry point and the surface-code topology-generation helpers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`create_module_from_qsub_op` -- lower a qsub :class:`~Op` into a pyqret `Module`
 - :data:`QRETInstrSet` -- primitive instruction set supported by the QRET IR

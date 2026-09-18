@@ -16,7 +16,7 @@ Converts between QURI Parts circuits/gates and Braket
 directions, and provides the transpiler used to prepare circuits for
 Braket's supported gate set.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BraketSetTranspiler` -- decomposes Pauli/Pauli-rotation gates \
 and inserts identities to match Braket's gate set

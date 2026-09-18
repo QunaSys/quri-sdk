@@ -4,7 +4,7 @@
 Type aliases for the QURI Parts state classes supported by the
 Qulacs estimators and samplers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`QulacsStateT` -- circuit or state-vector states
 - :data:`QulacsParametricStateT` -- parametric circuit or state-vector states

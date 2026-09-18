@@ -15,7 +15,7 @@ Public entry point for the Qiskit sampling backends: submit circuits to a
 local Qiskit backend, an IBM Quantum Runtime device, or replay previously
 saved sampling data, plus a helper to inspect a device's qubit connectivity.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QiskitSamplingBackend` -- sample circuits directly on a Qiskit
   ``qiskit.providers.backend.Backend``

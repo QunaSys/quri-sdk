@@ -15,7 +15,7 @@ Sampling backend that replays previously recorded (circuit, n_shots) -> counts
 pairs instead of executing them on real hardware, letting an experiment be
 reproduced deterministically from saved data.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QiskitSavedDataSamplingBackend` -- replay saved (circuit, n_shots)
   results instead of executing them

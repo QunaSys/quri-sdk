@@ -15,7 +15,7 @@ Converts QURI Parts gates and circuits to Qiskit objects and back,
 re-exporting the package's gate/circuit converter functions and the
 Qiskit-to-QURI-Parts circuit importer.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`QiskitCircuitConverter` -- type alias for a circuit-conversion
   callable

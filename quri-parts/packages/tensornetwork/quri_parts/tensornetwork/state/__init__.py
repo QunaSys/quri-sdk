@@ -16,7 +16,7 @@ circuit-based states into contractable node collections, provides the zero
 state as a starting point, and supplies MPS/MPO-style node wrappers that
 track per-qubit input/output edges and bond dimension across contractions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TensorNetworkState` -- tensor-network representation of a quantum state
 - :class:`MultiMappedNode` -- ``tensornetwork.AbstractNode`` wrapper tracking multi-qubit edges

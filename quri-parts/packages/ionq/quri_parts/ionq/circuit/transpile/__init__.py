@@ -15,7 +15,7 @@ Provides transpilers that convert a QURI Parts circuit into one using only
 IonQ's native GPi, GPi2, and MS gates, via an intermediate RX/RY/XX gate
 set.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`IonQSetTranspiler` -- combines rotation decomposition, CNOT-to-XX \
 decomposition, and native-gate conversion into one transpiler
