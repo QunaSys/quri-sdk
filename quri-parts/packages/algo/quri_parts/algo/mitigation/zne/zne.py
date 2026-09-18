@@ -15,7 +15,7 @@ Zero-noise extrapolation (ZNE) error mitigation. ZNE scales circuit
 noise by gate folding, evaluates expectation values at multiple noise
 levels, and extrapolates to the zero-noise limit.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`zne` -- run ZNE and return the mitigated expectation value
 - :func:`create_zne_estimator` -- wrap an estimator with automatic ZNE

@@ -16,7 +16,7 @@ SPSA estimates the gradient with only two cost-function evaluations
 per iteration regardless of the number of parameters, making it
 efficient for sampling-based VQE.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SPSA` -- the SPSA optimizer (Spall, 1998)
 - :class:`OptimizerStateSPSA` -- frozen state dataclass for SPSA steps

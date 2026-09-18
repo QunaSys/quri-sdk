@@ -15,7 +15,7 @@ Filter measurement results by a user-defined predicate, discarding
 bit-strings that do not satisfy physical constraints (e.g. fixed
 particle number).
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`post_selection` -- filter a single MeasurementCounts dict
 - :func:`create_general_post_selection_sampler` -- wrap a Sampler

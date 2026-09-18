@@ -15,7 +15,7 @@ Hardware-efficient variational ansatz circuits using Ry-Rz rotation
 layers and CZ entanglement gates, following Kandala et al. (Nature 549,
 242, 2017).
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`HardwareEfficient` -- full Ry+Rz rotation ansatz
 - :class:`HardwareEfficientReal` -- real-valued variant (Ry only)

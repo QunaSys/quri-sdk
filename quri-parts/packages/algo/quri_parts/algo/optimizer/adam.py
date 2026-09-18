@@ -14,7 +14,7 @@
 Adaptive-moment gradient-based optimizers for variational parameter
 tuning.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Adam` -- Adam optimizer (Kingma & Ba, 2014)
 - :class:`AdaBelief` -- AdaBelief variant (Zhuang et al., 2020)

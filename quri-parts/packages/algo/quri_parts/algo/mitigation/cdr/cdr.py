@@ -16,7 +16,7 @@ regression model on near-Clifford circuits whose ideal expectation
 values can be computed efficiently, then applies the model to correct
 the noisy result of the target circuit.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`cdr` -- run CDR and return the mitigated expectation value
 - :func:`create_cdr_estimator` -- wrap an estimator with automatic CDR

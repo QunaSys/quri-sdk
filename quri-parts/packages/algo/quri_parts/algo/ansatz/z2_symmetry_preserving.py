@@ -4,7 +4,7 @@
 Z2-symmetry-preserving real ansatz using Rxx and Rz entanglement gates,
 based on eq.(5) of Garg, Ahmed & Thomasen (2024).
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Z2SymmetryPreservingReal` -- Z2-symmetric real-valued ansatz
 """

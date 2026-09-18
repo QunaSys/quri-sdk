@@ -15,7 +15,7 @@ Nakanishi-Fujii-Todo (NFT) sequential parameter optimizer that
 exploits the sinusoidal structure of parametric quantum circuits to
 analytically minimize each parameter in turn.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`NFT` -- analytic sequential optimizer (3-point formula)
 - :class:`NFTfit` -- variant using SciPy curve_fit for updates

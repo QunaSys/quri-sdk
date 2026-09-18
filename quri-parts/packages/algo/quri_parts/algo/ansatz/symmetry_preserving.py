@@ -14,7 +14,7 @@
 Particle-number-conserving variational ansatz circuits based on Gard
 et al. (npj Quantum Inf 6, 10, 2020).
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`SymmetryPreserving` -- full symmetry-preserving ansatz (A-gate)
 - :class:`SymmetryPreservingReal` -- real-valued variant (SO4 entangler)

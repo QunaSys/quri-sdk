@@ -14,7 +14,7 @@
 Limited-memory BFGS quasi-Newton optimizer with Wolfe line search,
 partially inspired by the SciPy implementation.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`LBFGS` -- the optimizer (configurable line-search params)
 - :class:`OptimizerStateLBFGS` -- frozen state dataclass for L-BFGS

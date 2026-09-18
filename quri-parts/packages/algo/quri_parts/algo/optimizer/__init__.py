@@ -13,7 +13,7 @@
 
 Classical optimizers for variational quantum algorithms.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Optimizer` -- protocol that all optimizers implement
 - :class:`Adam` -- Adam gradient-based optimizer

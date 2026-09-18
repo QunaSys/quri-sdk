@@ -14,7 +14,7 @@
 Factory functions that return convergence-check callables used by
 the optimizers to decide when to stop iterating.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`ftol` -- cost-function tolerance (relative change)
 - :func:`gtol` -- gradient tolerance (infinity norm)

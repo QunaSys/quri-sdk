@@ -13,7 +13,7 @@
 
 Abstract types and protocols shared by all optimizers.
 
-Key classes / type aliases (for quick orientation):
+Contents:
 
 - :class:`Optimizer` -- protocol all optimizers must satisfy
 - :class:`OptimizerState` -- immutable snapshot of optimizer state

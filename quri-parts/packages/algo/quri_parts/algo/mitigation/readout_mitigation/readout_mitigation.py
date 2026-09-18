@@ -18,7 +18,7 @@ Correct measurement (readout) errors by constructing a filter matrix
 from calibration measurements on computational-basis states and
 applying its pseudo-inverse to noisy counts.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_filter_matrix` -- build the inverse confusion matrix
 - :func:`readout_mitigation` -- apply the filter to sampling results
