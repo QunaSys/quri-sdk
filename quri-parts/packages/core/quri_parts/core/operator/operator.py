@@ -14,7 +14,7 @@
 The :class:`Operator` class, a weighted sum of Pauli strings,
 and algebraic helper functions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`Operator` -- weighted sum of PauliLabel terms
 - :func:`zero` -- return the zero operator

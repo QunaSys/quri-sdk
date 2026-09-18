@@ -15,7 +15,7 @@ Generates a :class:`~DeviceProperty` for a typical NISQ trapped-ion
 device with all-to-all qubit connectivity and uniform gate error
 rates.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`generate_device_property` -- build a DeviceProperty
 """

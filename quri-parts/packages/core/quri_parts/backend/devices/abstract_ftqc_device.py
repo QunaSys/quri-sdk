@@ -15,7 +15,7 @@ Generates a :class:`~DeviceProperty` for an abstract fault-tolerant
 quantum computing (FTQC) architecture based on Clifford + T gates with
 configurable QEC cycle time and logical error rate.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`generate_device_property` -- build a DeviceProperty for FTQC
 """

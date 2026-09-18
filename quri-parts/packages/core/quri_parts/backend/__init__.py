@@ -14,7 +14,7 @@
 Protocols and data classes for quantum computing backends, including
 sampling jobs, results, and the backend interface itself.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`SamplingBackend` -- protocol for backends that sample circuits
 - :class:`SamplingJob` -- protocol representing an in-flight sampling job

@@ -14,7 +14,7 @@
 Trotter-Suzuki product-formula decomposition of operator
 exponentials into sequences of single-Pauli exponentials.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`ExponentialSinglePauli` -- single-Pauli exponential term (label + coefficient)
 - :func:`trotter_suzuki_decomposition` -- recursive Trotter-Suzuki product formula

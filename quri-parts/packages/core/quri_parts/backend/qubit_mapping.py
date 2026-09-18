@@ -14,7 +14,7 @@
 Utilities for remapping qubit indices between logical and physical
 layouts, including transparent unmapping of sampling results.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BackendQubitMapping` -- stores a mapping and its transpiler
 - :class:`QubitMappedSamplingResult` -- unmaps counts automatically

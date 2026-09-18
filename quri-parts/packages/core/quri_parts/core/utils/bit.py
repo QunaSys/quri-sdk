@@ -13,7 +13,7 @@
 
 Low-level bit-manipulation helpers for integer bit-strings.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`bit_length` -- bit length of an integer
 - :func:`get_bit` -- whether the bit at ``index`` is set

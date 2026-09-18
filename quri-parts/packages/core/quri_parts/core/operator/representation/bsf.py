@@ -14,7 +14,7 @@
 Binary symplectic vector (BSV) encoding of Pauli operators
 for efficient commutativity and product computations.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BinarySymplecticVector` -- binary symplectic vector representation of a Pauli operator
 - :func:`pauli_label_to_bsv` -- represent a PauliLabel as a binary symplectic vector

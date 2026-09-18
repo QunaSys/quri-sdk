@@ -15,7 +15,7 @@ Generates a :class:`~DeviceProperty` for a typical NISQ
 superconducting-qubit device with square-lattice connectivity and
 SWAP-insertion transpilation.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`generate_device_property` -- build a DeviceProperty
 """

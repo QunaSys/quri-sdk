@@ -14,7 +14,7 @@
 Interfaces and classes representing quantum states, both concrete
 (state-vector or circuit-based) and parametric.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QuantumState` -- state protocol
 - :class:`CircuitQuantumState` -- state defined by a circuit acting on |0>

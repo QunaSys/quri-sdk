@@ -14,7 +14,7 @@
 Numerical differentiation via finite differences for
 functions of parameter vectors.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`DifferentiableObjectProtocol` -- protocol for objects supporting +, -, /
 - :func:`forward_difference_gradient_formula` -- forward-difference gradient

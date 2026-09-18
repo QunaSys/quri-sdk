@@ -14,7 +14,7 @@
 Data classes that describe the physical and noise properties of a
 quantum device, used for circuit cost estimation and noise modelling.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`DeviceProperty` -- full device description (topology, gates)
 - :class:`QubitProperty` -- per-qubit noise parameters (T1, T2, etc.)

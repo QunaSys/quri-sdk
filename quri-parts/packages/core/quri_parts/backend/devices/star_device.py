@@ -15,7 +15,7 @@ Generates a :class:`~DeviceProperty` for the STAR (Space-Time efficient
 Analog Rotation) FTQC architecture, which uses repeat-until-success (RUS)
 rotation gates and surface-code QEC.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`generate_device_property` -- build a DeviceProperty
 """

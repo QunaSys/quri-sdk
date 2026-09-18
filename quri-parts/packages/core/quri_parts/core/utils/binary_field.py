@@ -14,7 +14,7 @@
 Array and matrix types over GF(2) with element-wise
 and linear-algebra operations.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`BinaryArray` -- array with elements in the binary field
 - :class:`BinaryMatrix` -- matrix with elements in the binary field

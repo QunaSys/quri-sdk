@@ -14,7 +14,7 @@
 Pauli-string primitives: individual Pauli labels, multi-qubit
 Pauli strings, and their algebraic products.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`SinglePauli` -- enum for X, Y, Z Pauli matrices
 - :class:`PauliLabelProvider` -- protocol exposing Pauli-label info

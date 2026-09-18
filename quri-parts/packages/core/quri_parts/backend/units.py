@@ -14,7 +14,7 @@
 Enumerations and value types for time and frequency units used in
 device property descriptions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TimeUnit` / :class:`TimeValue` -- time with unit
 - :class:`FrequencyUnit` / :class:`FrequencyValue` -- frequency

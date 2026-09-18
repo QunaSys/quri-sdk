@@ -15,7 +15,7 @@ Lightweight, opt-in recording of intermediate data from inside
 instrumented ("recordable") functions, session-scoped and
 level-filtered similarly to :py:mod:`logging`.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`recordable` -- decorator marking a function as instrumentable
 - :class:`Recorder` -- passed to a recordable function's body to record values

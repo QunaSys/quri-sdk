@@ -13,7 +13,7 @@
 
 Computational-basis quantum states and superposition helpers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`ComputationalBasisState` -- a single computational-basis state
 - :func:`comp_basis_superposition` -- build a superposition of basis states

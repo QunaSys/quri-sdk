@@ -14,7 +14,7 @@
 Functions for estimating the execution cost (latency and fidelity) of a
 quantum circuit on a given device.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`estimate_circuit_latency` -- estimate wall-clock latency
 - :func:`estimate_circuit_fidelity` -- estimate output fidelity
