@@ -16,7 +16,7 @@ Fourier coefficient
 
 Base types for SPE Fourier coefficients and their samplers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`SPEFourierCoefficient` -- Fourier coefficient for SPE.
 - :class:`FourierCoefficientSampler` -- Sampler that samples from the discrete Fourier coefficients.

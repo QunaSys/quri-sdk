@@ -13,7 +13,7 @@
 
 Condensed-matter model definitions for lattice Hamiltonians.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`FermiHubbardSystem` -- Fermi-Hubbard lattice model, mappable to a qubit Hamiltonian
 """

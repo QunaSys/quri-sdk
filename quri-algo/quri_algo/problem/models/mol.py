@@ -13,7 +13,7 @@
 
 Molecular system model backed by PySCF.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`MolecularSystem` -- Represents a molecular system using PySCF as a backend.
 """

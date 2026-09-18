@@ -14,7 +14,7 @@
 Wrappers for classical optimisers used in variational
 quantum algorithms (VQE, QAQC).
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`VariationalSolver` -- abstract variational solver protocol
 - :class:`QURIPartsVariationalSolver` -- solver using QURI Parts optimisers

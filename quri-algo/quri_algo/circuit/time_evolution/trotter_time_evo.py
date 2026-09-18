@@ -14,7 +14,7 @@
 Circuit factories for Trotterised time evolution with
 fixed-step and fixed-interval decomposition strategies.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`FixedStepTrotterTimeEvolutionCircuitFactory` -- fixed Trotter-step count
 - :class:`FixedStepTrotterControlledTimeEvolutionCircuitFactory` -- controlled variant with fixed step count

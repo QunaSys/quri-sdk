@@ -14,7 +14,7 @@
 Circuit factories for Hadamard-test circuits that estimate
 expectation values via an ancilla qubit.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`HadamardTestCircuitFactory` -- factory for Hadamard-test circuits
 - :func:`construct_hadamard_circuit` -- build a Hadamard-test circuit

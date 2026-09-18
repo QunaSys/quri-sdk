@@ -14,7 +14,7 @@
 Quantum Phase Estimation (QPE) algorithm implementation using
 qsub-compiled circuits and sampling-based eigenvalue readout.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QPE` -- standard QPE with pre-compiled machine subroutine
 - :class:`TimeEvolutionQPE` -- QPE driven by Hamiltonian time evolution

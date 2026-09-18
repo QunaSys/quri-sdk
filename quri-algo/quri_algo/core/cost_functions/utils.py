@@ -14,7 +14,7 @@
 Circuit and operator utilities for Hilbert-Schmidt test
 cost functions.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :func:`prepare_circuit_hilbert_schmidt_test` -- build the combined HS-test state
 - :func:`get_local_hs_operator` -- single-qubit-pair overlap operator

@@ -14,7 +14,7 @@
 Abstract base class for physical system models that expose
 a Hamiltonian.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`HamiltonianMixin` -- exposes fermionic and qubit Hamiltonian accessors
 """

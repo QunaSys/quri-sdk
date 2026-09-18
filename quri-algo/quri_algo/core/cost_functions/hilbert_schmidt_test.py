@@ -14,7 +14,7 @@
 Hilbert-Schmidt test cost function for measuring the overlap
 between a compiled circuit and its target unitary.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`HilbertSchmidtTest` -- HS-test cost function
 - :func:`create_default_hilbert_schmidt_test` -- factory with default settings

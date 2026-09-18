@@ -14,7 +14,7 @@
 Quantum-Assisted Quantum Compilation (QAQC) implementation using
 variational optimization with the Hilbert-Schmidt cost function.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QAQC` -- variational quantum compiler
 """

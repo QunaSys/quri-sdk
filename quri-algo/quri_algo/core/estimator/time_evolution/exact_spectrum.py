@@ -14,7 +14,7 @@
 Exact time-evolution estimator using full matrix
 exponentiation of the Hamiltonian spectrum.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`ExactTimeEvolutionExpectationValueEstimator` -- Estimate with matrix multiplication.
 """

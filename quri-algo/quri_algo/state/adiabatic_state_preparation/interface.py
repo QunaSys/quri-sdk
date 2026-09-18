@@ -14,7 +14,7 @@
 Abstract base class for adiabatic state-preparation
 factories.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`AdiabaticTimeEvolutionStateFactoryBase` -- Base class for adiabatic state preparation.
 """

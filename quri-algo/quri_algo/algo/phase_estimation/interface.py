@@ -14,7 +14,7 @@
 Abstract base classes and result dataclasses for phase estimation
 algorithms.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`PhaseEstimationBase` -- generic base for phase estimation
 - :class:`PhaseEstimationResult` -- single-phase result container

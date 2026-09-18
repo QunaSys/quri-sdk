@@ -14,7 +14,7 @@
 Hadamard-test-based estimation of unitary expectation values
 <psi|U|psi> from ancilla qubit measurements.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`HadamardTestMeasurementCount` -- counts container for Hadamard test
 - :class:`HadamardTest` -- estimate <U> via ancilla measurement

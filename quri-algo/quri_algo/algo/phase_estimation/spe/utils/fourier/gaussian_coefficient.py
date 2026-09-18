@@ -17,7 +17,7 @@ Gaussian Fourier coefficient
 Gaussian-distribution Fourier coefficient sampler for
 Gaussian SPE.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`GaussianParam` -- Gaussian hyper-parameters (T, N, sigma)
 - :class:`GaussianSampler` -- sample Fourier coefficients

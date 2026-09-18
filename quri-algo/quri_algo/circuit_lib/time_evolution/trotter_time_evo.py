@@ -17,7 +17,7 @@
 First-order and higher-order Trotter-Suzuki decomposition of
 Hamiltonian time evolution into Pauli-rotation gates.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :data:`TrotterTimeEvo` -- sub-routine factory for Trotterized time evolution
 - :data:`TrotterTimeEvoSub` -- the underlying Sub definition

@@ -13,7 +13,7 @@
 
 Timing decorator and protocol for measuring elapsed wall time.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`HasElapsedTime` -- protocol exposing elapsed_time attribute
 - :func:`timer` -- decorator that records wall-clock time

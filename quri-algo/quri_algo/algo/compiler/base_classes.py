@@ -14,7 +14,7 @@
 Abstract base classes for variational quantum compilation algorithms
 and their result / analysis containers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`QuantumCompiler` -- abstract compiler with cost function and solver
 - :class:`CompilationResult` -- stores optimized circuit and history

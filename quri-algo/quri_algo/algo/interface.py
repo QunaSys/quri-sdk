@@ -14,7 +14,7 @@
 Abstract base classes and protocols that define the contract for quantum
 algorithms, their results, and resource-analysis helpers.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`Algorithm` -- base class for all algorithms
 - :class:`QuantumAlgorithm` -- algorithm with circuit analysis support

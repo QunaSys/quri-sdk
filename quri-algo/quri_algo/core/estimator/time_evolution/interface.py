@@ -14,7 +14,7 @@
 Abstract interfaces for time-evolution expectation-value
 estimators.
 
-Key classes / functions (for quick orientation):
+Contents:
 
 - :class:`TimeEvolutionExpectationValueEstimator` -- estimator for :math:`\\langle e^{-iHt} \\rangle`
 - :class:`TimeEvolutionHadamardTest` -- Hadamard-test estimator for time evolution
