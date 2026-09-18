@@ -16,7 +16,7 @@ computes measurement-outcome probabilities and draws either ideal
 (probability-weighted) or seeded random samples from them, with concurrent
 and general (state-based) variants matching the core sampler protocols.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_tensornetwork_sampler` -- build a :class:`~Sampler` using random sampling
 - :func:`create_tensornetwork_ideal_sampler` -- build a :class:`~Sampler` using exact probabilities

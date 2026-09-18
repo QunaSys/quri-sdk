@@ -14,7 +14,7 @@
 Converts QURI Parts circuits into OpenQASM 3 programs, writing gate-by-gate output based
 on the "stdgates.inc" standard gate library.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_to_qasm` -- write a circuit as an OpenQASM 3 program to a text IO stream
 - :func:`convert_to_qasm_str` -- convert a circuit to an OpenQASM 3 program string

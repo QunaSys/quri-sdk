@@ -19,7 +19,7 @@ objects back into QURI Parts circuits and gates, handling single-, two-,
 and three-qubit gates, unitary matrices, and the U1/U2/U3 phase-shift
 gate family.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`gate_from_braket` -- convert a single Braket `Instruction` to a \
 :class:`~quri_parts.circuit.QuantumGate`

@@ -14,7 +14,7 @@
 Pre-compiled circuit wrappers that cache the Qulacs circuit object in memory
 so repeated executions skip the conversion step.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`compile_circuit` -- compile a non-parametric circuit
 - :func:`compile_parametric_circuit` -- compile a parametric circuit

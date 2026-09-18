@@ -16,7 +16,7 @@ shot count across batches, reading a backend's min/max shot limits, building
 a qubit-mapping job wrapper together with a default circuit transpiler, and
 converting Qiskit's measurement counts to QURI Parts format.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`distribute_backend_shots` -- split a shot count into batches
   respecting a backend's min/max shot limits

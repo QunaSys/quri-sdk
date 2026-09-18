@@ -15,7 +15,7 @@ Factory classes and ready-made instances for the Quantinuum hardware-native
 gates U1q, ZZ, and RZZ, each producing a :class:`~QuantumGate` with the given
 parameters.
 
-Key items (for quick orientation):
+Contents:
 
 - :class:`U1qFactory` -- builds the native single-qubit U1q rotation gate
 - :class:`ZZFactory` -- builds the native fixed-angle two-qubit ZZ gate

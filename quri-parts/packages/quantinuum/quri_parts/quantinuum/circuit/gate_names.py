@@ -14,7 +14,7 @@
 String-literal names identifying the Quantinuum hardware-native gates, used
 to recognize these gates by name elsewhere in the Quantinuum backend.
 
-Key items (for quick orientation):
+Contents:
 
 - :data:`U1q` -- name of the native single-qubit rotation gate
 - :data:`ZZ` -- name of the native fixed-angle two-qubit ZZ gate

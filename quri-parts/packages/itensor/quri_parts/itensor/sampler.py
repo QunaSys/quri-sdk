@@ -14,7 +14,7 @@
 Samplers that measure circuits via ITensor MPS simulation, with a concurrent variant for
 batches of circuit/shot pairs.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_itensor_mps_sampler` -- sample measurement outcomes via an ITensor MPS
   simulation

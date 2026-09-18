@@ -19,7 +19,7 @@ Converts a Qiskit ``qiskit.circuit.QuantumCircuit`` into a QURI Parts
 Qiskit instruction to its QURI Parts gate equivalent and falling back to a
 unitary-matrix gate for anything else.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`circuit_from_qiskit` -- convert a Qiskit
   ``qiskit.circuit.QuantumCircuit`` to a QURI Parts circuit

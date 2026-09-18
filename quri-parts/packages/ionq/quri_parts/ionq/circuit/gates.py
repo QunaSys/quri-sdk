@@ -16,7 +16,7 @@ gates) and XX, MS (two-qubit entangling gates) -- each producing a
 :class:`~quri_parts.circuit.QuantumGate` with the corresponding gate name
 and parameters.
 
-Key objects (for quick orientation):
+Contents:
 
 - :data:`GPi` -- native single-qubit phase gate, GPi(phi)
 - :data:`GPi2` -- native single-qubit phase gate, GPi2(phi)

@@ -14,7 +14,7 @@
 Converts Cirq `PauliString`/`PauliSum` objects into QURI Parts
 :class:`~quri_parts.core.operator.Operator` instances, term by term.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`operator_from_cirq_op` -- convert a ``cirq.PauliString`` or \
 ``cirq.PauliSum`` into a QURI Parts :class:`~quri_parts.core.operator.Operator`

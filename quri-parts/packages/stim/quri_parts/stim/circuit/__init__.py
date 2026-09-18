@@ -15,7 +15,7 @@ Converts QURI Parts Clifford circuits to ``stim.Circuit`` objects, decomposing
 non-native Clifford gates (including Pauli and general Clifford gates) into
 the gate set stim supports.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_gate` -- convert a single Clifford gate to stim gate names
   and target indices

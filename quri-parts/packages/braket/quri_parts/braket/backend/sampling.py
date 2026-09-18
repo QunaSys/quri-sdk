@@ -16,7 +16,7 @@ Parts circuits to a Braket device or simulator, splitting/rounding shot
 counts to respect device limits and optionally recording raw circuit/shot
 data for later replay via :mod:`~quri_parts.braket.backend.saved_sampling`.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`BraketSamplingBackend` -- runs circuits on a ``braket.devices.Device``
 - :class:`BraketSamplingJob` -- wraps a ``braket.tasks.QuantumTask``

@@ -15,7 +15,7 @@ Tracks billable execution time accumulated by Qiskit Runtime sampling jobs,
 separating still-running jobs from finished ones so a total-time-limit
 backend knows when to stop submitting new work.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`Tracker` -- accumulate billable run time across Qiskit Runtime
   sampling jobs

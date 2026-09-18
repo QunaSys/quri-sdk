@@ -15,7 +15,7 @@ Converts QURI Parts gates and circuits to Qiskit ``qiskit.circuit.QuantumCircuit
 objects, mapping each supported gate name -- including multi-controlled,
 multi-qubit Pauli and Pauli-rotation gates -- onto its Qiskit equivalent.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_gate` -- convert a single :class:`~quri_parts.circuit.QuantumGate`
   to a Qiskit ``qiskit.circuit.Gate``

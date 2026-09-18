@@ -14,7 +14,7 @@
 Package root for the OpenQASM 3 circuit-conversion backend; re-exports the
 circuit-to-string conversion entry point.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_to_qasm_str` -- convert a circuit to an OpenQASM 3 program string
 """

@@ -14,7 +14,7 @@
 Re-exports the IonQ native single- and two-qubit gate factories used to
 build circuits directly in IonQ's native gate set.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`GPi` -- factory for the single-qubit native GPi(phi) gate
 - :func:`GPi2` -- factory for the single-qubit native GPi2(phi) gate

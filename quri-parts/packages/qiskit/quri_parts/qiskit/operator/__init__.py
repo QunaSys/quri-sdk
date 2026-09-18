@@ -15,7 +15,7 @@ Converts a Qiskit ``qiskit.quantum_info.SparsePauliOp`` into a QURI Parts
 :class:`~quri_parts.core.operator.Operator`, term by term, rejecting
 operators with parametric coefficients.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`operator_from_qiskit_op` -- convert a Qiskit `SparsePauliOp` to a
   QURI Parts :class:`~quri_parts.core.operator.Operator`

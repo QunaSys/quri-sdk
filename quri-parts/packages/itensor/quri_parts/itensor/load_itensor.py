@@ -14,7 +14,7 @@
 Loads the bundled ``library.jl`` Julia source into juliacall's `Main` module the first time
 it is needed, caching the result so later calls are no-ops.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`ensure_itensor_loaded` -- include ``library.jl`` into juliacall's `Main` once per
   process

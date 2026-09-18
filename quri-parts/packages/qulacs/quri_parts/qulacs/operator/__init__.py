@@ -14,7 +14,7 @@
 Converts QURI Parts operators and Pauli labels to
 ``qulacs.GeneralQuantumOperator`` with result caching.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_operator` -- convert an Operator or PauliLabel to Qulacs
 """

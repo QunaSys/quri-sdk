@@ -16,7 +16,7 @@ Wraps Qiskit's own transpiler as a QURI Parts
 the circuit to Qiskit, runs Qiskit's gate-set decomposition and optimization
 passes, then converts the result back to QURI Parts.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`QiskitTranspiler` -- transpile a QURI Parts circuit through
   Qiskit's transpiler and convert the result back

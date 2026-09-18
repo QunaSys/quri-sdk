@@ -15,7 +15,7 @@ Provides a transpiler that adapts a circuit to the gate set actually
 supported by a given Braket device, decomposing CZ and Identity gates when
 the device's supported-operations list lacks them.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`AwsDeviceTranspiler` -- conditionally decomposes CZ and Identity \
 gates based on a ``braket.aws.AwsDevice``'s supported operations

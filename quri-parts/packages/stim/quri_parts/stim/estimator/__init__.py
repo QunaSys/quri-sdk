@@ -14,7 +14,7 @@
 Expectation-value estimators that run circuits through stim's
 ``stim.TableauSimulator`` for stabilizer-state simulation.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_stim_clifford_estimator` -- single-state expectation value
   estimator

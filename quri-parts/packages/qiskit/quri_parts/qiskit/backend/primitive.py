@@ -16,7 +16,7 @@ Qiskit Runtime SamplerV2 primitive, with session management, execution-time
 tracking against a total time budget, and optional recording of raw sampling
 data for later replay.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`QiskitRuntimeSamplingBackend` -- run circuits via Qiskit Runtime's
   SamplerV2, with sessions, qubit mapping and time-limit tracking

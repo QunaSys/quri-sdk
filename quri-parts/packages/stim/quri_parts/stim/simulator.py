@@ -15,7 +15,7 @@ Runs QURI Parts circuits against a state vector using stim's
 ``stim.TableauSimulator``, converting circuit-based states into explicit
 :class:`~QuantumStateVector` objects.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`evaluate_state_to_vector` -- convert a circuit-based state to a
   `QuantumStateVector`

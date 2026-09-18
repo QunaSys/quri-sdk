@@ -14,7 +14,7 @@
 Package root for the PySCF chemistry backend; re-exports the entry point for computing
 molecular-orbital electron integrals from a ``pyscf.gto.Mole``.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`get_spin_mo_integrals_from_mole` -- compute spin MO electron integrals from a
   ``pyscf.gto.Mole``

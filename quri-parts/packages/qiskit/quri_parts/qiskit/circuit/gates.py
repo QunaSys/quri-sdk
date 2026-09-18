@@ -14,7 +14,7 @@
 Gate factory for ECR, a two-qubit gate native to IBM Qiskit hardware that is
 not part of QURI Parts' core gate set.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`ECRFactory` -- factory that builds ECR
   :class:`~quri_parts.circuit.QuantumGate` instances

@@ -19,7 +19,7 @@ Pauli, Hadamard, phase/sqrt gates, T/Tdag, RX/RY/RZ, U1/U2/U3, CNOT, CZ,
 SWAP, and Toffoli). Each concrete gate exposes its qubit-to-edge mappings
 and a `copy` method for producing a fresh, disconnected tensor.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TensorNetworkQuantumGate` -- abstract base wrapping ``tensornetwork.Node``
 - :class:`SingleQubitGate` -- base class for fixed single-qubit gates

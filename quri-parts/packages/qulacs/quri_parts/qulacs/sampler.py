@@ -14,7 +14,7 @@
 Circuit-level samplers backed by Qulacs, including ideal, noisy
 (density-matrix and stochastic state-vector), and NoiseSimulator variants.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_qulacs_vector_sampler`
 - :func:`create_qulacs_vector_ideal_sampler`

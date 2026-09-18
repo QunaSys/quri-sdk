@@ -20,7 +20,7 @@ RX/RY/XX gates, and :class:`IonQNativeTranspiler` converts RX/RY/RZ/XX
 gates into GPi/GPi2/MS gates, tracking a running per-qubit phase
 introduced by RZ gates along the way.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`IonQNativeTranspiler` -- converts RX, RY, RZ, and XX gates into \
 GPi, GPi2, and MS gates

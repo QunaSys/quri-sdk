@@ -18,7 +18,7 @@ Individual :class:`~CircuitTranspiler` implementations that decompose or fuse
 gates into the Quantinuum hardware-native gate set, used as building blocks
 by :data:`~quri_parts.quantinuum.circuit.transpile.QuantinuumSetTranspiler`.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`RX2U1qTranspiler` -- decomposes RX gates into a U1q gate
 - :class:`RY2U1qTranspiler` -- decomposes RY gates into a U1q gate

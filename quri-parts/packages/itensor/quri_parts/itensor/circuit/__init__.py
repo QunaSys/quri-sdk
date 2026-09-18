@@ -14,7 +14,7 @@
 Converts QURI Parts circuits into ITensor gate-list operators via juliacall, for use by
 the ITensor MPS-based estimators and samplers.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_circuit` -- convert an :class:`~ImmutableQuantumCircuit` into an ITensor
   gate list

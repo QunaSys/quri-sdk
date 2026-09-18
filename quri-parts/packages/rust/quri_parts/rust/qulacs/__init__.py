@@ -6,7 +6,7 @@ QURI Parts circuits into ``qulacs.QuantumCircuit`` objects, with and without a
 noise model. At runtime this module is shadowed by the compiled extension
 submodule registered in :mod:`quri_parts.rust`.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_circuit` -- convert a QURI Parts circuit to a
   ``qulacs.QuantumCircuit``

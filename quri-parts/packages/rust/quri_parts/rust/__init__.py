@@ -17,7 +17,7 @@ and `qulacs` submodules under ``sys.modules`` so they are importable as
 `ParametricQuantumCircuit.__iadd__` to return `NotImplemented` instead of
 raising, so Python falls back to `__radd__` correctly.
 
-Key items (for quick orientation):
+Contents:
 
 - `circuit` -- compiled circuit submodule (gates, parametric circuits,
   noise, etc.)

@@ -14,7 +14,7 @@
 Estimators that compute magnitude-squared overlaps and weighted-sum overlaps
 between quantum states using Qulacs statevector simulation.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_qulacs_vector_overlap_estimator`
 - :func:`create_qulacs_vector_overlap_weighted_sum_estimator`

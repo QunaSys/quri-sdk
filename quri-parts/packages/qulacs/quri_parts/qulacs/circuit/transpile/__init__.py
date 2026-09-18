@@ -14,7 +14,7 @@
 Transpilation passes that rewrite circuits into gate sets supported by
 Qulacs.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`transpile_ecr_gates` -- decompose ECR gates into native Qulacs gates
 """

@@ -14,7 +14,7 @@
 Builds a graph representation of a Qiskit device's qubit coupling map, for use
 when picking well-connected qubit subsets.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`device_connectivity_graph` -- build a networkx graph of a backend's
   qubit coupling map

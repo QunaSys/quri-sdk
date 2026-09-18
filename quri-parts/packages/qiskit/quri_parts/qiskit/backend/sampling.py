@@ -16,7 +16,7 @@ Sampling backend that runs circuits directly on a Qiskit
 and transpiling the circuit, distributing shots across batches, and
 optionally recording data for later replay.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`QiskitSamplingBackend` -- run circuits on a Qiskit
   ``qiskit.providers.backend.Backend``

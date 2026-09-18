@@ -17,7 +17,7 @@ Qulacs-to-QURI-Parts converter
 Converts a ``qulacs.QuantumCircuit`` back into a QURI Parts
 :class:`~ImmutableQuantumCircuit`.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`circuit_from_qulacs` -- convert a Qulacs circuit to QURI Parts
 """

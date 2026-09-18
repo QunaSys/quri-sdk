@@ -15,7 +15,7 @@ A :class:`~CircuitTranspilerProtocol` that round-trips a circuit through
 `pytket` to perform gate-set conversion and optimization using tket's
 compiler passes.
 
-Key classes (for quick orientation):
+Contents:
 
 - :class:`TketTranspiler` -- converts and optimizes a circuit via tket,
   optionally targeting a specific `pytket` `Backend`

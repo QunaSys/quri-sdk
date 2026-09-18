@@ -14,7 +14,7 @@
 Extracts a qubit connectivity graph from a Braket device's paradigm
 properties, for reasoning about hardware topology.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`device_connectivity_graph` -- build a connectivity graph for a Braket device
 """

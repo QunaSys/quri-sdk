@@ -15,7 +15,7 @@ Converts QURI Parts :class:`~Operator`/:class:`~PauliLabel` objects into
 sequences of ``stim.PauliString`` and coefficient pairs, with a per-qubit-count
 cache to avoid re-conversion.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_operator` -- convert an operator or Pauli label to
   ``stim.PauliString`` terms

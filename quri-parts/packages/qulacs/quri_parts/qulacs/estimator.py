@@ -14,7 +14,7 @@
 Expectation-value estimators backed by Qulacs statevector and density-matrix
 simulation, with concurrent and parametric variants.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_qulacs_vector_estimator`
 - :func:`create_qulacs_vector_concurrent_estimator`

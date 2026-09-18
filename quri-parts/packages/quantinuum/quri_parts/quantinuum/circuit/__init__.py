@@ -14,7 +14,7 @@
 Re-exports the Quantinuum hardware-native gate instances defined in
 :mod:`quri_parts.quantinuum.circuit.gates` for convenient top-level access.
 
-Key items (for quick orientation):
+Contents:
 
 - :data:`U1q` -- native single-qubit rotation gate constructor
 - :data:`ZZ` -- native fixed-angle two-qubit ZZ gate constructor

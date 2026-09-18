@@ -15,7 +15,7 @@ Expectation-value estimators backed by ITensor matrix-product-state (MPS) simula
 juliacall, including concurrent and parametric variants that accept ITensor's `maxdim`
 and `cutoff` truncation options.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_itensor_mps_estimator` -- estimate expectation values via an ITensor MPS
   simulation

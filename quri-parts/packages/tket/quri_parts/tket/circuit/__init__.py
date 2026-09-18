@@ -14,7 +14,7 @@
 Re-exports the gate and circuit conversion functions between QURI Parts and
 ``pytket.Circuit``.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`convert_gate` -- convert a single gate to a `pytket` `Op`
 - :func:`convert_circuit` -- convert a circuit to a ``pytket.Circuit``

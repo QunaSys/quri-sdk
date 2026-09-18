@@ -16,7 +16,7 @@ common Cirq gates (Pauli, Clifford, rotation, CNOT/CZ/SWAP, Toffoli) to
 their QURI Parts equivalents and falling back to a unitary-matrix gate for
 anything else.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`circuit_from_cirq` -- convert a ``cirq.Circuit`` to a QURI Parts \
 :class:`~quri_parts.circuit.ImmutableQuantumCircuit`

@@ -14,7 +14,7 @@
 Samplers that measure Clifford circuits using stim's compiled sampler and
 return measurement outcomes as QURI Parts :class:`~MeasurementCounts`.
 
-Key functions (for quick orientation):
+Contents:
 
 - :func:`create_stim_clifford_sampler` -- single-circuit sampler
 - :func:`create_stim_clifford_concurrent_sampler` -- concurrent sampler over

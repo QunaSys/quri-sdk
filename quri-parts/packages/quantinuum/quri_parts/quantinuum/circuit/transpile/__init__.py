@@ -15,7 +15,7 @@ Transpilers that convert an arbitrary QURI Parts circuit into the Quantinuum
 hardware-native gate set (U1q, RZ, ZZ, RZZ), along with the individual
 gate-decomposition transpilers used to build that pipeline.
 
-Key items (for quick orientation):
+Contents:
 
 - :data:`QuantinuumSetTranspiler` -- full pipeline transpiling a circuit to
   the Quantinuum native gate set
