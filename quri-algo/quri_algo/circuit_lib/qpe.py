@@ -14,6 +14,15 @@ QPE (:mod:`quri_algo.circuit_lib.qpe`)
 
 Quantum phase estimation circuit subroutine defined with
 qsub primitives.
+
+Contents:
+
+- :data:`QFTdag`: inverse quantum Fourier transform
+- :data:`LineH`: H gate on every qubit of a register
+- :data:`QPE`: QPE that applies one unitary 2^k times per ancilla qubit k
+- :data:`QPEListUk`: QPE that applies a separate unitary once per ancilla qubit
+- :data:`QFTdagSub`, :data:`LineHSub`, :data:`QPESub`, :data:`QPEListUkSub`: the
+  subroutine definitions of the ops above
 """
 
 

@@ -12,7 +12,7 @@
 Deprecated (:mod:`quri_algo.qsub.time_evolution.interface`)
 ===========================================================
 
-Deprecated; use :mod:`quri_algo.circuit.time_evolution` instead.
+Deprecated; use :mod:`quri_algo.circuit_lib.time_evolution.interface` instead.
 """
 
 import warnings
