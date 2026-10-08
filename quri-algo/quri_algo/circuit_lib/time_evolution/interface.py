@@ -11,14 +11,15 @@
 # NOTE: This module has a deprecated counterpart at
 # quri_algo/qsub/time_evolution/interface.py which re-exports from here.
 
-"""Interface (:mod:`quri_algo.circuit_lib.time_evolution.interface`)
-====================================================================
+"""
+Interface (:mod:`quri_algo.circuit_lib.time_evolution.interface`)
+=================================================================
 
 Protocol for qsub-based time-evolution operator factories.
 
 Contents:
 
-- :class:`TimeEvolutionOpFactory` -- protocol for time-evolution Op builders
+- :class:`TimeEvolutionOpFactory`: protocol for time-evolution Op builders
 """
 
 from typing import Any, Protocol

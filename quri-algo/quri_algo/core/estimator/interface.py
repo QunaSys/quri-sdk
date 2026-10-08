@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Interface (:mod:`quri_algo.core.estimator.interface`)
-========================================================
+"""
+Interface (:mod:`quri_algo.core.estimator.interface`)
+=====================================================
 
 Abstract interfaces for expectation-value estimators used
 throughout the algorithm layer.
 
 Contents:
 
-- :class:`ExpectationValueEstimator` -- protocol for <O> estimation
-- :class:`OperatorPowerEstimatorBase` -- base for <O^k> power estimators
+- :class:`ExpectationValueEstimator`: protocol for <O> estimation
+- :class:`OperatorPowerEstimatorBase`: base for <O^k> power estimators
 """
 
 

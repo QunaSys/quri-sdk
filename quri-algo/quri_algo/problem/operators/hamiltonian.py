@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Hamiltonian (:mod:`quri_algo.problem.operators.hamiltonian`)
-===============================================================
+"""
+Hamiltonian (:mod:`quri_algo.problem.operators.hamiltonian`)
+============================================================
 
 Hamiltonian representations in fermionic and qubit forms.
 
 Contents:
 
-- :class:`Hamiltonian` -- abstract encoded Hamiltonian
-- :class:`QubitHamiltonian` -- Hamiltonian as a qubit Operator
-- :class:`FermionicHamiltonian` -- Hamiltonian in second-quantised form
+- :class:`Hamiltonian`: abstract encoded Hamiltonian
+- :class:`QubitHamiltonian`: Hamiltonian as a qubit Operator
+- :class:`FermionicHamiltonian`: Hamiltonian in second-quantised form
 """
 
 

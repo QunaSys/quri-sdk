@@ -8,20 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Trotter time evolution (:mod:`quri_algo.circuit.time_evolution.trotter_time_evo`)
-====================================================================================
+"""
+Trotter time evolution (:mod:`quri_algo.circuit.time_evolution.trotter_time_evo`)
+=================================================================================
 
 Circuit factories for Trotterised time evolution with
 fixed-step and fixed-interval decomposition strategies.
 
 Contents:
 
-- :class:`FixedStepTrotterTimeEvolutionCircuitFactory` -- fixed Trotter-step count
-- :class:`FixedStepTrotterControlledTimeEvolutionCircuitFactory` -- controlled variant with fixed step count
-- :class:`FixedIntervalTrotterTimeEvolutionCircuitFactory` -- fixed time-step interval
-- :class:`FixedIntervalTrotterControlledTimeEvolutionCircuitFactory` -- controlled variant with fixed interval
-- :func:`get_shifted_hamiltonian` -- shift qubit indices in a Hamiltonian
-- :func:`get_trotter_time_evolution_operator` -- build a Trotter evolution operator
+- :class:`FixedStepTrotterTimeEvolutionCircuitFactory`: fixed Trotter-step count
+- :class:`FixedStepTrotterControlledTimeEvolutionCircuitFactory`: controlled variant
+  with fixed step count
+- :class:`FixedIntervalTrotterTimeEvolutionCircuitFactory`: fixed time-step interval
+- :class:`FixedIntervalTrotterControlledTimeEvolutionCircuitFactory`: controlled variant
+  with fixed interval
+- :func:`get_shifted_hamiltonian`: shift qubit indices in a Hamiltonian
+- :func:`get_trotter_time_evolution_operator`: build a Trotter evolution operator
 """
 
 

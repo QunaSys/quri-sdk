@@ -9,20 +9,18 @@
 # limitations under the License.
 
 """
-Gaussian Fourier coefficient
-============================
-
-:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.gaussian_coefficient`
+Gaussian Fourier coefficient (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.gaussian_coefficient`)
+============================================================================================================
 
 Gaussian-distribution Fourier coefficient sampler for
 Gaussian SPE.
 
 Contents:
 
-- :class:`GaussianParam` -- Gaussian hyper-parameters (T, N, sigma)
-- :class:`GaussianSampler` -- sample Fourier coefficients
-- :func:`get_kn` -- compute Fourier mode labels
-- :func:`get_classical_samples` -- draw classical samples from distribution
+- :class:`GaussianParam`: Gaussian hyper-parameters (T, N, sigma)
+- :class:`GaussianSampler`: sample Fourier coefficients
+- :func:`get_kn`: compute Fourier mode labels
+- :func:`get_classical_samples`: draw classical samples from distribution
 """
 
 

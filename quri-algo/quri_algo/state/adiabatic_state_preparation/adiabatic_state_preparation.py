@@ -9,18 +9,16 @@
 # limitations under the License.
 
 """
-Adiabatic state prep
-====================
-
-:mod:`quri_algo.state.adiabatic_state_preparation.adiabatic_state_preparation`
+Adiabatic state prep (:mod:`quri_algo.state.adiabatic_state_preparation.adiabatic_state_preparation`)
+=====================================================================================================
 
 Concrete adiabatic state-preparation factory with configurable
 Hamiltonian scheduling.
 
 Contents:
 
-- :class:`AdiabaticTimeEvolutionStateFactory` -- adiabatic state factory with scheduling
-- :func:`get_linear_hamiltonian_mapping` -- linear interpolation schedule
+- :class:`AdiabaticTimeEvolutionStateFactory`: adiabatic state factory with scheduling
+- :func:`get_linear_hamiltonian_mapping`: linear interpolation schedule
 """
 
 

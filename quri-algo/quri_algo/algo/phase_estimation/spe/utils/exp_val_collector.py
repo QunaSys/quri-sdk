@@ -9,18 +9,16 @@
 # limitations under the License.
 
 """
-Expectation-value collector
-===========================
-
-:mod:`quri_algo.algo.phase_estimation.spe.utils.exp_val_collector`
+Expectation-value collector (:mod:`quri_algo.algo.phase_estimation.spe.utils.exp_val_collector`)
+================================================================================================
 
 Collect unitary power expectation values <psi|U^k|psi>
 for statistical phase estimation.
 
 Contents:
 
-- :class:`SPESample` -- sampled Fourier coefficient and mode
-- :class:`ExpectationValueCollector` -- compute <psi|U^k|psi> for sampled k
+- :class:`SPESample`: sampled Fourier coefficient and mode
+- :class:`ExpectationValueCollector`: compute <psi|U^k|psi> for sampled k
 """
 
 

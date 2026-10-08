@@ -8,19 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Algorithm interfaces (:mod:`quri_algo.algo.interface`)
-=========================================================
+"""
+Algorithm interfaces (:mod:`quri_algo.algo.interface`)
+======================================================
 
 Abstract base classes and protocols that define the contract for quantum
 algorithms, their results, and resource-analysis helpers.
 
 Contents:
 
-- :class:`Algorithm` -- base class for all algorithms
-- :class:`QuantumAlgorithm` -- algorithm with circuit analysis support
-- :class:`AlgorithmResult` -- result container returned by algorithms
-- :class:`Analysis` -- resource-analysis container
-- :class:`AnalyzeResult` -- protocol for VM-compatible analysis results
+- :class:`Algorithm`: base class for all algorithms
+- :class:`QuantumAlgorithm`: algorithm with circuit analysis support
+- :class:`AlgorithmResult`: result container returned by algorithms
+- :class:`Analysis`: resource-analysis container
+- :class:`AnalyzeResult`: protocol for VM-compatible analysis results
 """
 
 from abc import ABC, abstractmethod

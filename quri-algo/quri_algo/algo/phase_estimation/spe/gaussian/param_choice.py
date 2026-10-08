@@ -9,20 +9,18 @@
 # limitations under the License.
 
 """
-Gaussian parameter selection
-============================
-
-:mod:`quri_algo.algo.phase_estimation.spe.gaussian.param_choice`
+Gaussian parameter selection (:mod:`quri_algo.algo.phase_estimation.spe.gaussian.param_choice`)
+===============================================================================================
 
 Parameter selection for Gaussian SPE: integration bounds,
 standard deviation, search grid, and Fourier norm.
 
 Contents:
 
-- :func:`get_gaussian_integration_bound` -- convolution integration bound T
-- :func:`get_gaussian_sigma` -- Gaussian standard deviation sigma
-- :func:`get_number_of_search_points` -- eigenvalue search grid size
-- :func:`get_fourier_coeff_1_norm` -- 1-norm of Fourier coefficients
+- :func:`get_gaussian_integration_bound`: convolution integration bound T
+- :func:`get_gaussian_sigma`: Gaussian standard deviation sigma
+- :func:`get_number_of_search_points`: eigenvalue search grid size
+- :func:`get_fourier_coeff_1_norm`: 1-norm of Fourier coefficients
 """
 
 

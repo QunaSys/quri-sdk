@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Phase estimation (:mod:`quri_algo.algo.phase_estimation`)
-============================================================
+"""
+Phase estimation (:mod:`quri_algo.algo.phase_estimation`)
+=========================================================
 
 Namespace package for phase estimation algorithm implementations
 including QPE and statistical phase estimation (SPE) variants.

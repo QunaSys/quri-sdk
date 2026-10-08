@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""State (:mod:`quri_algo.state`)
-=================================
+"""
+State (:mod:`quri_algo.state`)
+==============================
 
 State preparation factories and adiabatic state-preparation
 protocols.

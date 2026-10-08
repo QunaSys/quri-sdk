@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Utils (:mod:`quri_algo.algo.phase_estimation.spe.utils`)
-===========================================================
+"""
+Utils (:mod:`quri_algo.algo.phase_estimation.spe.utils`)
+========================================================
 
 Signal-processing and Fourier utilities for statistical phase estimation.
 """

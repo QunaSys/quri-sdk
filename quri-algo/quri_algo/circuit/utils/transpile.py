@@ -8,14 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Transpile (:mod:`quri_algo.circuit.utils.transpile`)
-=======================================================
+"""
+Transpile (:mod:`quri_algo.circuit.utils.transpile`)
+====================================================
 
 Decorator for applying a transpiler to circuit factory output.
 
 Contents:
 
-- :func:`apply_transpiler` -- decorator that transpiles returned circuits
+- :func:`apply_transpiler`: decorator that transpiles returned circuits
 """
 
 

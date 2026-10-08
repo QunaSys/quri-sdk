@@ -8,14 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Interface (:mod:`quri_algo.circuit.interface`)
-=================================================
+"""
+Interface (:mod:`quri_algo.circuit.interface`)
+==============================================
 
 Base protocol for circuit factory callables.
 
 Contents:
 
-- :class:`CircuitFactory` -- protocol for circuit-producing callables
+- :class:`CircuitFactory`: protocol for circuit-producing callables
 """
 
 
