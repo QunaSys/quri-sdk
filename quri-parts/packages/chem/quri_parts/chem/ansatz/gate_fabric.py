@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Gate-fabric ansatz (:mod:`quri_parts.chem.ansatz.gate_fabric`)
-=================================================================
+"""
+Gate-fabric ansatz (:mod:`quri_parts.chem.ansatz.gate_fabric`)
+==============================================================
 
 Gate-fabric ansatz for fermionic systems.
 
@@ -19,7 +20,7 @@ the Jordan-Wigner mapping.
 
 Contents:
 
-- :class:`GateFabric` -- the gate-fabric parametric circuit
+- :class:`GateFabric`: the gate-fabric parametric circuit
 """
 
 from typing import Sequence

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qubit mappings (:mod:`quri_parts.openfermion.transforms`)
-============================================================
+"""
+Qubit mappings (:mod:`quri_parts.openfermion.transforms`)
+=========================================================
 
 Fermion-to-qubit mappings backed by OpenFermion.
 
@@ -20,11 +21,11 @@ symmetry-conserving Bravyi-Kitaev transformations.
 
 Contents:
 
-- :data:`jordan_wigner` -- JW mapper factory singleton
-- :data:`bravyi_kitaev` -- BK mapper factory singleton
-- :data:`symmetry_conserving_bravyi_kitaev` -- SCBK mapper factory
-- :class:`OpenFermionQubitMapping` -- base mapping object
-- :class:`OpenFermionQubitMapperFactory` -- base mapper factory
+- :data:`jordan_wigner`: JW mapper factory singleton
+- :data:`bravyi_kitaev`: BK mapper factory singleton
+- :data:`symmetry_conserving_bravyi_kitaev`: SCBK mapper factory
+- :class:`OpenFermionQubitMapping`: base mapping object
+- :class:`OpenFermionQubitMapperFactory`: base mapper factory
 """
 
 from abc import ABC, abstractproperty

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Excitations (:mod:`quri_parts.chem.utils.excitations`)
-=========================================================
+"""
+Excitations (:mod:`quri_parts.chem.utils.excitations`)
+======================================================
 
 Excitation index enumeration and particle-conserving circuit builders.
 
@@ -19,10 +20,10 @@ corresponding Givens-rotation gates to a parametric circuit.
 
 Contents:
 
-- :func:`excitations` -- enumerate single and double excitation indices
-- :func:`add_single_excitation_circuit` -- Givens rotation gate
-- :func:`add_double_excitation_circuit` -- extended Givens rotation gate
-- :data:`SingleExcitation` / :data:`DoubleExcitation` -- index aliases
+- :func:`excitations`: enumerate single and double excitation indices
+- :func:`add_single_excitation_circuit`: Givens rotation gate
+- :func:`add_double_excitation_circuit`: extended Givens rotation gate
+- :data:`SingleExcitation` / :data:`DoubleExcitation`: index aliases
 """
 
 from typing import Sequence, cast

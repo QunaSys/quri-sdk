@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Non-relativistic models (:mod:`quri_parts.chem.mol.non_relativistic_models`)
-===============================================================================
+"""
+Non-relativistic models (:mod:`quri_parts.chem.mol.non_relativistic_models`)
+============================================================================
 
 Non-relativistic electron integral storage and active-space reduction.
 
@@ -19,8 +20,8 @@ computing effective active-space electron integrals (core energy,
 
 Contents:
 
-- :class:`AO1eIntArray` / :class:`AO2eIntArray` -- array-backed AO ints
-- :class:`AOeIntArraySet` -- AO integral set stored in memory
+- :class:`AO1eIntArray` / :class:`AO2eIntArray`: array-backed AO ints
+- :class:`AOeIntArraySet`: AO integral set stored in memory
 - :func:`get_active_space_spin_integrals_from_mo_eint`
 - :func:`spatial_mo_eint_set_to_spin_mo_eint_set`
 """

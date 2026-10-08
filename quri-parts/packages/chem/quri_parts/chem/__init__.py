@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""QURI Parts Chemistry (:mod:`quri_parts.chem`)
-================================================
+"""
+QURI Parts Chemistry (:mod:`quri_parts.chem`)
+=============================================
 
 Top-level package for quantum chemistry support in QURI Parts.
 

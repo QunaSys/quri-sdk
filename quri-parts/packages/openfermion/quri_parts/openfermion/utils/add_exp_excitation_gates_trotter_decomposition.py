@@ -9,10 +9,8 @@
 # limitations under the License.
 
 """
-Excitation-gate Trotter decomposition
-=====================================
-
-:mod:`quri_parts.openfermion.utils.add_exp_excitation_gates_trotter_decomposition`
+Excitation-gate Trotter decomposition (:mod:`quri_parts.openfermion.utils.add_exp_excitation_gates_trotter_decomposition`)
+==========================================================================================================================
 
 Appends parametric Pauli-rotation gates to a circuit that implement
 the first-order Trotter decomposition of exponentiated single and

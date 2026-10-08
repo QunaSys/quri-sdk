@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Post-selection filters (:mod:`quri_parts.openfermion.utils.post_selection_filters`)
-======================================================================================
+"""
+Post-selection filters (:mod:`quri_parts.openfermion.utils.post_selection_filters`)
+===================================================================================
 
 Post-selection filter factories for measurement results obtained under
 different fermion-to-qubit mappings, checking electron number and

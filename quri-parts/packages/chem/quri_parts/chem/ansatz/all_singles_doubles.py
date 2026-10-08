@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""All singles-doubles (:mod:`quri_parts.chem.ansatz.all_singles_doubles`)
-==========================================================================
+"""
+All singles-doubles (:mod:`quri_parts.chem.ansatz.all_singles_doubles`)
+=======================================================================
 
 All singles-and-doubles (ASD) excitation ansatz for VQE.
 
@@ -19,7 +20,7 @@ spin under the Jordan-Wigner mapping.
 
 Contents:
 
-- :class:`AllSinglesDoubles` -- the ASD parametric circuit
+- :class:`AllSinglesDoubles`: the ASD parametric circuit
 """
 
 from quri_parts.chem.utils.excitations import (

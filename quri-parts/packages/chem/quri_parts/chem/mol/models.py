@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Molecular models (:mod:`quri_parts.chem.mol.models`)
-=======================================================
+"""
+Molecular models (:mod:`quri_parts.chem.mol.models`)
+====================================================
 
 Core data models for molecular orbitals and electron integrals.
 
@@ -20,11 +21,11 @@ well as the :class:`ActiveSpace` dataclass and
 
 Contents:
 
-- :class:`ActiveSpace` -- frozen dataclass for CAS specification
-- :class:`MolecularOrbitals` -- protocol for molecular orbital data
-- :class:`ActiveSpaceMolecularOrbitals` -- concrete active-space data
-- :class:`SpinMOeIntSet` / :class:`SpatialMOeIntSet` -- integral sets
-- :class:`AOeIntSet` -- AO integral protocol
+- :class:`ActiveSpace`: frozen dataclass for CAS specification
+- :class:`MolecularOrbitals`: protocol for molecular orbital data
+- :class:`ActiveSpaceMolecularOrbitals`: concrete active-space data
+- :class:`SpinMOeIntSet` / :class:`SpatialMOeIntSet`: integral sets
+- :class:`AOeIntSet`: AO integral protocol
 """
 
 from abc import ABC, abstractmethod, abstractproperty

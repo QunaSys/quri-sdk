@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Operator conversion (:mod:`quri_parts.openfermion.operator`)
-===============================================================
+"""
+Operator conversion (:mod:`quri_parts.openfermion.operator`)
+============================================================
 
 Conversions between OpenFermion operators and QURI Parts operators.
 
-Re-exports:
+Contents:
 
-- :func:`operator_from_openfermion_op` -- QubitOperator to Operator
-- :func:`fermion_operator_from_openfermion_op` -- wrap FermionOperator
-- :class:`FermionOperator` -- thin wrapper with hermitian_conjugated
-- :func:`has_particle_number_symmetry` -- symmetry check
+- :func:`operator_from_openfermion_op`: QubitOperator to Operator
+- :func:`fermion_operator_from_openfermion_op`: wrap FermionOperator
+- :class:`FermionOperator`: thin wrapper with hermitian_conjugated
+- :func:`has_particle_number_symmetry`: symmetry check
 """
 
 from .conversions import operator_from_openfermion_op

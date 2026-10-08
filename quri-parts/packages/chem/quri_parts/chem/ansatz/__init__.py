@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Chemistry ansatze (:mod:`quri_parts.chem.ansatz`)
-====================================================
+"""
+Chemistry ansatze (:mod:`quri_parts.chem.ansatz`)
+=================================================
 
 Chemistry-motivated parametric quantum circuit ansatze.
 
 Contents:
 
-- :class:`AllSinglesDoubles` -- all singles-and-doubles excitation ansatz
-- :class:`GateFabric` -- gate-fabric ansatz with orbital rotations
-- :class:`ParticleConservingU1` -- particle-conserving U1 ansatz
-- :class:`ParticleConservingU2` -- particle-conserving U2 ansatz
+- :class:`AllSinglesDoubles`: all singles-and-doubles excitation ansatz
+- :class:`GateFabric`: gate-fabric ansatz with orbital rotations
+- :class:`ParticleConservingU1`: particle-conserving U1 ansatz
+- :class:`ParticleConservingU2`: particle-conserving U2 ansatz
 """
 
 from .all_singles_doubles import AllSinglesDoubles

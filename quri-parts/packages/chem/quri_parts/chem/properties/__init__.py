@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Properties (:mod:`quri_parts.chem.properties`)
-=================================================
+"""
+Properties (:mod:`quri_parts.chem.properties`)
+==============================================
 
 Estimators for molecular properties beyond total energy.
 
@@ -19,8 +20,8 @@ a factory function to create such estimators from a quantum estimator.
 
 Contents:
 
-- :data:`EnergyGradientEstimator` -- gradient estimator type alias
-- :func:`create_energy_gradient_estimator` -- factory function
+- :data:`EnergyGradientEstimator`: gradient estimator type alias
+- :func:`create_energy_gradient_estimator`: factory function
 """
 
 from typing import Callable, Sequence, TypeVar, Union

@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""UCC ansatze (:mod:`quri_parts.openfermion.ansatz`)
-=====================================================
+"""
+UCC ansatze (:mod:`quri_parts.openfermion.ansatz`)
+==================================================
 
 UCC-family ansatze built on OpenFermion operator mappings.
 
-Re-exports:
+Contents:
 
-- :class:`KUpCCGSD` -- k-UpCCGSD ansatz
-- :class:`TrotterUCCSD` -- Trotterised UCCSD ansatz
+- :class:`KUpCCGSD`: k-UpCCGSD ansatz
+- :class:`TrotterUCCSD`: Trotterised UCCSD ansatz
 """
 
 from .kupccgsd import KUpCCGSD

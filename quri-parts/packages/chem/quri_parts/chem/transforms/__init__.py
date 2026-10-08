@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Transforms (:mod:`quri_parts.chem.transforms`)
-=================================================
+"""
+Transforms (:mod:`quri_parts.chem.transforms`)
+==============================================
 
 Abstract fermion-to-qubit mapping interfaces.
 
@@ -20,11 +21,11 @@ computational-basis states.
 
 Contents:
 
-- :class:`FermionQubitMapperFactory` -- mapping factory protocol
-- :class:`FermionQubitMapping` -- mapping instance protocol
-- :class:`JordanWignerMapperFactory` -- JW base factory
-- :class:`BravyiKitaevMapperFactory` -- BK base factory
-- :class:`SymmetryConservingBravyiKitaevMapperFactory` -- SCBK factory
+- :class:`FermionQubitMapperFactory`: mapping factory protocol
+- :class:`FermionQubitMapping`: mapping instance protocol
+- :class:`JordanWignerMapperFactory`: JW base factory
+- :class:`BravyiKitaevMapperFactory`: BK base factory
+- :class:`SymmetryConservingBravyiKitaevMapperFactory`: SCBK factory
 """
 
 from abc import ABC, abstractmethod, abstractproperty

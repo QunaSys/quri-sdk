@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""FermionOperator (:mod:`quri_parts.openfermion.operator.fermion_operator`)
-============================================================================
+"""
+FermionOperator (:mod:`quri_parts.openfermion.operator.fermion_operator`)
+=========================================================================
 
 Thin wrapper around OpenFermion's ``FermionOperator`` and utilities for
 checking particle-number and spin symmetry.
 
 Contents:
 
-- :class:`FermionOperator` -- wrapper with :meth:`hermitian_conjugated`
-- :func:`fermion_operator_from_openfermion_op` -- conversion helper
-- :func:`has_particle_number_symmetry` -- symmetry predicate
+- :class:`FermionOperator`: wrapper with :meth:`hermitian_conjugated`
+- :func:`fermion_operator_from_openfermion_op`: conversion helper
+- :func:`has_particle_number_symmetry`: symmetry predicate
 """
 
 from openfermion import FermionOperator as OpenFermionFermionOperator

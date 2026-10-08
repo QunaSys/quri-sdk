@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Particle-conserving U1 (:mod:`quri_parts.chem.ansatz.particle_conserving_u1`)
-================================================================================
+"""
+Particle-conserving U1 (:mod:`quri_parts.chem.ansatz.particle_conserving_u1`)
+=============================================================================
 
 Particle-conserving U1 ansatz (Barkoutsos et al.).
 
@@ -19,7 +20,7 @@ rotation gates.
 
 Contents:
 
-- :class:`ParticleConservingU1` -- the U1 parametric circuit
+- :class:`ParticleConservingU1`: the U1 parametric circuit
 """
 
 import numpy as np
