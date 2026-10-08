@@ -20,7 +20,8 @@ computing effective active-space electron integrals (core energy,
 
 Contents:
 
-- :class:`AO1eIntArray` / :class:`AO2eIntArray`: array-backed AO ints
+- :class:`AO1eIntArray`: AO one-electron integrals stored as an array
+- :class:`AO2eIntArray`: AO two-electron integrals stored as an array
 - :class:`AOeIntArraySet`: AO integral set stored in memory
 - :func:`get_active_space_spin_integrals_from_mo_eint`: compute active-space spin
   electron integrals from MO electron integrals

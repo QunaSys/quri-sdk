@@ -23,7 +23,8 @@ Contents:
 - :func:`excitations`: enumerate single and double excitation indices
 - :func:`add_single_excitation_circuit`: Givens rotation gate
 - :func:`add_double_excitation_circuit`: extended Givens rotation gate
-- :data:`SingleExcitation` / :data:`DoubleExcitation`: index aliases
+- :data:`SingleExcitation`: type alias for a single excitation (2 indices)
+- :data:`DoubleExcitation`: type alias for a double excitation (4 indices)
 """
 
 from typing import Sequence, cast

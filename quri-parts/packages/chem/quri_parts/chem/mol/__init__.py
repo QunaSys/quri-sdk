@@ -16,10 +16,12 @@ Molecular orbital data models and electron integral representations.
 
 Contents:
 
-- :class:`ActiveSpace` / :func:`cas`: active-space specification
+- :class:`ActiveSpace`: active-space specification
+- :func:`cas`: create an :class:`ActiveSpace` from electron and orbital counts
 - :class:`MolecularOrbitals`: molecular orbital protocol
 - :class:`ActiveSpaceMolecularOrbitals`: active-space orbital data
-- :class:`SpinMOeIntSet` / :class:`SpatialMOeIntSet`: integral sets
+- :class:`SpinMOeIntSet`: MO electron integral set in the spin-orbital basis
+- :class:`SpatialMOeIntSet`: MO electron integral set in the spatial-orbital basis
 - :class:`AOeIntSet`: atomic-orbital integral protocol
 """
 

@@ -24,7 +24,8 @@ Contents:
 - :class:`ActiveSpace`: frozen dataclass for CAS specification
 - :class:`MolecularOrbitals`: protocol for molecular orbital data
 - :class:`ActiveSpaceMolecularOrbitals`: concrete active-space data
-- :class:`SpinMOeIntSet` / :class:`SpatialMOeIntSet`: integral sets
+- :class:`SpinMOeIntSet`: MO electron integral set in the spin-orbital basis
+- :class:`SpatialMOeIntSet`: MO electron integral set in the spatial-orbital basis
 - :class:`AOeIntSet`: AO integral protocol
 """
 
