@@ -17,8 +17,10 @@ device property descriptions.
 
 Contents:
 
-- :class:`TimeUnit` / :class:`TimeValue`: time with unit
-- :class:`FrequencyUnit` / :class:`FrequencyValue`: frequency
+- :class:`TimeUnit`: units of time
+- :class:`TimeValue`: time value with a unit
+- :class:`FrequencyUnit`: units of frequency
+- :class:`FrequencyValue`: frequency value with a unit
 """
 
 from dataclasses import dataclass
