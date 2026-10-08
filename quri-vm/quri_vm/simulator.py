@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Logical-circuit simulators (:mod:`quri_vm.simulator`)
-========================================================
+"""
+Logical-circuit simulators (:mod:`quri_vm.simulator`)
+=====================================================
 
 Provides the simulator interface and default Qulacs implementation used
 by the VM for sampling and estimation at the logical-circuit level.
 
 Contents:
 
-- :class:`LogicalCircuitSimulator` -- abstract simulator interface
-- :class:`QulacsSimulator` -- Qulacs-backed implementation
+- :class:`LogicalCircuitSimulator`: abstract simulator interface
+- :class:`QulacsSimulator`: Qulacs-backed implementation
 """
 
 from abc import ABC, abstractmethod

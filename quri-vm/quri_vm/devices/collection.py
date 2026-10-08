@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Device metadata collection (:mod:`quri_vm.devices.collection`)
-=================================================================
+"""
+Device metadata collection (:mod:`quri_vm.devices.collection`)
+==============================================================
 
 Metadata records for real quantum devices and a chronological
 scatter-plot helper for comparing them.
 
 Contents:
 
-- :class:`DeviceType` -- hardware modality (superconducting, ion-trap, neutral-atom)
-- :class:`DeviceMetadata` -- device record (provider, year, qec, DeviceProperty, ...)
-- :func:`chronological_plot` -- scatter-plot a metric across devices by year
+- :class:`DeviceType`: hardware modality (superconducting, ion-trap, neutral-atom)
+- :class:`DeviceMetadata`: device record (provider, year, qec, DeviceProperty, ...)
+- :func:`chronological_plot`: scatter-plot a metric across devices by year
 """
 
 from collections.abc import Sequence
