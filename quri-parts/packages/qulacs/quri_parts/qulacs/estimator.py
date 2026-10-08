@@ -17,11 +17,16 @@ simulation, with concurrent and parametric variants.
 
 Contents:
 
-- :func:`create_qulacs_vector_estimator`
-- :func:`create_qulacs_vector_concurrent_estimator`
-- :func:`create_qulacs_density_matrix_estimator`
-- :func:`create_qulacs_general_vector_estimator`
-- :func:`create_qulacs_general_density_matrix_estimator`
+- :func:`create_qulacs_vector_estimator`: create an estimator using Qulacs vector
+  simulation
+- :func:`create_qulacs_vector_concurrent_estimator`: create a concurrent estimator using
+  Qulacs vector simulation
+- :func:`create_qulacs_density_matrix_estimator`: create a noisy estimator using Qulacs
+  density-matrix simulation
+- :func:`create_qulacs_general_vector_estimator`: create a general estimator using
+  Qulacs vector simulation
+- :func:`create_qulacs_general_density_matrix_estimator`: create a general estimator
+  using Qulacs density-matrix simulation
 """
 
 from collections.abc import Collection, Iterable, Sequence

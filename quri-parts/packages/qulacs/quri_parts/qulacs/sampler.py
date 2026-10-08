@@ -17,11 +17,15 @@ Circuit-level samplers backed by Qulacs, including ideal, noisy
 
 Contents:
 
-- :func:`create_qulacs_vector_sampler`
-- :func:`create_qulacs_vector_ideal_sampler`
-- :func:`create_qulacs_density_matrix_sampler`
-- :func:`create_qulacs_noisesimulator_sampler`
-- :func:`create_qulacs_general_vector_sampler`
+- :func:`create_qulacs_vector_sampler`: create a sampler using Qulacs vector simulation
+- :func:`create_qulacs_vector_ideal_sampler`: create a sampler that returns counts
+  proportional to the exact probabilities
+- :func:`create_qulacs_density_matrix_sampler`: create a sampler that samples from a
+  noisy density matrix
+- :func:`create_qulacs_noisesimulator_sampler`: create a sampler that uses the Qulacs
+  ``NoiseSimulator``
+- :func:`create_qulacs_general_vector_sampler`: create a :class:`GeneralSampler` using
+  Qulacs vector simulation
 """
 
 from collections import Counter

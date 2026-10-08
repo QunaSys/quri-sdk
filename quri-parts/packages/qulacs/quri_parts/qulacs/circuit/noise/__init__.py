@@ -16,7 +16,8 @@ Re-exports the Rust-accelerated noise-model circuit converter.
 
 Contents:
 
-- :func:`convert_circuit_with_noise_model`
+- :func:`convert_circuit_with_noise_model`: convert a circuit and a noise model into a
+  noisy Qulacs circuit
 """
 
 from quri_parts.rust.qulacs import convert_circuit_with_noise_model

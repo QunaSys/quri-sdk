@@ -20,9 +20,9 @@ raising, so Python falls back to `__radd__` correctly.
 
 Contents:
 
-- `circuit` -- compiled circuit submodule (gates, parametric circuits,
-  noise, etc.)
-- `qulacs` -- compiled Qulacs-conversion submodule
+- :mod:`quri_parts.rust.circuit`: compiled circuit submodule (gates, parametric
+  circuits, noise, etc.)
+- :mod:`quri_parts.rust.qulacs`: compiled Qulacs-conversion submodule
 """
 
 import sys

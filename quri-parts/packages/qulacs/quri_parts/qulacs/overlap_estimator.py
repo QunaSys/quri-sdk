@@ -17,9 +17,12 @@ between quantum states using Qulacs statevector simulation.
 
 Contents:
 
-- :func:`create_qulacs_vector_overlap_estimator`
-- :func:`create_qulacs_vector_overlap_weighted_sum_estimator`
-- :func:`create_qulacs_vector_parametric_overlap_weighted_sum_estimator`
+- :func:`create_qulacs_vector_overlap_estimator`: create an overlap estimator using
+  Qulacs vector simulation
+- :func:`create_qulacs_vector_overlap_weighted_sum_estimator`: create a weighted-sum
+  overlap estimator using Qulacs vector simulation
+- :func:`create_qulacs_vector_parametric_overlap_weighted_sum_estimator`: create a
+  parametric weighted-sum overlap estimator using Qulacs vector simulation
 """
 
 from collections.abc import Sequence
