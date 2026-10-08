@@ -9,10 +9,11 @@
 # limitations under the License.
 
 """
-Molecular (:mod:`quri_algo.problem.models.mol`)
-===============================================
+Molecular System (:mod:`quri_algo.problem.models.mol`)
+======================================================
 
-Molecular system model backed by PySCF.
+PySCF-backed molecular problem model providing the fermionic and qubit
+Hamiltonians and a Hartree-Fock reference state.
 
 Contents:
 
