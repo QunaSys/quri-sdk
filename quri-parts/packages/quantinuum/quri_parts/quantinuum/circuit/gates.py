@@ -21,7 +21,9 @@ Contents:
 - :class:`U1qFactory`: builds the native single-qubit U1q rotation gate
 - :class:`ZZFactory`: builds the native fixed-angle two-qubit ZZ gate
 - :class:`RZZFactory`: builds the native arbitrary-angle two-qubit ZZ gate
-- :data:`U1q`, :data:`ZZ`, :data:`RZZ`: ready-to-use factory instances
+- :data:`U1q`: ready-to-use :class:`U1qFactory` instance
+- :data:`ZZ`: ready-to-use :class:`ZZFactory` instance
+- :data:`RZZ`: ready-to-use :class:`RZZFactory` instance
 """
 
 from typing import Literal

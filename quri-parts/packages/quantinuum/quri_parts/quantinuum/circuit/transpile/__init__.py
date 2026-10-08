@@ -20,10 +20,11 @@ Contents:
 
 - :data:`QuantinuumSetTranspiler`: full pipeline transpiling a circuit to the Quantinuum
   native gate set
-- :class:`RX2U1qTranspiler`, :class:`RY2U1qTranspiler`, :class:`H2U1qRZTranspiler`:
-  single-qubit gate decomposers into U1q/RZ
-- :class:`CNOT2U1qZZRZTranspiler`, :class:`CZ2RZZZTranspiler`: two-qubit gate
-  decomposers into ZZ/RZZ
+- :class:`RX2U1qTranspiler`, :class:`RY2U1qTranspiler`: decompose RX or RY gates
+  into U1q gates
+- :class:`H2U1qRZTranspiler`: decomposes H gates into U1q and RZ gates
+- :class:`CNOT2U1qZZRZTranspiler`: decomposes CNOT gates into U1q, RZ, and ZZ gates
+- :class:`CZ2RZZZTranspiler`: decomposes CZ gates into RZ and ZZ gates
 - :class:`CNOTRZ2RZZTranspiler`: fuses CNOT-RZ-CNOT sequences into RZZ
 - :class:`U1qNormalizeWithRZTranspiler`: normalizes U1q angles to 0, pi/2, or pi
 """

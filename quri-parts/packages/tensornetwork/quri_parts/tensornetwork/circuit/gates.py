@@ -28,7 +28,8 @@ Contents:
 - :class:`SingleQubitPauliRotationGate`: base class for Pauli-rotation gates
 - :class:`TwoQubitGate`: base class for two-qubit gates
 - :class:`ThreeQubitGate`: base class for three-qubit gates
-- :class:`CNOT`, :class:`SWAP`, :class:`Toffoli`: representative concrete gate tensors
+- :class:`CNOT`, :class:`SWAP`, :class:`Toffoli`, ...: concrete gate tensors, one
+  class per supported gate
 """
 
 from abc import ABC, abstractmethod
