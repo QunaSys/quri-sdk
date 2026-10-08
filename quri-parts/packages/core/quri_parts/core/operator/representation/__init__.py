@@ -14,6 +14,13 @@ Representation (:mod:`quri_parts.core.operator.representation`)
 
 Binary symplectic form (BSF) representations of Pauli
 operators for efficient commutativity checks.
+
+Contents:
+
+- :func:`transition_amp_representation`: binary representation for computing transition
+  amplitudes
+- :func:`transition_amp_comp_basis`: transition amplitude between two computational
+  basis states
 """
 
 

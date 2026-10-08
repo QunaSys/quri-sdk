@@ -14,6 +14,11 @@ Grouping (:mod:`quri_parts.core.operator.grouping`)
 
 Strategies for partitioning Pauli operators into
 commuting groups to reduce measurement overhead.
+
+Contents:
+
+- :data:`PauliGrouping`: splits an operator or Pauli labels into groups of commuting
+  Pauli operators
 """
 
 

@@ -14,6 +14,11 @@ Measurement (:mod:`quri_parts.core.measurement`)
 
 Measurement scheme construction for Pauli-operator
 expectation-value estimation via circuit sampling.
+
+Contents:
+
+- :class:`CachedMeasurementFactory`: wraps a measurement factory and caches its grouping
+  results
 """
 
 

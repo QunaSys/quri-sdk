@@ -14,6 +14,13 @@ Sampling (:mod:`quri_parts.core.estimator.sampling`)
 
 Sampling-based expectation-value estimation, combining
 measurement grouping, shot allocation, and Pauli reconstruction.
+
+Contents:
+
+- :data:`PauliExpectationEstimator`: estimates a Pauli expectation value from
+  measurement counts
+- :data:`PauliCovarianceEstimator`: estimates the covariance of two Pauli operators from
+  measurement counts
 """
 
 
