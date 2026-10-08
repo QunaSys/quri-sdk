@@ -8,18 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Backend interfaces (:mod:`quri_parts.backend`)
-=================================================
+"""
+Backend interfaces (:mod:`quri_parts.backend`)
+==============================================
 
 Protocols and data classes for quantum computing backends, including
 sampling jobs, results, and the backend interface itself.
 
 Contents:
 
-- :class:`SamplingBackend` -- protocol for backends that sample circuits
-- :class:`SamplingJob` -- protocol representing an in-flight sampling job
-- :class:`SamplingResult` -- protocol for measurement count results
-- :class:`CompositeSamplingJob` -- aggregates multiple sampling jobs
+- :class:`SamplingBackend`: protocol for backends that sample circuits
+- :class:`SamplingJob`: protocol representing an in-flight sampling job
+- :class:`SamplingResult`: protocol for measurement count results
+- :class:`CompositeSamplingJob`: aggregates multiple sampling jobs
 """
 
 from abc import abstractmethod, abstractproperty

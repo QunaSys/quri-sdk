@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""State vector (:mod:`quri_parts.core.state.state_vector`)
-===========================================================
+"""
+State vector (:mod:`quri_parts.core.state.state_vector`)
+========================================================
 
 Quantum states defined by explicit state-vector arrays.
 
 Contents:
 
-- :class:`QuantumStateVectorMixin` -- mixin providing vector property
-- :class:`QuantumStateVector` -- concrete state-vector quantum state
+- :class:`QuantumStateVectorMixin`: mixin providing vector property
+- :class:`QuantumStateVector`: concrete state-vector quantum state
 """
 
 import ast

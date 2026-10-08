@@ -8,23 +8,25 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""State (:mod:`quri_parts.core.state`)
-=======================================
+"""
+State (:mod:`quri_parts.core.state`)
+====================================
 
 Interfaces and classes representing quantum states, both concrete
 (state-vector or circuit-based) and parametric.
 
 Contents:
 
-- :class:`QuantumState` -- state protocol
-- :class:`CircuitQuantumState` -- state defined by a circuit acting on |0>
-- :class:`GeneralCircuitQuantumState` -- concrete non-parametric circuit state
-- :class:`ComputationalBasisState` -- state defined by a computational-basis bit string
-- :class:`QuantumStateVector` -- state defined by an explicit state-vector array
-- :class:`ParametricCircuitQuantumState` -- parametric counterpart of GeneralCircuitQuantumState
-- :class:`ParametricQuantumStateVector` -- parametric counterpart of QuantumStateVector
-- :func:`quantum_state` -- factory constructing a state from a circuit
-- :func:`apply_circuit` -- apply a circuit to a state, returning a new state
+- :class:`QuantumState`: state protocol
+- :class:`CircuitQuantumState`: state defined by a circuit acting on |0>
+- :class:`GeneralCircuitQuantumState`: concrete non-parametric circuit state
+- :class:`ComputationalBasisState`: state defined by a computational-basis bit string
+- :class:`QuantumStateVector`: state defined by an explicit state-vector array
+- :class:`ParametricCircuitQuantumState`: parametric counterpart of
+  GeneralCircuitQuantumState
+- :class:`ParametricQuantumStateVector`: parametric counterpart of QuantumStateVector
+- :func:`quantum_state`: factory constructing a state from a circuit
+- :func:`apply_circuit`: apply a circuit to a state, returning a new state
 """
 from typing import Sequence, TypeVar
 

@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Circuit cost estimation (:mod:`quri_parts.backend.cost_estimator`)
-=====================================================================
+"""
+Circuit cost estimation (:mod:`quri_parts.backend.cost_estimator`)
+==================================================================
 
 Functions for estimating the execution cost (latency and fidelity) of a
 quantum circuit on a given device.
 
 Contents:
 
-- :func:`estimate_circuit_latency` -- estimate wall-clock latency
-- :func:`estimate_circuit_fidelity` -- estimate output fidelity
+- :func:`estimate_circuit_latency`: estimate wall-clock latency
+- :func:`estimate_circuit_fidelity`: estimate output fidelity
 """
 
 from collections.abc import Collection, Mapping

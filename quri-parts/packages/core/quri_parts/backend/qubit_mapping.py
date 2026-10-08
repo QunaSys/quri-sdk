@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qubit mapping (:mod:`quri_parts.backend.qubit_mapping`)
-==========================================================
+"""
+Qubit mapping (:mod:`quri_parts.backend.qubit_mapping`)
+=======================================================
 
 Utilities for remapping qubit indices between logical and physical
 layouts, including transparent unmapping of sampling results.
 
 Contents:
 
-- :class:`BackendQubitMapping` -- stores a mapping and its transpiler
-- :class:`QubitMappedSamplingResult` -- unmaps counts automatically
-- :class:`QubitMappedSamplingJob` -- wraps a job with qubit unmapping
+- :class:`BackendQubitMapping`: stores a mapping and its transpiler
+- :class:`QubitMappedSamplingResult`: unmaps counts automatically
+- :class:`QubitMappedSamplingJob`: wraps a job with qubit unmapping
 """
 
 from collections.abc import Mapping

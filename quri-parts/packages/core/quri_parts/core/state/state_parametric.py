@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Parametric state (:mod:`quri_parts.core.state.state_parametric`)
-===================================================================
+"""
+Parametric state (:mod:`quri_parts.core.state.state_parametric`)
+================================================================
 
 Parametric quantum states whose circuits contain unbound
 parameters, resolved at evaluation time.
 
 Contents:
 
-- :class:`ParametricCircuitQuantumStateMixin` -- mixin for parametric circuit states
-- :class:`ParametricCircuitQuantumState` -- concrete parametric circuit state
+- :class:`ParametricCircuitQuantumStateMixin`: mixin for parametric circuit states
+- :class:`ParametricCircuitQuantumState`: concrete parametric circuit state
 """
 
 

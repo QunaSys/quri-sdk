@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Sampling (:mod:`quri_parts.core.sampling`)
-=============================================
+"""
+Sampling (:mod:`quri_parts.core.sampling`)
+==========================================
 
 Types and protocols for circuit sampling, including
 samplers, sampling jobs, and shot allocators.

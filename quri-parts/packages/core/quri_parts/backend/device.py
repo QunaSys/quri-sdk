@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Device property model (:mod:`quri_parts.backend.device`)
-===========================================================
+"""
+Device property model (:mod:`quri_parts.backend.device`)
+========================================================
 
 Data classes that describe the physical and noise properties of a
 quantum device, used for circuit cost estimation and noise modelling.
 
 Contents:
 
-- :class:`DeviceProperty` -- full device description (topology, gates)
-- :class:`QubitProperty` -- per-qubit noise parameters (T1, T2, etc.)
-- :class:`GateProperty` -- per-gate error rate and duration
+- :class:`DeviceProperty`: full device description (topology, gates)
+- :class:`QubitProperty`: per-qubit noise parameters (T1, T2, etc.)
+- :class:`GateProperty`: per-gate error rate and duration
 """
 
 from collections.abc import Collection, Mapping, Sequence

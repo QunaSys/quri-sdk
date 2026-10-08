@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Sampling (:mod:`quri_parts.core.estimator.sampling`)
-=======================================================
+"""
+Sampling (:mod:`quri_parts.core.estimator.sampling`)
+====================================================
 
 Sampling-based expectation-value estimation, combining
 measurement grouping, shot allocation, and Pauli reconstruction.

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Grouping (:mod:`quri_parts.core.operator.grouping`)
-======================================================
+"""
+Grouping (:mod:`quri_parts.core.operator.grouping`)
+===================================================
 
 Strategies for partitioning Pauli operators into
 commuting groups to reduce measurement overhead.

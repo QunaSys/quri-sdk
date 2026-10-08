@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""NISQ superconducting lattice (:mod:`quri_parts.backend.devices.nisq_spcond_lattice`)
-=======================================================================================
+"""
+NISQ superconducting lattice (:mod:`quri_parts.backend.devices.nisq_spcond_lattice`)
+====================================================================================
 
 Generates a :class:`~DeviceProperty` for a typical NISQ
 superconducting-qubit device with square-lattice connectivity and
@@ -17,7 +18,7 @@ SWAP-insertion transpilation.
 
 Contents:
 
-- :func:`generate_device_property` -- build a DeviceProperty
+- :func:`generate_device_property`: build a DeviceProperty
 """
 
 import warnings

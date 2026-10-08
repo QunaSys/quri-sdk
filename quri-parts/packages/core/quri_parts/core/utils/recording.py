@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Recording (:mod:`quri_parts.core.utils.recording`)
-=====================================================
+"""
+Recording (:mod:`quri_parts.core.utils.recording`)
+==================================================
 
 Lightweight, opt-in recording of intermediate data from inside
 instrumented ("recordable") functions, session-scoped and
@@ -17,10 +18,10 @@ level-filtered similarly to :py:mod:`logging`.
 
 Contents:
 
-- :func:`recordable` -- decorator marking a function as instrumentable
-- :class:`Recorder` -- passed to a recordable function's body to record values
-- :class:`RecordSession` -- session collecting records and dispatching to loggers
-- :class:`RecordLevel` -- INFO/DEBUG importance level for a record
+- :func:`recordable`: decorator marking a function as instrumentable
+- :class:`Recorder`: passed to a recordable function's body to record values
+- :class:`RecordSession`: session collecting records and dispatching to loggers
+- :class:`RecordLevel`: INFO/DEBUG importance level for a record
 """
 
 import logging

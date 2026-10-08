@@ -8,19 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Binary field (:mod:`quri_parts.core.utils.binary_field`)
-===========================================================
+"""
+Binary field (:mod:`quri_parts.core.utils.binary_field`)
+========================================================
 
 Array and matrix types over GF(2) with element-wise
 and linear-algebra operations.
 
 Contents:
 
-- :class:`BinaryArray` -- array with elements in the binary field
-- :class:`BinaryMatrix` -- matrix with elements in the binary field
-- :func:`hstack` -- horizontally concatenate two binary matrices
-- :func:`vstack` -- vertically concatenate two binary matrices
-- :func:`inverse` -- inverse of a binary matrix
+- :class:`BinaryArray`: array with elements in the binary field
+- :class:`BinaryMatrix`: matrix with elements in the binary field
+- :func:`hstack`: horizontally concatenate two binary matrices
+- :func:`vstack`: vertically concatenate two binary matrices
+- :func:`inverse`: inverse of a binary matrix
 """
 
 

@@ -9,17 +9,16 @@
 # limitations under the License.
 
 """
-Commuting-Pauli exponentials
-============================
-
-:mod:`quri_parts.core.circuit.exp_commuting_paulis_gate`
+Commuting-Pauli exponentials (:mod:`quri_parts.core.circuit.exp_commuting_paulis_gate`)
+=======================================================================================
 
 Append parametric gates that implement the exponential of a
 sum of mutually commuting Pauli terms.
 
 Contents:
 
-- :func:`add_parametric_commuting_paulis_exp_gate` -- append exp(i*theta*P) gates for commuting Paulis
+- :func:`add_parametric_commuting_paulis_exp_gate`: append exp(i*theta*P) gates for
+  commuting Paulis
 """
 
 

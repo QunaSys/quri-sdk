@@ -8,14 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Sparse (:mod:`quri_parts.core.operator.sparse`)
-==================================================
+"""
+Sparse (:mod:`quri_parts.core.operator.sparse`)
+===============================================
 
 Sparse-matrix construction from Pauli operators.
 
 Contents:
 
-- :func:`get_sparse_matrix` -- convert PauliLabel/Operator to scipy sparse matrix
+- :func:`get_sparse_matrix`: convert PauliLabel/Operator to scipy sparse matrix
 """
 
 

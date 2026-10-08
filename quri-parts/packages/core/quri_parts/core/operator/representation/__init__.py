@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Representation (:mod:`quri_parts.core.operator.representation`)
-==================================================================
+"""
+Representation (:mod:`quri_parts.core.operator.representation`)
+===============================================================
 
 Binary symplectic form (BSF) representations of Pauli
 operators for efficient commutativity checks.

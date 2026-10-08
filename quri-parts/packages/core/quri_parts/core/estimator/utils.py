@@ -8,14 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Utils (:mod:`quri_parts.core.estimator.utils`)
-=================================================
+"""
+Utils (:mod:`quri_parts.core.estimator.utils`)
+==============================================
 
 Validation helpers for estimator inputs.
 
 Contents:
 
-- :func:`is_estimatable` -- check operator/state qubit-count compatibility
+- :func:`is_estimatable`: check operator/state qubit-count compatibility
 """
 
 

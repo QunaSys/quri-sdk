@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Abstract FTQC device (:mod:`quri_parts.backend.devices.abstract_ftqc_device`)
-================================================================================
+"""
+Abstract FTQC device (:mod:`quri_parts.backend.devices.abstract_ftqc_device`)
+=============================================================================
 
 Generates a :class:`~DeviceProperty` for an abstract fault-tolerant
 quantum computing (FTQC) architecture based on Clifford + T gates with
@@ -17,7 +18,7 @@ configurable QEC cycle time and logical error rate.
 
 Contents:
 
-- :func:`generate_device_property` -- build a DeviceProperty for FTQC
+- :func:`generate_device_property`: build a DeviceProperty for FTQC
 """
 
 from math import ceil, log2

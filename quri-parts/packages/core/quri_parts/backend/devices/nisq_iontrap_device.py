@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""NISQ ion-trap device (:mod:`quri_parts.backend.devices.nisq_iontrap_device`)
-===============================================================================
+"""
+NISQ ion-trap device (:mod:`quri_parts.backend.devices.nisq_iontrap_device`)
+============================================================================
 
 Generates a :class:`~DeviceProperty` for a typical NISQ trapped-ion
 device with all-to-all qubit connectivity and uniform gate error
@@ -17,7 +18,7 @@ rates.
 
 Contents:
 
-- :func:`generate_device_property` -- build a DeviceProperty
+- :func:`generate_device_property`: build a DeviceProperty
 """
 
 import warnings

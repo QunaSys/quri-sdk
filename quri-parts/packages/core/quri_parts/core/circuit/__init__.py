@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Circuit (:mod:`quri_parts.core.circuit`)
-===========================================
+"""
+Circuit (:mod:`quri_parts.core.circuit`)
+========================================
 
 Pauli exponentiation gate helpers for constructing
 time-evolution circuits from operator terms.

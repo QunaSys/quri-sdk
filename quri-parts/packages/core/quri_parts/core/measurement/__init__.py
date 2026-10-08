@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Measurement (:mod:`quri_parts.core.measurement`)
-===================================================
+"""
+Measurement (:mod:`quri_parts.core.measurement`)
+================================================
 
 Measurement scheme construction for Pauli-operator
 expectation-value estimation via circuit sampling.

@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Default sampler (:mod:`quri_parts.core.sampling.default_sampler`)
-====================================================================
+"""
+Default sampler (:mod:`quri_parts.core.sampling.default_sampler`)
+=================================================================
 
 The default sampler instance used when no sampler is explicitly
 provided, backed by the Qulacs vector simulator.
 
 Contents:
 
-- :data:`DEFAULT_SAMPLER` -- default Qulacs-based sampler instance
+- :data:`DEFAULT_SAMPLER`: default Qulacs-based sampler instance
 """
 
 
