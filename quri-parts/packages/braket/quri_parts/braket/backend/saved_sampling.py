@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Braket saved-data sampling (:mod:`quri_parts.braket.backend.saved_sampling`)
-===============================================================================
+"""
+Braket saved-data sampling (:mod:`quri_parts.braket.backend.saved_sampling`)
+============================================================================
 
 Implements a "record and replay" sampling backend: sampling results obtained
 from a live Braket device can be captured and serialized to JSON, then
@@ -18,16 +19,16 @@ without contacting the device again.
 
 Contents:
 
-- :class:`BraketSavedDataSamplingResult` -- rebuilds quri-parts sampling \
-counts from saved raw Braket measurement counts
-- :class:`BraketSavedDataSamplingJob` -- record pairing a circuit program \
-string, shot count, and saved result
-- :class:`BraketSavedDataSamplingBackend` -- samples by replaying saved \
-(circuit, n_shots) -> result mappings instead of calling a real device
-- :func:`decode_json_to_saved_data_sequence` -- parse JSON into a sequence \
-of :class:`BraketSavedDataSamplingJob` objects
-- :func:`encode_saved_data_job_sequence_to_json` -- serialize a sequence of \
-:class:`BraketSavedDataSamplingJob` objects to JSON
+- :class:`BraketSavedDataSamplingResult`: rebuilds quri-parts sampling counts from saved
+  raw Braket measurement counts
+- :class:`BraketSavedDataSamplingJob`: record pairing a circuit program string, shot
+  count, and saved result
+- :class:`BraketSavedDataSamplingBackend`: samples by replaying saved (circuit, n_shots)
+  -> result mappings instead of calling a real device
+- :func:`decode_json_to_saved_data_sequence`: parse JSON into a sequence of
+  :class:`BraketSavedDataSamplingJob` objects
+- :func:`encode_saved_data_job_sequence_to_json`: serialize a sequence of
+  :class:`BraketSavedDataSamplingJob` objects to JSON
 """
 
 import json

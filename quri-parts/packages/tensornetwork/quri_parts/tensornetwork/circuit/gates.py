@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tensor-network gates (:mod:`quri_parts.tensornetwork.circuit.gates`)
-=======================================================================
+"""
+Tensor-network gates (:mod:`quri_parts.tensornetwork.circuit.gates`)
+====================================================================
 
 Defines the ``tensornetwork.Node``-backed gate tensors used during circuit
 conversion: an abstract base class plus per-arity bases (single-qubit,
@@ -21,13 +22,13 @@ and a `copy` method for producing a fresh, disconnected tensor.
 
 Contents:
 
-- :class:`TensorNetworkQuantumGate` -- abstract base wrapping ``tensornetwork.Node``
-- :class:`SingleQubitGate` -- base class for fixed single-qubit gates
-- :class:`SingleQubitRotationGate` -- base class for parametrized single-qubit gates
-- :class:`SingleQubitPauliRotationGate` -- base class for Pauli-rotation gates
-- :class:`TwoQubitGate` -- base class for two-qubit gates
-- :class:`ThreeQubitGate` -- base class for three-qubit gates
-- :class:`CNOT`, :class:`SWAP`, :class:`Toffoli` -- representative concrete gate tensors
+- :class:`TensorNetworkQuantumGate`: abstract base wrapping ``tensornetwork.Node``
+- :class:`SingleQubitGate`: base class for fixed single-qubit gates
+- :class:`SingleQubitRotationGate`: base class for parametrized single-qubit gates
+- :class:`SingleQubitPauliRotationGate`: base class for Pauli-rotation gates
+- :class:`TwoQubitGate`: base class for two-qubit gates
+- :class:`ThreeQubitGate`: base class for three-qubit gates
+- :class:`CNOT`, :class:`SWAP`, :class:`Toffoli`: representative concrete gate tensors
 """
 
 from abc import ABC, abstractmethod

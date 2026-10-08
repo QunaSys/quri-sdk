@@ -9,10 +9,8 @@
 # limitations under the License.
 
 """
-Braket to QURI Parts conversion
-===============================
-
-:mod:`quri_parts.braket.circuit.braket_circuit_converter`
+Braket to QURI Parts conversion (:mod:`quri_parts.braket.circuit.braket_circuit_converter`)
+===========================================================================================
 
 Converts Braket ``braket.circuits.Circuit`` and ``braket.circuits.Instruction``
 objects back into QURI Parts circuits and gates, handling single-, two-,
@@ -21,10 +19,10 @@ gate family.
 
 Contents:
 
-- :func:`gate_from_braket` -- convert a single Braket `Instruction` to a \
-:class:`~quri_parts.circuit.QuantumGate`
-- :func:`circuit_from_braket` -- convert a Braket `Circuit` to a QURI \
-Parts :class:`~quri_parts.circuit.QuantumCircuit`
+- :func:`gate_from_braket`: convert a single Braket `Instruction` to a
+  :class:`~quri_parts.circuit.QuantumGate`
+- :func:`circuit_from_braket`: convert a Braket `Circuit` to a QURI Parts
+  :class:`~quri_parts.circuit.QuantumCircuit`
 """
 
 from typing import Callable, Mapping

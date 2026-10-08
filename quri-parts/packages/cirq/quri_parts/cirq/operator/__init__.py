@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Cirq operator conversion (:mod:`quri_parts.cirq.operator`)
-=============================================================
+"""
+Cirq operator conversion (:mod:`quri_parts.cirq.operator`)
+==========================================================
 
 Converts Cirq `PauliString`/`PauliSum` objects into QURI Parts
 :class:`~quri_parts.core.operator.Operator` instances, term by term.
 
 Contents:
 
-- :func:`operator_from_cirq_op` -- convert a ``cirq.PauliString`` or \
-``cirq.PauliSum`` into a QURI Parts :class:`~quri_parts.core.operator.Operator`
+- :func:`operator_from_cirq_op`: convert a ``cirq.PauliString`` or ``cirq.PauliSum``
+  into a QURI Parts :class:`~quri_parts.core.operator.Operator`
 """
 
 from typing import Any, Union

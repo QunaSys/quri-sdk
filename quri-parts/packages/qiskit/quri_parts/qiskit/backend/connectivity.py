@@ -8,16 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Backend qubit connectivity (:mod:`quri_parts.qiskit.backend.connectivity`)
-=============================================================================
+"""
+Backend qubit connectivity (:mod:`quri_parts.qiskit.backend.connectivity`)
+==========================================================================
 
 Builds a graph representation of a Qiskit device's qubit coupling map, for use
 when picking well-connected qubit subsets.
 
 Contents:
 
-- :func:`device_connectivity_graph` -- build a networkx graph of a backend's
-  qubit coupling map
+- :func:`device_connectivity_graph`: build a networkx graph of a backend's qubit
+  coupling map
 """
 
 from __future__ import annotations

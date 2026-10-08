@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Circuit conversion for ITensor (:mod:`quri_parts.itensor.circuit`)
-=====================================================================
+"""
+Circuit conversion for ITensor (:mod:`quri_parts.itensor.circuit`)
+==================================================================
 
 Converts QURI Parts circuits into ITensor gate-list operators via juliacall, for use by
 the ITensor MPS-based estimators and samplers.
 
 Contents:
 
-- :func:`convert_circuit` -- convert an :class:`~ImmutableQuantumCircuit` into an ITensor
+- :func:`convert_circuit`: convert an :class:`~ImmutableQuantumCircuit` into an ITensor
   gate list
-- :data:`ITensorSetTranspiler` -- transpiler pipeline applied to a circuit before
+- :data:`ITensorSetTranspiler`: transpiler pipeline applied to a circuit before
   conversion
 """
 

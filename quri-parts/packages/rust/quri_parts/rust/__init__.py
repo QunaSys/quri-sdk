@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Rust extension bootstrap (:mod:`quri_parts.rust`)
-====================================================
+"""
+Rust extension bootstrap (:mod:`quri_parts.rust`)
+=================================================
 
 Loads the compiled `quri_parts_rust` extension and registers its `circuit`
 and `qulacs` submodules under ``sys.modules`` so they are importable as

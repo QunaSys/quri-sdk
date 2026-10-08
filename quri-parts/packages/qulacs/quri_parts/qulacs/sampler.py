@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qulacs samplers (:mod:`quri_parts.qulacs.sampler`)
-=====================================================
+"""
+Qulacs samplers (:mod:`quri_parts.qulacs.sampler`)
+==================================================
 
 Circuit-level samplers backed by Qulacs, including ideal, noisy
 (density-matrix and stochastic state-vector), and NoiseSimulator variants.

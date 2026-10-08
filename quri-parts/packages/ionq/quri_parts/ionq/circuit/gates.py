@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""IonQ native gates (:mod:`quri_parts.ionq.circuit.gates`)
-===========================================================
+"""
+IonQ native gates (:mod:`quri_parts.ionq.circuit.gates`)
+========================================================
 
 Defines the IonQ native gate factories -- GPi, GPi2 (single-qubit phase
 gates) and XX, MS (two-qubit entangling gates) -- each producing a
@@ -18,10 +19,10 @@ and parameters.
 
 Contents:
 
-- :data:`GPi` -- native single-qubit phase gate, GPi(phi)
-- :data:`GPi2` -- native single-qubit phase gate, GPi2(phi)
-- :data:`XX` -- native two-qubit entangling gate, XX(phi)
-- :data:`MS` -- native two-qubit entangling gate, MS(phi0, phi1)
+- :data:`GPi`: native single-qubit phase gate, GPi(phi)
+- :data:`GPi2`: native single-qubit phase gate, GPi2(phi)
+- :data:`XX`: native two-qubit entangling gate, XX(phi)
+- :data:`MS`: native two-qubit entangling gate, MS(phi0, phi1)
 """
 
 from typing import Literal

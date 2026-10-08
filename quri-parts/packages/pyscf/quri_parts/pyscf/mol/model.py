@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""PySCF molecular orbitals (:mod:`quri_parts.pyscf.mol.model`)
-===============================================================
+"""
+PySCF molecular orbitals (:mod:`quri_parts.pyscf.mol.model`)
+============================================================
 
 Defines the PySCF-backed molecular-orbital data model used throughout the PySCF integral
 routines.
 
 Contents:
 
-- :class:`PySCFMolecularOrbitals` -- molecular orbitals wrapping a ``pyscf.gto.Mole`` and MO
-  coefficients
-- :func:`get_nuc_energy` -- nuclear repulsion energy of a molecule
+- :class:`PySCFMolecularOrbitals`: molecular orbitals wrapping a ``pyscf.gto.Mole`` and
+  MO coefficients
+- :func:`get_nuc_energy`: nuclear repulsion energy of a molecule
 """
 
 from typing import TYPE_CHECKING, cast

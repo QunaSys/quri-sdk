@@ -1,13 +1,14 @@
-"""Type aliases (:mod:`quri_parts.qulacs.types`)
-================================================
+"""
+Type aliases (:mod:`quri_parts.qulacs.types`)
+=============================================
 
 Type aliases for the QURI Parts state classes supported by the
 Qulacs estimators and samplers.
 
 Contents:
 
-- :data:`QulacsStateT` -- circuit or state-vector states
-- :data:`QulacsParametricStateT` -- parametric circuit or state-vector states
+- :data:`QulacsStateT`: circuit or state-vector states
+- :data:`QulacsParametricStateT`: parametric circuit or state-vector states
 """
 
 from typing import Union

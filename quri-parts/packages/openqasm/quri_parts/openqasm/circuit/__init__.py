@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""OpenQASM 3 circuit conversion (:mod:`quri_parts.openqasm.circuit`)
-=====================================================================
+"""
+OpenQASM 3 circuit conversion (:mod:`quri_parts.openqasm.circuit`)
+==================================================================
 
 Converts QURI Parts circuits into OpenQASM 3 programs, writing gate-by-gate output based
 on the "stdgates.inc" standard gate library.
 
 Contents:
 
-- :func:`convert_to_qasm` -- write a circuit as an OpenQASM 3 program to a text IO stream
-- :func:`convert_to_qasm_str` -- convert a circuit to an OpenQASM 3 program string
-- :func:`convert_gate_to_qasm_line` -- convert a single gate to one OpenQASM 3 line
+- :func:`convert_to_qasm`: write a circuit as an OpenQASM 3 program to a text IO stream
+- :func:`convert_to_qasm_str`: convert a circuit to an OpenQASM 3 program string
+- :func:`convert_gate_to_qasm_line`: convert a single gate to one OpenQASM 3 line
 """
 
 import io

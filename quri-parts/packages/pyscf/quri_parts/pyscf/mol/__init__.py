@@ -8,23 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""PySCF molecular integrals (:mod:`quri_parts.pyscf.mol`)
-==========================================================
+"""
+PySCF molecular integrals (:mod:`quri_parts.pyscf.mol`)
+=======================================================
 
 Re-exports the molecular-orbital data model and the AO/MO electron-integral computation
 routines built on PySCF.
 
 Contents:
 
-- :class:`PySCFMolecularOrbitals` -- molecular orbitals backed by a ``pyscf.gto.Mole`` and
+- :class:`PySCFMolecularOrbitals`: molecular orbitals backed by a ``pyscf.gto.Mole`` and
   MO coefficients
-- :func:`get_nuc_energy` -- nuclear repulsion energy of a molecule
-- :class:`PySCFAOeIntSet` -- AO 1- and 2-electron integrals plus the nuclear constant
-- :func:`get_ao_eint_set` -- compute AO electron integrals for a molecule
-- :func:`get_active_space_spatial_integrals` -- active-space spatial MO integrals via
+- :func:`get_nuc_energy`: nuclear repulsion energy of a molecule
+- :class:`PySCFAOeIntSet`: AO 1- and 2-electron integrals plus the nuclear constant
+- :func:`get_ao_eint_set`: compute AO electron integrals for a molecule
+- :func:`get_active_space_spatial_integrals`: active-space spatial MO integrals via
   CASCI
-- :func:`get_active_space_spin_integrals` -- active-space spin MO integrals via CASCI
-- :func:`get_spin_mo_integrals_from_mole` -- spin MO integrals directly from a
+- :func:`get_active_space_spin_integrals`: active-space spin MO integrals via CASCI
+- :func:`get_spin_mo_integrals_from_mole`: spin MO integrals directly from a
   ``pyscf.gto.Mole``
 """
 

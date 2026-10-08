@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Operator conversion for ITensor (:mod:`quri_parts.itensor.operator`)
-=======================================================================
+"""
+Operator conversion for ITensor (:mod:`quri_parts.itensor.operator`)
+====================================================================
 
 Converts QURI Parts :class:`~Operator` and :class:`~PauliLabel` instances into ITensor
 MPO operators for use with the ITensor MPS-based estimators.
 
 Contents:
 
-- :func:`convert_operator` -- convert an :class:`~Operator` or :class:`~PauliLabel` to an
+- :func:`convert_operator`: convert an :class:`~Operator` or :class:`~PauliLabel` to an
   ITensor MPO
 """
 

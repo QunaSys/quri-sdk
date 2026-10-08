@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qiskit-based circuit transpiler (:mod:`quri_parts.qiskit.circuit.transpile`)
-===============================================================================
+"""
+Qiskit-based circuit transpiler (:mod:`quri_parts.qiskit.circuit.transpile`)
+============================================================================
 
 Wraps Qiskit's own transpiler as a QURI Parts
 :class:`~quri_parts.circuit.transpile.CircuitTranspilerProtocol`: converts
@@ -18,8 +19,8 @@ passes, then converts the result back to QURI Parts.
 
 Contents:
 
-- :class:`QiskitTranspiler` -- transpile a QURI Parts circuit through
-  Qiskit's transpiler and convert the result back
+- :class:`QiskitTranspiler`: transpile a QURI Parts circuit through Qiskit's transpiler
+  and convert the result back
 """
 
 from collections.abc import Mapping, Sequence

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Operator conversion (:mod:`quri_parts.tensornetwork.operator`)
-=================================================================
+"""
+Operator conversion (:mod:`quri_parts.tensornetwork.operator`)
+==============================================================
 
 Converts QURI Parts :class:`~Operator`/:class:`~PauliLabel` objects into
 tensor-network form so they can be contracted against a
@@ -18,11 +19,12 @@ matrix product operator (MPO) via singular value decomposition.
 
 Contents:
 
-- :class:`TensorNetworkOperator` -- tensor-network representation of an operator
-- :func:`operator_to_tensor` -- convert an :class:`~Operator` or :class:`~PauliLabel` to a tensor
-- :func:`tensor_to_mpo` -- SVD-compress an operator tensor into an MPO
-- :func:`pauli_label_to_array` -- convert a :class:`~PauliLabel` to a dense numpy array
-- :func:`operator_to_tensor_sequence` -- split an operator into one tensor per Pauli term
+- :class:`TensorNetworkOperator`: tensor-network representation of an operator
+- :func:`operator_to_tensor`: convert an :class:`~Operator` or :class:`~PauliLabel` to a
+  tensor
+- :func:`tensor_to_mpo`: SVD-compress an operator tensor into an MPO
+- :func:`pauli_label_to_array`: convert a :class:`~PauliLabel` to a dense numpy array
+- :func:`operator_to_tensor_sequence`: split an operator into one tensor per Pauli term
 """
 
 from functools import reduce

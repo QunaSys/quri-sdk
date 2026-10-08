@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""ITensor Julia library loading (:mod:`quri_parts.itensor.load_itensor`)
-=========================================================================
+"""
+ITensor Julia library loading (:mod:`quri_parts.itensor.load_itensor`)
+======================================================================
 
 Loads the bundled ``library.jl`` Julia source into juliacall's `Main` module the first time
 it is needed, caching the result so later calls are no-ops.
 
 Contents:
 
-- :func:`ensure_itensor_loaded` -- include ``library.jl`` into juliacall's `Main` once per
+- :func:`ensure_itensor_loaded`: include ``library.jl`` into juliacall's `Main` once per
   process
 """
 

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Braket backend package (:mod:`quri_parts.braket`)
-====================================================
+"""
+Braket backend package (:mod:`quri_parts.braket`)
+=================================================
 
 QURI Parts backend integration for Amazon Braket. Provides circuit
 conversion utilities in :mod:`quri_parts.braket.circuit` and sampling

@@ -9,10 +9,8 @@
 # limitations under the License.
 
 """
-Quantinuum native-gate decomposers
-==================================
-
-:mod:`quri_parts.quantinuum.circuit.transpile.quantinuum_native_transpiler`
+Quantinuum native-gate decomposers (:mod:`quri_parts.quantinuum.circuit.transpile.quantinuum_native_transpiler`)
+================================================================================================================
 
 Individual :class:`~CircuitTranspiler` implementations that decompose or fuse
 gates into the Quantinuum hardware-native gate set, used as building blocks
@@ -20,16 +18,13 @@ by :data:`~quri_parts.quantinuum.circuit.transpile.QuantinuumSetTranspiler`.
 
 Contents:
 
-- :class:`RX2U1qTranspiler` -- decomposes RX gates into a U1q gate
-- :class:`RY2U1qTranspiler` -- decomposes RY gates into a U1q gate
-- :class:`H2U1qRZTranspiler` -- decomposes H gates into U1q and RZ gates
-- :class:`CNOT2U1qZZRZTranspiler` -- decomposes CNOT gates into U1q, RZ, and
-  ZZ gates
-- :class:`U1qNormalizeWithRZTranspiler` -- rewrites U1q gates so theta is 0,
-  pi/2, or pi
-- :class:`CZ2RZZZTranspiler` -- decomposes CZ gates into RZ and ZZ gates
-- :class:`CNOTRZ2RZZTranspiler` -- fuses CNOT-RZ-CNOT sequences into a single
-  RZZ gate
+- :class:`RX2U1qTranspiler`: decomposes RX gates into a U1q gate
+- :class:`RY2U1qTranspiler`: decomposes RY gates into a U1q gate
+- :class:`H2U1qRZTranspiler`: decomposes H gates into U1q and RZ gates
+- :class:`CNOT2U1qZZRZTranspiler`: decomposes CNOT gates into U1q, RZ, and ZZ gates
+- :class:`U1qNormalizeWithRZTranspiler`: rewrites U1q gates so theta is 0, pi/2, or pi
+- :class:`CZ2RZZZTranspiler`: decomposes CZ gates into RZ and ZZ gates
+- :class:`CNOTRZ2RZZTranspiler`: fuses CNOT-RZ-CNOT sequences into a single RZZ gate
 """
 
 from collections.abc import Sequence

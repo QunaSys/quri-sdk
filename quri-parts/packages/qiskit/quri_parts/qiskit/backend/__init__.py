@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qiskit sampling backends (:mod:`quri_parts.qiskit.backend`)
-==============================================================
+"""
+Qiskit sampling backends (:mod:`quri_parts.qiskit.backend`)
+===========================================================
 
 Public entry point for the Qiskit sampling backends: submit circuits to a
 local Qiskit backend, an IBM Quantum Runtime device, or replay previously
@@ -17,16 +18,15 @@ saved sampling data, plus a helper to inspect a device's qubit connectivity.
 
 Contents:
 
-- :class:`QiskitSamplingBackend` -- sample circuits directly on a Qiskit
+- :class:`QiskitSamplingBackend`: sample circuits directly on a Qiskit
   ``qiskit.providers.backend.Backend``
-- :class:`QiskitRuntimeSamplingBackend` -- sample circuits on IBM Quantum via
-  the Qiskit Runtime SamplerV2 primitive
-- :class:`QiskitSavedDataSamplingBackend` -- replay previously recorded
-  sampling data instead of executing on hardware
-- :class:`Tracker` -- track billable execution time of Qiskit Runtime
-  sampling jobs
-- :func:`device_connectivity_graph` -- build a networkx graph of a backend's
-  qubit coupling map
+- :class:`QiskitRuntimeSamplingBackend`: sample circuits on IBM Quantum via the Qiskit
+  Runtime SamplerV2 primitive
+- :class:`QiskitSavedDataSamplingBackend`: replay previously recorded sampling data
+  instead of executing on hardware
+- :class:`Tracker`: track billable execution time of Qiskit Runtime sampling jobs
+- :func:`device_connectivity_graph`: build a networkx graph of a backend's qubit
+  coupling map
 """
 
 from .connectivity import device_connectivity_graph

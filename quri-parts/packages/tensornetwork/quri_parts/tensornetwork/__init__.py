@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""TensorNetwork backend (:mod:`quri_parts.tensornetwork`)
-==========================================================
+"""
+TensorNetwork backend (:mod:`quri_parts.tensornetwork`)
+=======================================================
 
 Namespace package for the tensornetwork-based classical simulator backend. It
 ties together the circuit conversion, state, operator, sampler, and estimator

@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tket-based circuit transpiler (:mod:`quri_parts.tket.circuit.transpile`)
-===========================================================================
+"""
+Tket-based circuit transpiler (:mod:`quri_parts.tket.circuit.transpile`)
+========================================================================
 
 A :class:`~CircuitTranspilerProtocol` that round-trips a circuit through
 `pytket` to perform gate-set conversion and optimization using tket's
@@ -17,8 +18,8 @@ compiler passes.
 
 Contents:
 
-- :class:`TketTranspiler` -- converts and optimizes a circuit via tket,
-  optionally targeting a specific `pytket` `Backend`
+- :class:`TketTranspiler`: converts and optimizes a circuit via tket, optionally
+  targeting a specific `pytket` `Backend`
 """
 
 from collections.abc import Mapping, Sequence

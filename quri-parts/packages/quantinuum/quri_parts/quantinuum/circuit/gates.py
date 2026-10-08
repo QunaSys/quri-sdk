@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Quantinuum native gate factories (:mod:`quri_parts.quantinuum.circuit.gates`)
-================================================================================
+"""
+Quantinuum native gate factories (:mod:`quri_parts.quantinuum.circuit.gates`)
+=============================================================================
 
 Factory classes and ready-made instances for the Quantinuum hardware-native
 gates U1q, ZZ, and RZZ, each producing a :class:`~QuantumGate` with the given
@@ -17,10 +18,10 @@ parameters.
 
 Contents:
 
-- :class:`U1qFactory` -- builds the native single-qubit U1q rotation gate
-- :class:`ZZFactory` -- builds the native fixed-angle two-qubit ZZ gate
-- :class:`RZZFactory` -- builds the native arbitrary-angle two-qubit ZZ gate
-- :data:`U1q`, :data:`ZZ`, :data:`RZZ` -- ready-to-use factory instances
+- :class:`U1qFactory`: builds the native single-qubit U1q rotation gate
+- :class:`ZZFactory`: builds the native fixed-angle two-qubit ZZ gate
+- :class:`RZZFactory`: builds the native arbitrary-angle two-qubit ZZ gate
+- :data:`U1q`, :data:`ZZ`, :data:`RZZ`: ready-to-use factory instances
 """
 
 from typing import Literal

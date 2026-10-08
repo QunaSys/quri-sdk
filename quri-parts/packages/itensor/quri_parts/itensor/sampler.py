@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""ITensor MPS samplers (:mod:`quri_parts.itensor.sampler`)
-===========================================================
+"""
+ITensor MPS samplers (:mod:`quri_parts.itensor.sampler`)
+========================================================
 
 Samplers that measure circuits via ITensor MPS simulation, with a concurrent variant for
 batches of circuit/shot pairs.
 
 Contents:
 
-- :func:`create_itensor_mps_sampler` -- sample measurement outcomes via an ITensor MPS
+- :func:`create_itensor_mps_sampler`: sample measurement outcomes via an ITensor MPS
   simulation
-- :func:`create_itensor_mps_concurrent_sampler` -- concurrent version over multiple
+- :func:`create_itensor_mps_concurrent_sampler`: concurrent version over multiple
   circuits
 """
 

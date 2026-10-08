@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""ITensor MPS estimators (:mod:`quri_parts.itensor.estimator`)
-===============================================================
+"""
+ITensor MPS estimators (:mod:`quri_parts.itensor.estimator`)
+============================================================
 
 Expectation-value estimators backed by ITensor matrix-product-state (MPS) simulation via
 juliacall, including concurrent and parametric variants that accept ITensor's `maxdim`
@@ -17,13 +18,13 @@ and `cutoff` truncation options.
 
 Contents:
 
-- :func:`create_itensor_mps_estimator` -- estimate expectation values via an ITensor MPS
+- :func:`create_itensor_mps_estimator`: estimate expectation values via an ITensor MPS
   simulation
-- :func:`create_itensor_mps_concurrent_estimator` -- concurrent version over multiple
+- :func:`create_itensor_mps_concurrent_estimator`: concurrent version over multiple
   operators/states
-- :func:`create_itensor_mps_parametric_estimator` -- estimator for parametric circuit
+- :func:`create_itensor_mps_parametric_estimator`: estimator for parametric circuit
   states
-- :func:`create_itensor_mps_concurrent_parametric_estimator` -- concurrent parametric
+- :func:`create_itensor_mps_concurrent_parametric_estimator`: concurrent parametric
   estimator
 """
 

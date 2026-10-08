@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qulacs estimators (:mod:`quri_parts.qulacs.estimator`)
-=========================================================
+"""
+Qulacs estimators (:mod:`quri_parts.qulacs.estimator`)
+======================================================
 
 Expectation-value estimators backed by Qulacs statevector and density-matrix
 simulation, with concurrent and parametric variants.

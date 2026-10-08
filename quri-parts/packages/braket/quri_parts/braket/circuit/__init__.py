@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Braket circuit conversion (:mod:`quri_parts.braket.circuit`)
-===============================================================
+"""
+Braket circuit conversion (:mod:`quri_parts.braket.circuit`)
+============================================================
 
 Converts between QURI Parts circuits/gates and Braket
 ``braket.circuits.Circuit``/``braket.circuits.Instruction`` objects in both
@@ -18,18 +19,18 @@ Braket's supported gate set.
 
 Contents:
 
-- :class:`BraketSetTranspiler` -- decomposes Pauli/Pauli-rotation gates \
-and inserts identities to match Braket's gate set
-- :data:`BraketCircuitConverter` -- type alias for a callable converting \
-a QURI Parts circuit (with an optional transpiler) to a Braket `Circuit`
-- :func:`convert_gate` -- convert a single \
-:class:`~quri_parts.circuit.QuantumGate` to a Braket `Instruction`
-- :func:`convert_circuit` -- convert a QURI Parts circuit to a Braket \
-`Circuit`, transpiling it first
-- :func:`gate_from_braket` -- convert a Braket `Instruction` to a \
-:class:`~quri_parts.circuit.QuantumGate`
-- :func:`circuit_from_braket` -- convert a Braket `Circuit` to a QURI \
-Parts :class:`~quri_parts.circuit.QuantumCircuit`
+- :class:`BraketSetTranspiler`: decomposes Pauli/Pauli-rotation gates and inserts
+  identities to match Braket's gate set
+- :data:`BraketCircuitConverter`: type alias for a callable converting a QURI Parts
+  circuit (with an optional transpiler) to a Braket `Circuit`
+- :func:`convert_gate`: convert a single :class:`~quri_parts.circuit.QuantumGate` to a
+  Braket `Instruction`
+- :func:`convert_circuit`: convert a QURI Parts circuit to a Braket `Circuit`,
+  transpiling it first
+- :func:`gate_from_braket`: convert a Braket `Instruction` to a
+  :class:`~quri_parts.circuit.QuantumGate`
+- :func:`circuit_from_braket`: convert a Braket `Circuit` to a QURI Parts
+  :class:`~quri_parts.circuit.QuantumCircuit`
 """
 
 from collections.abc import Mapping, Sequence

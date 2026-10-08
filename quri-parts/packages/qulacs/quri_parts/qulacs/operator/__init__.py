@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Operator conversion for Qulacs (:mod:`quri_parts.qulacs.operator`)
-=====================================================================
+"""
+Operator conversion for Qulacs (:mod:`quri_parts.qulacs.operator`)
+==================================================================
 
 Converts QURI Parts operators and Pauli labels to
 ``qulacs.GeneralQuantumOperator`` with result caching.
 
 Contents:
 
-- :func:`convert_operator` -- convert an Operator or PauliLabel to Qulacs
+- :func:`convert_operator`: convert an Operator or PauliLabel to Qulacs
 """
 
 from collections.abc import Iterable

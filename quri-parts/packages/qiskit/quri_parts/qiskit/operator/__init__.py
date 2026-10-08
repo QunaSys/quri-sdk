@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Operator conversion from Qiskit (:mod:`quri_parts.qiskit.operator`)
-======================================================================
+"""
+Operator conversion from Qiskit (:mod:`quri_parts.qiskit.operator`)
+===================================================================
 
 Converts a Qiskit ``qiskit.quantum_info.SparsePauliOp`` into a QURI Parts
 :class:`~quri_parts.core.operator.Operator`, term by term, rejecting
@@ -17,8 +18,8 @@ operators with parametric coefficients.
 
 Contents:
 
-- :func:`operator_from_qiskit_op` -- convert a Qiskit `SparsePauliOp` to a
-  QURI Parts :class:`~quri_parts.core.operator.Operator`
+- :func:`operator_from_qiskit_op`: convert a Qiskit `SparsePauliOp` to a QURI Parts
+  :class:`~quri_parts.core.operator.Operator`
 """
 
 from qiskit.circuit import ParameterExpression

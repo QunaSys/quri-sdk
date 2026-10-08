@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tensor-network estimators (:mod:`quri_parts.tensornetwork.estimator`)
-========================================================================
+"""
+Tensor-network estimators (:mod:`quri_parts.tensornetwork.estimator`)
+=====================================================================
 
 Expectation-value estimation via tensor-network contraction: converts an
 operator and a circuit-based quantum state into tensor-network form and
@@ -18,8 +19,10 @@ operator into a matrix product operator (MPO) first.
 
 Contents:
 
-- :func:`create_tensornetwork_estimator` -- build a tensor-network-backed :class:`~QuantumEstimator`
-- :func:`tensor_network_estimate` -- contract an operator and state into an :class:`~Estimate`
+- :func:`create_tensornetwork_estimator`: build a tensor-network-backed
+  :class:`~QuantumEstimator`
+- :func:`tensor_network_estimate`: contract an operator and state into an
+  :class:`~Estimate`
 """
 
 from typing import NamedTuple, Optional, Union

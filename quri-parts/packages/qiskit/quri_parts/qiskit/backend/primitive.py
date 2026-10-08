@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qiskit Runtime sampling backend (:mod:`quri_parts.qiskit.backend.primitive`)
-===============================================================================
+"""
+Qiskit Runtime sampling backend (:mod:`quri_parts.qiskit.backend.primitive`)
+============================================================================
 
 Sampling backend that submits circuits to IBM Quantum devices through the
 Qiskit Runtime SamplerV2 primitive, with session management, execution-time
@@ -18,12 +19,11 @@ data for later replay.
 
 Contents:
 
-- :class:`QiskitRuntimeSamplingBackend` -- run circuits via Qiskit Runtime's
-  SamplerV2, with sessions, qubit mapping and time-limit tracking
-- :class:`QiskitRuntimeSamplingJob` -- sampling job wrapping a Qiskit Runtime
-  job
-- :class:`QiskitRuntimeSamplingResult` -- sampling result parsed from a Qiskit
-  Runtime ``qiskit_ibm_runtime.RuntimeJobV2`` result
+- :class:`QiskitRuntimeSamplingBackend`: run circuits via Qiskit Runtime's SamplerV2,
+  with sessions, qubit mapping and time-limit tracking
+- :class:`QiskitRuntimeSamplingJob`: sampling job wrapping a Qiskit Runtime job
+- :class:`QiskitRuntimeSamplingResult`: sampling result parsed from a Qiskit Runtime
+  ``qiskit_ibm_runtime.RuntimeJobV2`` result
 """
 
 import warnings

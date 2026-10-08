@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Stim statevector simulation (:mod:`quri_parts.stim.simulator`)
-=================================================================
+"""
+Stim statevector simulation (:mod:`quri_parts.stim.simulator`)
+==============================================================
 
 Runs QURI Parts circuits against a state vector using stim's
 ``stim.TableauSimulator``, converting circuit-based states into explicit
@@ -17,10 +18,9 @@ Runs QURI Parts circuits against a state vector using stim's
 
 Contents:
 
-- :func:`evaluate_state_to_vector` -- convert a circuit-based state to a
+- :func:`evaluate_state_to_vector`: convert a circuit-based state to a
   `QuantumStateVector`
-- :func:`run_circuit` -- apply a circuit to a state vector and return the
-  resulting vector
+- :func:`run_circuit`: apply a circuit to a state vector and return the resulting vector
 """
 
 from typing import Union

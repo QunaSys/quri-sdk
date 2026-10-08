@@ -8,17 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Quantinuum native gate names (:mod:`quri_parts.quantinuum.circuit.gate_names`)
-=================================================================================
+"""
+Quantinuum native gate names (:mod:`quri_parts.quantinuum.circuit.gate_names`)
+==============================================================================
 
 String-literal names identifying the Quantinuum hardware-native gates, used
 to recognize these gates by name elsewhere in the Quantinuum backend.
 
 Contents:
 
-- :data:`U1q` -- name of the native single-qubit rotation gate
-- :data:`ZZ` -- name of the native fixed-angle two-qubit ZZ gate
-- :data:`RZZ` -- name of the native arbitrary-angle two-qubit ZZ gate
+- :data:`U1q`: name of the native single-qubit rotation gate
+- :data:`ZZ`: name of the native fixed-angle two-qubit ZZ gate
+- :data:`RZZ`: name of the native arbitrary-angle two-qubit ZZ gate
 """
 
 from typing import Literal

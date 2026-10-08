@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Quantinuum circuit transpilers (:mod:`quri_parts.quantinuum.circuit.transpile`)
-==================================================================================
+"""
+Quantinuum circuit transpilers (:mod:`quri_parts.quantinuum.circuit.transpile`)
+===============================================================================
 
 Transpilers that convert an arbitrary QURI Parts circuit into the Quantinuum
 hardware-native gate set (U1q, RZ, ZZ, RZZ), along with the individual
@@ -17,14 +18,14 @@ gate-decomposition transpilers used to build that pipeline.
 
 Contents:
 
-- :data:`QuantinuumSetTranspiler` -- full pipeline transpiling a circuit to
-  the Quantinuum native gate set
-- :class:`RX2U1qTranspiler`, :class:`RY2U1qTranspiler`, :class:`H2U1qRZTranspiler`
-  -- single-qubit gate decomposers into U1q/RZ
-- :class:`CNOT2U1qZZRZTranspiler`, :class:`CZ2RZZZTranspiler` -- two-qubit
-  gate decomposers into ZZ/RZZ
-- :class:`CNOTRZ2RZZTranspiler` -- fuses CNOT-RZ-CNOT sequences into RZZ
-- :class:`U1qNormalizeWithRZTranspiler` -- normalizes U1q angles to 0, pi/2, or pi
+- :data:`QuantinuumSetTranspiler`: full pipeline transpiling a circuit to the Quantinuum
+  native gate set
+- :class:`RX2U1qTranspiler`, :class:`RY2U1qTranspiler`, :class:`H2U1qRZTranspiler`:
+  single-qubit gate decomposers into U1q/RZ
+- :class:`CNOT2U1qZZRZTranspiler`, :class:`CZ2RZZZTranspiler`: two-qubit gate
+  decomposers into ZZ/RZZ
+- :class:`CNOTRZ2RZZTranspiler`: fuses CNOT-RZ-CNOT sequences into RZZ
+- :class:`U1qNormalizeWithRZTranspiler`: normalizes U1q angles to 0, pi/2, or pi
 """
 
 from typing import Callable

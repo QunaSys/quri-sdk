@@ -8,15 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""PySCF chemistry interop (:mod:`quri_parts.pyscf`)
-====================================================
+"""
+PySCF chemistry interop (:mod:`quri_parts.pyscf`)
+=================================================
 
 Package root for the PySCF chemistry backend; re-exports the entry point for computing
 molecular-orbital electron integrals from a ``pyscf.gto.Mole``.
 
 Contents:
 
-- :func:`get_spin_mo_integrals_from_mole` -- compute spin MO electron integrals from a
+- :func:`get_spin_mo_integrals_from_mole`: compute spin MO electron integrals from a
   ``pyscf.gto.Mole``
 """
 

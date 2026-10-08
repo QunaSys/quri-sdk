@@ -8,18 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Qiskit-specific gate factories (:mod:`quri_parts.qiskit.circuit.gates`)
-==========================================================================
+"""
+Qiskit-specific gate factories (:mod:`quri_parts.qiskit.circuit.gates`)
+=======================================================================
 
 Gate factory for ECR, a two-qubit gate native to IBM Qiskit hardware that is
 not part of QURI Parts' core gate set.
 
 Contents:
 
-- :class:`ECRFactory` -- factory that builds ECR
-  :class:`~quri_parts.circuit.QuantumGate` instances
-- :data:`ECR` -- ready-made :class:`ECRFactory` instance used when building
-  circuits
+- :class:`ECRFactory`: factory that builds ECR :class:`~quri_parts.circuit.QuantumGate`
+  instances
+- :data:`ECR`: ready-made :class:`ECRFactory` instance used when building circuits
 """
 
 from typing import Literal

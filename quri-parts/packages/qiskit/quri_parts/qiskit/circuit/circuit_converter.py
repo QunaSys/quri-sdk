@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Circuit conversion to Qiskit (:mod:`quri_parts.qiskit.circuit.circuit_converter`)
-====================================================================================
+"""
+Circuit conversion to Qiskit (:mod:`quri_parts.qiskit.circuit.circuit_converter`)
+=================================================================================
 
 Converts QURI Parts gates and circuits to Qiskit ``qiskit.circuit.QuantumCircuit``
 objects, mapping each supported gate name -- including multi-controlled,
@@ -17,13 +18,13 @@ multi-qubit Pauli and Pauli-rotation gates -- onto its Qiskit equivalent.
 
 Contents:
 
-- :func:`convert_gate` -- convert a single :class:`~quri_parts.circuit.QuantumGate`
-  to a Qiskit ``qiskit.circuit.Gate``
-- :func:`convert_circuit` -- convert an
+- :func:`convert_gate`: convert a single :class:`~quri_parts.circuit.QuantumGate` to a
+  Qiskit ``qiskit.circuit.Gate``
+- :func:`convert_circuit`: convert an
   :class:`~quri_parts.circuit.ImmutableQuantumCircuit` to a Qiskit
   ``qiskit.circuit.QuantumCircuit``
-- :data:`QiskitCircuitConverter` -- type alias for the circuit-conversion
-  callable signature used by the backends
+- :data:`QiskitCircuitConverter`: type alias for the circuit-conversion callable
+  signature used by the backends
 """
 
 from collections.abc import Mapping, Sequence
