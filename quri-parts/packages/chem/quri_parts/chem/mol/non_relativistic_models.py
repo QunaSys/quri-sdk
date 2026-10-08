@@ -22,8 +22,10 @@ Contents:
 
 - :class:`AO1eIntArray` / :class:`AO2eIntArray`: array-backed AO ints
 - :class:`AOeIntArraySet`: AO integral set stored in memory
-- :func:`get_active_space_spin_integrals_from_mo_eint`
-- :func:`spatial_mo_eint_set_to_spin_mo_eint_set`
+- :func:`get_active_space_spin_integrals_from_mo_eint`: compute active-space spin
+  electron integrals from MO electron integrals
+- :func:`spatial_mo_eint_set_to_spin_mo_eint_set`: convert a spatial MO electron
+  integral set into a spin MO integral set
 """
 
 from dataclasses import dataclass

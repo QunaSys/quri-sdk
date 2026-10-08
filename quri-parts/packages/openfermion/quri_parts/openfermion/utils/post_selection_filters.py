@@ -18,9 +18,12 @@ optionally spin conservation.
 
 Contents:
 
-- :func:`create_jw_electron_number_post_selection_filter_fn`
-- :func:`create_bk_electron_number_post_selection_filter_fn`
-- :func:`create_scbk_electron_number_post_selection_filter_fn`
+- :func:`create_jw_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number (and Sz) of a Jordan-Wigner state
+- :func:`create_bk_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number (and Sz) of a Bravyi-Kitaev state
+- :func:`create_scbk_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number of a symmetry-conserving Bravyi-Kitaev state
 """
 
 from typing import Optional
