@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Post-selection (:mod:`quri_parts.algo.mitigation.post_selection.post_selection`)
-===================================================================================
+"""
+Post-selection (:mod:`quri_parts.algo.mitigation.post_selection.post_selection`)
+================================================================================
 
 Filter measurement results by a user-defined predicate, discarding
 bit-strings that do not satisfy physical constraints (e.g. fixed
@@ -17,10 +18,9 @@ particle number).
 
 Contents:
 
-- :func:`post_selection` -- filter a single MeasurementCounts dict
-- :func:`create_general_post_selection_sampler` -- wrap a Sampler
-- :func:`create_general_post_selection_concurrent_sampler` -- wrap a
-  ConcurrentSampler
+- :func:`post_selection`: filter a single MeasurementCounts dict
+- :func:`create_general_post_selection_sampler`: wrap a Sampler
+- :func:`create_general_post_selection_concurrent_sampler`: wrap a ConcurrentSampler
 """
 
 from typing import Callable, Iterable

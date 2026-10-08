@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Post-selection (:mod:`quri_parts.algo.mitigation.post_selection`)
-====================================================================
+"""
+Post-selection (:mod:`quri_parts.algo.mitigation.post_selection`)
+=================================================================
 
 Re-exports from :mod:`~.post_selection.post_selection` for
 measurement-result filtering via post-selection.

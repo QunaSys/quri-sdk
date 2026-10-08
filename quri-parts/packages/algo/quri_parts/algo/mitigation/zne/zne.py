@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""ZNE implementation (:mod:`quri_parts.algo.mitigation.zne.zne`)
-=================================================================
+"""
+ZNE implementation (:mod:`quri_parts.algo.mitigation.zne.zne`)
+==============================================================
 
 Zero-noise extrapolation (ZNE) error mitigation. ZNE scales circuit
 noise by gate folding, evaluates expectation values at multiple noise
@@ -17,10 +18,10 @@ levels, and extrapolates to the zero-noise limit.
 
 Contents:
 
-- :func:`zne` -- run ZNE and return the mitigated expectation value
-- :func:`create_zne_estimator` -- wrap an estimator with automatic ZNE
-- :func:`scaling_circuit_folding` -- scale a circuit by gate folding
-- :func:`richardson_extrapolation` -- ZNE with Richardson extrapolation
+- :func:`zne`: run ZNE and return the mitigated expectation value
+- :func:`create_zne_estimator`: wrap an estimator with automatic ZNE
+- :func:`scaling_circuit_folding`: scale a circuit by gate folding
+- :func:`richardson_extrapolation`: ZNE with Richardson extrapolation
 """
 
 from typing import Callable, NamedTuple, Optional, Sequence

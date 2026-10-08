@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""SPSA optimizer (:mod:`quri_parts.algo.optimizer.spsa`)
-=========================================================
+"""
+SPSA optimizer (:mod:`quri_parts.algo.optimizer.spsa`)
+======================================================
 
 Simultaneous Perturbation Stochastic Approximation (SPSA) optimizer.
 SPSA estimates the gradient with only two cost-function evaluations
@@ -18,8 +19,8 @@ efficient for sampling-based VQE.
 
 Contents:
 
-- :class:`SPSA` -- the SPSA optimizer (Spall, 1998)
-- :class:`OptimizerStateSPSA` -- frozen state dataclass for SPSA steps
+- :class:`SPSA`: the SPSA optimizer (Spall, 1998)
+- :class:`OptimizerStateSPSA`: frozen state dataclass for SPSA steps
 """
 
 from dataclasses import dataclass

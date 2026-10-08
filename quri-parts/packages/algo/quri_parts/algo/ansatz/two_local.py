@@ -8,8 +8,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Two-local circuit (:mod:`quri_parts.algo.ansatz.two_local`)
-==============================================================
+"""
+Two-local circuit (:mod:`quri_parts.algo.ansatz.two_local`)
+===========================================================
 
 Generic two-local parametric circuit composed of alternating rotation
 and entanglement layers. This module is the foundation for all ansatz
@@ -17,9 +18,9 @@ circuits in :mod:`quri_parts.algo.ansatz`.
 
 Contents:
 
-- :class:`TwoLocal` -- two-local circuit with user-defined layers
-- :class:`EntanglementPatternType` -- FULL, LINEAR, CIRCULAR patterns
-- :func:`build_entangler_map` -- construct entangler maps from patterns
+- :class:`TwoLocal`: two-local circuit with user-defined layers
+- :class:`EntanglementPatternType`: FULL, LINEAR, CIRCULAR patterns
+- :func:`build_entangler_map`: construct entangler maps from patterns
 """
 
 import itertools
