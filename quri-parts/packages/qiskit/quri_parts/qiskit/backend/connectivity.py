@@ -13,7 +13,7 @@ Backend qubit connectivity (:mod:`quri_parts.qiskit.backend.connectivity`)
 ==========================================================================
 
 Builds a graph representation of a Qiskit device's qubit coupling map, for use
-when picking well-connected qubit subsets.
+when picking connected qubit subsets.
 
 Contents:
 
