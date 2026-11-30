@@ -12,11 +12,14 @@
 Particle-conserving U2 (:mod:`quri_parts.chem.ansatz.particle_conserving_u2`)
 =============================================================================
 
-Particle-conserving U2 ansatz (Barkoutsos et al.).
+Particle-conserving U2 ansatz.
 
 Provides a parametric quantum circuit that conserves particle number
 and spin under the Jordan-Wigner mapping, using per-qubit RZ rotations
 and controlled RX exchange gates.
+
+Reference: P. Kl. Barkoutsos et al., Phys. Rev. A 98, 022322 (2018),
+`arXiv:1805.04340 <https://arxiv.org/abs/1805.04340>`_.
 
 Contents:
 

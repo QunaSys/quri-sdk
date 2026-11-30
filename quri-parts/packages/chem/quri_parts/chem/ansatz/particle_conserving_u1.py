@@ -12,11 +12,14 @@
 Particle-conserving U1 (:mod:`quri_parts.chem.ansatz.particle_conserving_u1`)
 =============================================================================
 
-Particle-conserving U1 ansatz (Barkoutsos et al.).
+Particle-conserving U1 ansatz.
 
 Provides a parametric quantum circuit that conserves the number of
 particles and spin under the Jordan-Wigner mapping, using controlled
 rotation gates.
+
+Reference: P. Kl. Barkoutsos et al., Phys. Rev. A 98, 022322 (2018),
+`arXiv:1805.04340 <https://arxiv.org/abs/1805.04340>`_.
 
 Contents:
 
