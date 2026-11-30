@@ -12,7 +12,7 @@
 All singles-doubles (:mod:`quri_parts.chem.ansatz.all_singles_doubles`)
 =======================================================================
 
-All singles-and-doubles (ASD) excitation ansatz for VQE.
+All singles-and-doubles (ASD) excitation ansatz.
 
 Provides a parametric circuit that applies all single and double
 particle-conserving excitation gates, preserving particle number and
