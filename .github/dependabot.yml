@@ -12,10 +12,6 @@ updates:
       time: "08:50"
       timezone: "Asia/Tokyo"
     target-branch: "main"
-    # The uv updater also collects requirements files from first-level
-    # subdirectories and resolves their `-e ./...` entries against the repository
-    # root, where they do not exist, which aborts the whole job. These files are
-    # pip install helpers, not uv manifests.
     exclude-paths:
       - "quri-parts/requirements-local.txt"
       - "quri-algo/requirements.txt"
