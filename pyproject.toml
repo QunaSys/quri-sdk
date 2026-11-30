@@ -94,7 +94,7 @@ doc = [
     "nbsphinx>=0.8.9,<0.10.0",
     "ipython>=8.4.0,<9.0.0",
     "notebook>=6.4.12,<8.0.0",
-    "myst-parser>=0.18.1,<2.1.0",
+    "myst-parser>=0.18.1,<4.1.0",
 ]
 
 [tool.uv.workspace]
