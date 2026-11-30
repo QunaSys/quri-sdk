@@ -80,7 +80,7 @@ dev = [
 ]
 lint = [
     "black>=23.1.0,<24.0.0",
-    "flake8==7.1.1",
+    "flake8==7.4.1",
     # Exclude docformatter 1.6.0 to avoid this issue: https://github.com/PyCQA/docformatter/issues/161
     "docformatter==1.5.1",
     "isort>=5.10.1,<6.0.0",
