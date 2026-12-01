@@ -1,137 +1,99 @@
-from collections import Counter
-from typing import Callable, List, Mapping, Optional, Sequence, Union
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
-import numpy as np
-import numpy.typing as npt
-
-from .circuit import GateSequence, ImmutableQuantumCircuit, QuantumCircuit
+from . import gate_names
+from .circuit import ImmutableQuantumCircuit
 from .gate import QuantumGate
 
-_MeasurementCounts = Mapping[int, Union[int, float]]
-_Sampler = Callable[[ImmutableQuantumCircuit, int], _MeasurementCounts]
+# Gates that flip the target bit when all control bits are 1. Y flips the bit
+# like X and only adds a phase.
+_CONTROLLED_FLIP_GATES = frozenset(
+    {
+        gate_names.X,
+        gate_names.Y,
+        gate_names.CNOT,
+        gate_names.TOFFOLI,
+        gate_names.MCX,
+        gate_names.MCY,
+    }
+)
+
+# Gates that are diagonal in the computational basis: they only add a phase.
+_DIAGONAL_GATES = frozenset(
+    {
+        gate_names.Identity,
+        gate_names.Z,
+        gate_names.S,
+        gate_names.Sdag,
+        gate_names.T,
+        gate_names.Tdag,
+        gate_names.RZ,
+        gate_names.U1,
+        gate_names.CZ,
+        gate_names.MCZ,
+        gate_names.MCS,
+        gate_names.MCSdag,
+        gate_names.MCT,
+        gate_names.MCTdag,
+        gate_names.MCRZ,
+        gate_names.MCU1,
+        gate_names.Measurement,
+    }
+)
 
 
-class ClassicalState:
-    """A :class: for sampling with classical simulation."""
+def simulate_classical_circuit(circuit: ImmutableQuantumCircuit) -> int:
+    r"""Returns the bit string that a circuit outputs from \|00...0> state.
 
-    def __init__(
-        self, n_qubits: int, circuit: Optional[ImmutableQuantumCircuit] = None
-    ) -> None:
-        self._n_qubits: int = n_qubits
-        if circuit is None:
-            self._circuit = QuantumCircuit(n_qubits).freeze()
-        else:
-            if circuit.qubit_count != n_qubits:
-                raise ValueError(
-                    f"n_qubits={n_qubits} does not match with circuit.qubit_count="
-                    f"{circuit.qubit_count}"
-                )
-            self._circuit = circuit.freeze()
+    Every gate in the circuit must map each computational basis state to another
+    one up to a phase. The output is then a single computational basis state, and
+    it is computed without a quantum simulator. The supported gates are:
 
-    @property
-    def qubit_count(self) -> int:
-        return self._n_qubits
+    - Bit flips: ``X``, ``Y``, ``CNOT``, ``SWAP``, ``TOFFOLI``, ``MCX``, ``MCY``,
+      and ``Pauli``.
+    - Gates diagonal in the computational basis, which leave the bits unchanged:
+      ``Identity``, ``Z``, ``S``, ``Sdag``, ``T``, ``Tdag``, ``RZ``, ``U1``, ``CZ``,
+      ``MCZ``, ``MCS``, ``MCSdag``, ``MCT``, ``MCTdag``, ``MCRZ``, ``MCU1``, and
+      ``Measurement``.
 
-    @property
-    def circuit(self) -> ImmutableQuantumCircuit:
-        return self._circuit
+    Args:
+        circuit: The circuit to simulate.
 
-    def with_gates_applied(self, gates: GateSequence) -> "ClassicalState":
-        circuit = self.circuit + gates
-        return ClassicalState(self._n_qubits, circuit)
+    Returns:
+        The output bit string as an integer, where bit ``i`` is the value of
+        qubit ``i``.
 
-    def sample(self, n_shots: int) -> _MeasurementCounts:
-        gates: Sequence[QuantumGate] = self.circuit.gates
-        state: npt.NDArray[np.bool_[bool]] = np.zeros(self._n_qubits, dtype=np.bool_)
-        for gate in gates:
-            _apply_gate_to_classical_array(gate, state)
-        state_idx: int = 0
-        for i, bit in enumerate(state):
-            if bit:
-                state_idx += 1 << i
-        return Counter({state_idx: n_shots})
-
-
-def _apply_gate_to_classical_array(
-    gate: QuantumGate, state: "npt.NDArray[np.bool_[bool]]"
-) -> None:
-    if gate.name == "X":
-        tgt = gate.target_indices[0]
-        state[tgt] ^= True
-    elif gate.name == "CNOT":
-        tgt = gate.target_indices[0]
-        ctrl = gate.control_indices[0]
-        if state[ctrl]:
-            state[tgt] ^= True
-    elif gate.name == "SWAP":
-        tgt1, tgt2 = gate.target_indices[0:2]
-        state[tgt1], state[tgt2] = state[tgt2], state[tgt1]
-    elif gate.name == "TOFFOLI":
-        tgt = gate.target_indices[0]
-        ctrl1, ctrl2 = gate.control_indices[0:2]
-        if state[ctrl1] and state[ctrl2]:
-            state[tgt] ^= True
-    elif gate.name == "MCX":
-        tgt = gate.target_indices[0]
-        ctrls: List[bool] = [state[idx] for idx in gate.control_indices]
-        if all(ctrls):
-            state[tgt] ^= True
-    elif gate.name == "Pauli":
-        for tgt, pid in zip(gate.target_indices, gate.pauli_ids):
-            if pid == 0 or pid == 3:
-                # I or Z: diagonal in computational basis, no bit flip.
-                continue
-            if pid == 1:
-                state[tgt] ^= True
-            else:
-                raise ValueError(
-                    f"Pauli gate with pauli_id={pid} is not supported in "
-                    "ClassicalSimulator (only Identity, X, and Z are allowed)."
-                )
-    elif gate.name in [
-        "Z",
-        "RZ",
-        "CZ",
-        "U1",
-        "S",
-        "Sdag",
-        "T",
-        "Tdag",
-        "Identity",
-        "Measurement",
-        "MCZ",
-        "MCS",
-        "MCSdag",
-        "MCT",
-        "MCTdag",
-        "MCRZ",
-        "MCU1",
-    ]:
-        pass
-    else:
-        raise ValueError(f"{gate.name} is not supported in ClassicalSimulator.")
-
-
-def _state_sampler(state: ClassicalState, n_shots: int) -> _MeasurementCounts:
-    return state.sample(n_shots)
-
-
-def _sampler(circuit: ImmutableQuantumCircuit, n_shots: int) -> _MeasurementCounts:
-    return _state_sampler(ClassicalState(circuit.qubit_count, circuit), n_shots)
-
-
-def create_classical_state_sampler() -> (
-    Callable[[ClassicalState, int], _MeasurementCounts]
-):
-    """Returns a function that performs on `ClassicalState`."""
-    return _state_sampler
-
-
-def create_classical_sampler() -> _Sampler:
-    """Returns a function that uses classical simulator for sampling.
-
-    The function conforms to the interface of
-    `quri_parts.core.sampling.Sampler`, but is not an instance of it due
-    to circular dependencies.
+    Raises:
+        ValueError: If the circuit contains an unsupported gate.
     """
-    return _sampler
+    bits = 0
+    for gate in circuit.gates:
+        bits = _apply_gate(gate, bits)
+    return bits
+
+
+def _apply_gate(gate: QuantumGate, bits: int) -> int:
+    if gate.name in _DIAGONAL_GATES:
+        return bits
+    if gate.name in _CONTROLLED_FLIP_GATES:
+        if all(bits >> c & 1 for c in gate.control_indices):
+            bits ^= 1 << gate.target_indices[0]
+        return bits
+    if gate.name == gate_names.SWAP:
+        i, j = gate.target_indices
+        if (bits >> i & 1) != (bits >> j & 1):
+            bits ^= (1 << i) | (1 << j)
+        return bits
+    if gate.name == gate_names.Pauli:
+        for index, pauli_id in zip(gate.target_indices, gate.pauli_ids):
+            if pauli_id in (1, 2):  # X or Y
+                bits ^= 1 << index
+        return bits
+    raise ValueError(f"{gate.name} is not supported by simulate_classical_circuit.")

@@ -1,4 +1,13 @@
-from collections import Counter
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 from dataclasses import dataclass
 from typing import Sequence, Union
 
@@ -35,8 +44,8 @@ from quri_parts.circuit import (
     Y,
     Z,
     gate_names,
+    simulate_classical_circuit,
 )
-from quri_parts.circuit.classical_simulator import create_classical_sampler
 from quri_parts.circuit.gates import (
     MCH,
     MCRX,
@@ -168,9 +177,9 @@ CASES: list[Case] = [
     Case("Pauli", "Pauli_I_and_X", [], Pauli([0, 1, 2], [0, 1, 1]), Flips(0b0110)),
     Case("Pauli", "Pauli_only_Z", [X(0)], Pauli([0, 1, 2], [3, 3, 3]), Noop()),
     Case("Pauli", "Pauli_X_and_Z", [X(1)], Pauli([0, 1, 2], [1, 3, 1]), Flips(0b0111)),
-    Case("Pauli", "Pauli_with_Y", [], Pauli([0, 1], [1, 2]), Raises()),
+    Case("Pauli", "Pauli_X_and_Y", [], Pauli([0, 1], [1, 2]), Flips(0b0011)),
     Case("Measurement", "Measurement", [X(0)], Measurement([0], [0]), Noop(), cbits=1),
-    Case("Y", "Y", [], Y(0), Raises()),
+    Case("Y", "Y", [], Y(0), Flips(0b0001)),
     Case("H", "H", [], H(0), Raises()),
     Case("RX", "RX", [], RX(0, 0.5), Raises()),
     Case("RY", "RY", [], RY(0, 0.5), Raises()),
@@ -180,7 +189,14 @@ CASES: list[Case] = [
     Case("SqrtYdag", "SqrtYdag", [], SqrtYdag(0), Raises()),
     Case("U2", "U2", [], U2(0, 0.1, 0.2), Raises()),
     Case("U3", "U3", [], U3(0, 0.1, 0.2, 0.3), Raises()),
-    Case("MCY", "MCY", [], MCY(target_index=1, control_indices=[0]), Raises()),
+    Case(
+        "MCY",
+        "MCY_all_ctrls",
+        [X(0)],
+        MCY(target_index=1, control_indices=[0]),
+        Flips(0b0011),
+    ),
+    Case("MCY", "MCY_no_ctrl", [], MCY(target_index=1, control_indices=[0]), Noop()),
     Case("MCH", "MCH", [], MCH(target_index=1, control_indices=[0]), Raises()),
     Case(
         "MCRX",
@@ -237,7 +253,6 @@ def test_all_gate_names_are_covered() -> None:
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.case_id)
 def test_gate_behaviour(case: Case) -> None:
-    sampler = create_classical_sampler()
     circuit = QuantumCircuit(CANVAS_QUBITS, case.cbits)
     for g in case.setup:
         circuit.add_gate(g)
@@ -245,9 +260,22 @@ def test_gate_behaviour(case: Case) -> None:
 
     expected = case.expected
     if isinstance(expected, Raises):
-        with pytest.raises(ValueError):
-            sampler(circuit, 1)
+        with pytest.raises(ValueError, match="simulate_classical_circuit"):
+            simulate_classical_circuit(circuit)
     elif isinstance(expected, Flips):
-        assert sampler(circuit, 1) == Counter({expected.expected_idx: 1})
+        assert simulate_classical_circuit(circuit) == expected.expected_idx
     else:
-        assert sampler(circuit, 1) == Counter({case.setup_state_idx(): 1})
+        assert simulate_classical_circuit(circuit) == case.setup_state_idx()
+
+
+def test_empty_circuit() -> None:
+    assert simulate_classical_circuit(QuantumCircuit(3)) == 0
+
+
+def test_gate_sequence() -> None:
+    circuit = QuantumCircuit(3)
+    circuit.add_X_gate(0)
+    circuit.add_CNOT_gate(0, 1)
+    circuit.add_SWAP_gate(1, 2)
+    circuit.add_TOFFOLI_gate(0, 2, 1)
+    assert simulate_classical_circuit(circuit) == 0b111
