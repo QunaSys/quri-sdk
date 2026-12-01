@@ -5,13 +5,18 @@
 
 version: 2
 updates:
-  - package-ecosystem: "pip" # See documentation for possible values
+  - package-ecosystem: "uv" # See documentation for possible values
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
       time: "08:50"
       timezone: "Asia/Tokyo"
     target-branch: "main"
+    versioning-strategy: "increase-if-necessary"
+    open-pull-requests-limit: 10
+    exclude-paths:
+      - "quri-parts/requirements-local.txt"
+      - "quri-algo/requirements.txt"
     ignore:
       - dependency-name: "quri-parts-*"
       - dependency-name: "botocore"
