@@ -49,9 +49,20 @@ class ClassicalState(CircuitQuantumStateMixin, CircuitQuantumState):
 
     @property
     def qubit_count(self) -> int:
+        """The number of qubits."""
         return self._n_qubits
 
     def with_gates_applied(self, gates: GateSequence) -> "ClassicalState":
+        """Returns a new state with the gates applied.
+
+        The original state is not changed.
+
+        Args:
+            gates: The gates to apply.
+
+        Returns:
+            A new :class:`ClassicalState` whose circuit has the gates appended.
+        """
         circuit = self.circuit + gates
         return ClassicalState(self._n_qubits, circuit)
 
