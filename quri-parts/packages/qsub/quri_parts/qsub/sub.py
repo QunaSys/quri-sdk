@@ -128,11 +128,8 @@ class SubBuilder:
         self._aux_reg_id = arg_reg_count
         self._aux_regs: list[Register] = []
         self._phase: float = 0
-        # Membership sets kept in sync with the qubit/register lists above, so
-        # that add_op can validate its arguments without rebuilding a set of
-        # every qubit in the sub on each call.
-        self._defined_qubits: set[Qubit] = set(self._qubits)
-        self._defined_registers: set[Register] = set(self._registers)
+        self._defined_qubits = set(self._qubits)
+        self._defined_registers = set(self._registers)
 
         self._arg_qregs = arg_qregs
         self._qregs = self._get_qregs()
@@ -173,14 +170,13 @@ class SubBuilder:
     def add_op(
         self, op: Op, qubits: Sequence[Qubit], regs: Sequence[Register] = ()
     ) -> None:
-        qubit_set = set(qubits)
-        uq = qubit_set - self._defined_qubits
+        uq = set(qubits) - self._defined_qubits
         if uq:
             raise ValueError(f"undefined qubits: {uq}")
         ur = set(regs) - self._defined_registers
         if ur:
             raise ValueError(f"undefined registers: {ur}")
-        if len(qubits) != len(qubit_set):
+        if len(qubits) != len(set(qubits)):
             raise ValueError(f"duplicated qubits: {qubits}")
 
         self._operations.append((op, tuple(qubits), tuple(regs)))
