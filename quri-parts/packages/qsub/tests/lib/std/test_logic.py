@@ -11,8 +11,10 @@ from quri_parts.qsub.lib.std import (
     T,
     Tdag,
     Toffoli,
+    X,
     scoped_and,
     scoped_and_clifford_t,
+    scoped_and_single_toffoli,
 )
 from quri_parts.qsub.op import Op
 from quri_parts.qsub.qubit import Qubit
@@ -80,4 +82,26 @@ def test_scoped_and_clifford_t() -> None:
         *_clifford_t_and(q0, q1, a),
         (CNOT, (a, q2), ()),
         *_clifford_t_uncompute_and(q0, q1, a, r, l0),
+    )
+
+
+def test_scoped_and_single_toffoli_resets_aux_qubit() -> None:
+    # M leaves the aux qubit in |r>, so the r = 1 branch must flip it back to |0>.
+    builder = SubBuilder(arg_qubits_count=3)
+    q0, q1, q2 = builder.qubits
+    with scoped_and_single_toffoli(builder, q0, q1) as a:
+        builder.add_op(CNOT, (a, q2))
+    sub = builder.build()
+
+    a = sub.aux_qubits[0]
+    r, l0 = sub.aux_registers
+    assert sub.operations == (
+        (Toffoli, (q0, q1, a), ()),
+        (CNOT, (a, q2), ()),
+        (H, (a,), ()),
+        (M, (a,), (r,)),
+        (Cbz, (), (r, l0)),
+        (CZ, (q0, q1), ()),
+        (X, (a,), ()),
+        (Label, (), (l0,)),
     )
