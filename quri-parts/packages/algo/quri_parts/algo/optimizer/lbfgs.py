@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+L-BFGS optimizer (:mod:`quri_parts.algo.optimizer.lbfgs`)
+=========================================================
+
+Limited-memory BFGS quasi-Newton optimizer with Wolfe line search,
+partially inspired by the SciPy implementation.
+
+Contents:
+
+- :class:`LBFGS`: the optimizer (configurable line-search params)
+- :class:`OptimizerStateLBFGS`: frozen state dataclass for L-BFGS
+"""
+
 import warnings
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Callable, Optional, cast

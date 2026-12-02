@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Clifford data regression (:mod:`quri_parts.algo.mitigation.cdr`)
+================================================================
+
+Re-exports from :mod:`~.cdr.cdr` for Clifford data regression (CDR)
+error mitigation.
+"""
+
 from .cdr import (
     cdr,
     create_cdr_estimator,
