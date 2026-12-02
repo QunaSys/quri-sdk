@@ -70,6 +70,8 @@ def scoped_and_clifford_t(
     builder.add_op(M, (a,), (r,))
     with conditional(builder, r):
         builder.add_op(CZ, (i0, i1))
+        # M leaves a in |r>; reset it so the released aux qubit is |0> again.
+        builder.add_op(X, (a,))
 
 
 @contextmanager

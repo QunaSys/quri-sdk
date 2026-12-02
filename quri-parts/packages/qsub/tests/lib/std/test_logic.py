@@ -63,11 +63,13 @@ def _clifford_t_uncompute_and(
         (M, (a,), (r,)),
         (Cbz, (), (r, l0)),
         (CZ, (q0, q1), ()),
+        (X, (a,), ()),
         (Label, (), (l0,)),
     )
 
 
 def test_scoped_and_clifford_t() -> None:
+    """Measured AND must reset its ancilla, quri-sdk-issues #1126."""
     builder = SubBuilder(arg_qubits_count=3)
     q0, q1, q2 = builder.qubits
     with scoped_and_clifford_t(builder, q0, q1) as a:
