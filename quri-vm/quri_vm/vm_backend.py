@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+VM backend abstractions (:mod:`quri_vm.vm_backend`)
+===================================================
+
+Defines the abstract backend interface and lowering levels used by the
+VM to translate and execute quantum programs on specific architectures.
+
+Contents:
+
+- :class:`LoweringLevel`: enum of circuit-lowering granularities
+- :class:`AnalyzeResult`: dataclass holding cost-analysis results
+- :class:`VMBackend`: abstract base class for VM backends
+"""
+
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
