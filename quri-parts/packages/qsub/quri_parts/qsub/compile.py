@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+End-to-end compilation pipeline (:mod:`quri_parts.qsub.compile`)
+================================================================
+
+Orchestrates sub-resolution, transpilation, code generation, and
+linking to produce a fully linked
+:class:`~quri_parts.qsub.machineinst.MachineSub` from a high-level
+:class:`~quri_parts.qsub.op.Op`.
+
+Contents:
+
+- :func:`compile`: compile an Op into a linked MachineSub
+- :func:`compile_sub`: compile a Sub into a linked MachineSub
+"""
+
 from collections.abc import Iterable
 from typing import Optional
 
@@ -50,7 +65,7 @@ def compile(
         trans = SequentialTranspiler(sub_transpilers)
         subs = {k: trans(v) for k, v in subs.items()}
     codegen = CodeGenerator(primitives)
-    msubs = {op: codegen.lower(sub) for op, sub in subs.items()}
+    msubs = {op: codegen.lower(sub, op.id) for op, sub in subs.items()}
     entry_msub = msubs[entry_op]
     return link(entry_msub, msubs)
 
@@ -71,6 +86,6 @@ def compile_sub(
         entry_sub = trans(entry_sub)
         subs = {k: trans(v) for k, v in subs.items()}
     codegen = CodeGenerator(primitives)
-    msubs = {op: codegen.lower(sub) for op, sub in subs.items()}
+    msubs = {op: codegen.lower(sub, op.id) for op, sub in subs.items()}
     entry_msub = codegen.lower(entry_sub)
     return link(entry_msub, msubs)
