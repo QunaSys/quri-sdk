@@ -97,11 +97,13 @@ def _clifford_t_and(
 def _clifford_t_uncompute_and(
     q0: Qubit, q1: Qubit, a: Qubit, r: Register, l0: Register
 ) -> Sequence[tuple[Op, Sequence[Qubit], Sequence[Register]]]:
+    """Measured AND must reset its ancilla."""
     return (
         (H, (a,), ()),
         (M, (a,), (r,)),
         (Cbz, (), (r, l0)),
         (CZ, (q0, q1), ()),
+        (X, (a,), ()),
         (Label, (), (l0,)),
     )
 
