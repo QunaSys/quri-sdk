@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Convergence tolerances (:mod:`quri_parts.algo.optimizer.tolerance`)
+===================================================================
+
+Factory functions that return convergence-check callables used by
+the optimizers to decide when to stop iterating.
+
+Contents:
+
+- :func:`ftol`: cost-function tolerance (relative change)
+- :func:`gtol`: gradient tolerance (infinity norm)
+"""
+
 from typing import TYPE_CHECKING, Callable, cast
 
 import numpy as np

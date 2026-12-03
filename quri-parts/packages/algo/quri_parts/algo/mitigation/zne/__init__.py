@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Zero-noise extrapolation (:mod:`quri_parts.algo.mitigation.zne`)
+================================================================
+
+Re-exports from :mod:`~.zne.zne` for zero-noise extrapolation (ZNE)
+error mitigation.
+"""
+
 from .zne import (
     create_exp_extrapolate,
     create_exp_extrapolate_with_const,

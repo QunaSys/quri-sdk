@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Utility helpers (:mod:`quri_parts.algo.utils`)
+==============================================
+
+Re-exports curve-fitting utilities used by the error-mitigation
+modules (ZNE, CDR).
+"""
+
 from .fitting import (
     exp_fitting,
     exp_fitting_with_const,

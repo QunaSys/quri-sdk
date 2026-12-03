@@ -20,7 +20,7 @@ dependencies = [
     "quri-parts-qulacs",
     "quri-parts-qsub",
     "quri-parts-rust",
-    "pytest>=8.3.3,<9.0.0",
+    "pytest>=8.3.3,<10.0.0",
 ]
 
 [project.urls]

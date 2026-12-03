@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Optimizers (:mod:`quri_parts.algo.optimizer`)
+=============================================
+
+Classical optimizers for variational quantum algorithms.
+
+Contents:
+
+- :class:`Optimizer`: protocol that all optimizers implement
+- :class:`Adam`: Adam gradient-based optimizer
+- :class:`LBFGS`: L-BFGS quasi-Newton optimizer with line search
+- :class:`NFT`: Nakanishi-Fujii-Todo sequential optimizer
+- :class:`SPSA`: simultaneous perturbation stochastic approximation
+"""
+
 from .adam import AdaBelief, Adam
 from .interface import (
     CostFunction,

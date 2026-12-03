@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Optimizer interface (:mod:`quri_parts.algo.optimizer.interface`)
+================================================================
+
+Abstract types and protocols shared by all optimizers.
+
+Contents:
+
+- :class:`Optimizer`: protocol all optimizers must satisfy
+- :class:`OptimizerState`: immutable snapshot of optimizer state
+- :class:`OptimizerStatus`: SUCCESS / FAILED / CONVERGED enum
+- :data:`CostFunction`: callable ``(Params) -> float``
+- :data:`GradientFunction`: callable ``(Params) -> Params``
+"""
+
 from abc import abstractmethod
 from dataclasses import dataclass
 from enum import Enum, auto

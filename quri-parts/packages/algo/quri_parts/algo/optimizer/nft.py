@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+NFT optimizer (:mod:`quri_parts.algo.optimizer.nft`)
+====================================================
+
+Nakanishi-Fujii-Todo (NFT) sequential parameter optimizer that
+exploits the sinusoidal structure of parametric quantum circuits to
+analytically minimize each parameter in turn.
+
+Contents:
+
+- :class:`NFT`: analytic sequential optimizer (3-point formula)
+- :class:`NFTfit`: variant using SciPy curve_fit for updates
+"""
+
 from abc import abstractmethod
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Callable, Optional, cast

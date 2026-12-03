@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Symmetry-preserving ansatz (:mod:`quri_parts.algo.ansatz.symmetry_preserving`)
+==============================================================================
+
+Particle-number-conserving variational ansatz circuits based on Gard
+et al. (npj Quantum Inf 6, 10, 2020).
+
+Contents:
+
+- :class:`SymmetryPreserving`: full symmetry-preserving ansatz (A-gate)
+- :class:`SymmetryPreservingReal`: real-valued variant (SO4 entangler)
+"""
+
 from collections.abc import Sequence
 from typing import Optional
 

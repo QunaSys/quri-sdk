@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+CDR implementation (:mod:`quri_parts.algo.mitigation.cdr.cdr`)
+==============================================================
+
+Clifford data regression (CDR) error mitigation. CDR trains a
+regression model on near-Clifford circuits whose ideal expectation
+values can be computed efficiently, then applies the model to correct
+the noisy result of the target circuit.
+
+Contents:
+
+- :func:`cdr`: run CDR and return the mitigated expectation value
+- :func:`create_cdr_estimator`: wrap an estimator with automatic CDR
+- :func:`make_training_circuits`: generate near-Clifford training set
+"""
+
 from typing import Callable, NamedTuple, Optional, Sequence
 
 import numpy as np
