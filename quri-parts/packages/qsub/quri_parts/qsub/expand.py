@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+MachineSub inline expansion (:mod:`quri_parts.qsub.expand`)
+===========================================================
+
+Inlines sub-calls in a
+:class:`~quri_parts.qsub.machineinst.MachineSub`, allocating fresh
+qubits and registers for auxiliary operands, optionally recursing
+through the full call tree.
+
+Contents:
+
+- :func:`expand`: one-level or recursive inline expansion
+- :func:`full_expand`: convenience wrapper for recursive expansion
+- :func:`map_qubits`: remap qubit indices in a MachineSub
+- :func:`map_registers`: remap registers in a MachineSub
+"""
+
 from collections.abc import Mapping
 from typing import Optional, TypeAlias
 
@@ -30,6 +47,7 @@ def map_qubits(sub: MachineSub, qubit_map: Mapping[Qubit, Qubit]) -> MachineSub:
         tuple(qubit_map.get(q, q) for q in sub.aux_qubits),
         sub.aux_registers,
         instrs,
+        sub.source_op_id,
     )
 
 
@@ -45,6 +63,7 @@ def map_registers(
         sub.aux_qubits,
         tuple(register_map.get(r, r) for r in sub.aux_registers),
         instrs,
+        sub.source_op_id,
     )
 
 
@@ -112,6 +131,7 @@ def _expand(
         tuple(extend_aux_qubits),
         tuple(extend_aux_regs),
         tuple(instrs),
+        sub.source_op_id,
     )
 
 
