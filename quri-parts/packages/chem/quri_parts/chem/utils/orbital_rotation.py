@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Orbital rotation (:mod:`quri_parts.chem.utils.orbital_rotation`)
+================================================================
+
+Four-qubit spatial orbital rotation gate.
+
+Implements the particle-number-preserving orbital rotation gate
+from Anselmetti et al. (2021), composed of two single-excitation
+(Givens rotation) sub-gates.
+
+Contents:
+
+- :func:`add_orbital_rotation_gate`: append orbital rotation to circuit
+"""
+
 from typing import Sequence
 
 from quri_parts.chem.utils.excitations import add_single_excitation_circuit

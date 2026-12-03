@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Molecular data (:mod:`quri_parts.chem.mol`)
+===========================================
+
+Molecular orbital data models and electron integral representations.
+
+Contents:
+
+- :class:`ActiveSpace`: active-space specification
+- :func:`cas`: create an :class:`ActiveSpace` from electron and orbital counts
+- :class:`MolecularOrbitals`: molecular orbital protocol
+- :class:`ActiveSpaceMolecularOrbitals`: active-space orbital data
+- :class:`SpinMOeIntSet`: MO electron integral set in the spin-orbital basis
+- :class:`SpatialMOeIntSet`: MO electron integral set in the spatial-orbital basis
+- :class:`AOeIntSet`: atomic-orbital integral protocol
+"""
+
 from .active_space import (
     convert_to_spin_orbital_indices,
     get_core_and_active_orbital_indices,
