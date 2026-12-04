@@ -85,7 +85,7 @@ lint = [
     "docformatter==1.5.1",
     "isort>=5.10.1,<6.0.0",
 ]
-typecheck = ["mypy==1.8.0"]
+typecheck = ["mypy==2.4.1"]
 docstring-check = ["flake8-docstrings>=1.7.0,<2.0.0"]
 doc = [
     "Sphinx>=4.4,<8.0",
