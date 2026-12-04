@@ -17,6 +17,10 @@ fixed-step and fixed-interval decomposition strategies.
 
 Contents:
 
+- :class:`TrotterTimeEvolutionCircuitFactory`: Trotter circuit factory set by
+  either time step or step count
+- :class:`TrotterControlledTimeEvolutionCircuitFactory`: controlled variant set by
+  either time step or step count
 - :class:`FixedStepTrotterTimeEvolutionCircuitFactory`: fixed Trotter-step count
 - :class:`FixedStepTrotterControlledTimeEvolutionCircuitFactory`: controlled variant
   with fixed step count
