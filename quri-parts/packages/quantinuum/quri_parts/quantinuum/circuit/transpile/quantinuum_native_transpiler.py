@@ -22,7 +22,7 @@ Contents:
 - :class:`RY2U1qTranspiler`: decomposes RY gates into a U1q gate
 - :class:`H2U1qRZTranspiler`: decomposes H gates into U1q and RZ gates
 - :class:`CNOT2U1qZZRZTranspiler`: decomposes CNOT gates into U1q, RZ, and ZZ gates
-- :class:`U1qNormalizeWithRZTranspiler`: rewrites U1q gates so theta is 0, pi/2, or pi
+- :class:`U1qNormalizeWithRZTranspiler`: rewrites U1q gates so theta is pi/2 or pi
 - :class:`CZ2RZZZTranspiler`: decomposes CZ gates into RZ and ZZ gates
 - :class:`CNOTRZ2RZZTranspiler`: fuses CNOT-RZ-CNOT sequences into a single RZZ gate
 """

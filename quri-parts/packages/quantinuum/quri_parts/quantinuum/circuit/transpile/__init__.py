@@ -26,7 +26,7 @@ Contents:
 - :class:`CNOT2U1qZZRZTranspiler`: decomposes CNOT gates into U1q, RZ, and ZZ gates
 - :class:`CZ2RZZZTranspiler`: decomposes CZ gates into RZ and ZZ gates
 - :class:`CNOTRZ2RZZTranspiler`: fuses CNOT-RZ-CNOT sequences into RZZ
-- :class:`U1qNormalizeWithRZTranspiler`: normalizes U1q angles to 0, pi/2, or pi
+- :class:`U1qNormalizeWithRZTranspiler`: normalizes U1q angles to pi/2 or pi
 """
 
 from typing import Callable
