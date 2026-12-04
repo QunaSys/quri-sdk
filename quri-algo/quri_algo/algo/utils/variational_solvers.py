@@ -17,7 +17,7 @@ quantum algorithms (VQE, QAQC).
 
 Contents:
 
-- :class:`VariationalSolver`: abstract variational solver protocol
+- :class:`VariationalSolver`: abstract base class for variational solvers
 - :class:`QURIPartsVariationalSolver`: solver using QURI Parts optimisers
 - :class:`SciPyVariationalSolver`: solver using scipy.optimize.minimize
 - :func:`create_default_variational_solver`: factory with default settings
