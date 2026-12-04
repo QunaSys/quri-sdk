@@ -12,8 +12,8 @@
 Exact spectrum (:mod:`quri_algo.core.estimator.time_evolution.exact_spectrum`)
 ==============================================================================
 
-Exact time-evolution estimator using full matrix
-exponentiation of the Hamiltonian spectrum.
+Exact time-evolution estimator from a precomputed eigendecomposition
+of the Hamiltonian.
 
 Contents:
 
