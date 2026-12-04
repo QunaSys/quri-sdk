@@ -17,7 +17,7 @@ for statistical phase estimation.
 
 Contents:
 
-- :class:`SPESample`: sampled Fourier coefficient and mode
+- :class:`SPESample`: sampled Fourier coefficient and its <U^k>
 - :class:`ExpectationValueCollector`: compute <psi|U^k|psi> for sampled k
 """
 
