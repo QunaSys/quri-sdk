@@ -33,6 +33,7 @@ from .circuit_parametric import (
     UnboundParametricQuantumCircuit,
     UnboundParametricQuantumCircuitProtocol,
 )
+from .classical_simulator import simulate_classical_circuit
 from .clifford_gate import is_clifford
 from .gate import ParametricQuantumGate, QuantumGate
 from .gates import (
@@ -154,4 +155,5 @@ __all__ = [
     "inverse_circuit",
     "is_clifford",
     "draw_circuit",
+    "simulate_classical_circuit",
 ]
