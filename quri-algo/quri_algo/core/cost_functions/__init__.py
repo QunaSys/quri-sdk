@@ -12,8 +12,7 @@
 Cost functions (:mod:`quri_algo.core.cost_functions`)
 =====================================================
 
-Protocols and base classes for variational cost functions
-used in quantum compilation and optimisation.
+Hilbert-Schmidt test cost function for variational quantum compilation.
 """
 
 
