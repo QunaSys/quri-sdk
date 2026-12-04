@@ -2,7 +2,7 @@
 QRET backend interop (:mod:`quri_parts.qret`)
 =============================================
 
-Package root for the QRET (Qsub-to-RET) backend; re-exports the qsub-to-Module conversion
+Package root for the QRET backend; re-exports the qsub-to-Module conversion
 entry point and the surface-code topology-generation helpers.
 
 Contents:
