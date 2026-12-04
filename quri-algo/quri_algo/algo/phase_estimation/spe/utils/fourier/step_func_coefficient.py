@@ -20,7 +20,7 @@ Contents:
 - :class:`StepFunctionParam`: step-function hyper-parameters (d, delta)
 - :class:`StepFunctionSampler`: sample step-function Fourier coefficients
 - :func:`get_Tn`: Chebyshev polynomial T_n(x)
-- :func:`get_M`: Jackson kernel M(x, d, delta)
+- :func:`get_M`: Chebyshev mollifier M_{d,delta}(x) of LT22
 - :func:`get_M_tilde`: Riemann sum of Fourier transform
 - :func:`get_H_tilde`: Fourier coefficient of Heaviside step
 """
