@@ -550,6 +550,12 @@ impl GenericGateProperty {
         if table.qubit_count()? != self.target_indices.len() {
             return err("Permutation table size does not match the target qubit count");
         }
+        let mut qubits: Vec<usize> = self.target_indices.clone();
+        qubits.extend(&self.control_indices);
+        qubits.sort_unstable();
+        if qubits.windows(2).any(|w| w[0] == w[1]) {
+            return err("Permutation gate target and control qubits must be distinct");
+        }
         let control_values = if self.control_values.is_empty() {
             vec![1; self.control_indices.len()]
         } else {

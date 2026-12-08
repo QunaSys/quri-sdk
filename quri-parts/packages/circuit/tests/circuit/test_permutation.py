@@ -139,6 +139,10 @@ class TestPermutationGate:
             Permutation((0, 1), t)
         with pytest.raises(ValueError):
             Permutation((0,), t, control_indices=(1,), control_values=(2,))
+        with pytest.raises(ValueError):
+            Permutation((0, 0), random_table(2))
+        with pytest.raises(ValueError):
+            Permutation((0,), t, control_indices=(0,))
 
     def test_eq_hash(self) -> None:
         t = random_table(2)
