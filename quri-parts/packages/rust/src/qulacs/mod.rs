@@ -114,6 +114,13 @@ pub fn convert_add_gate<'py>(
                 (Vec::from(qs.clone()), pauli_ids, -*angle),
             )?;
         }
+        QuantumGate::Permutation(_) => {
+            let qulacs_gate = py
+                .import("quri_parts.qulacs.circuit")?
+                .getattr("convert_gate")?
+                .call1((gate.clone(),))?;
+            qulacs_circuit.call_method1("add_gate", (qulacs_gate,))?;
+        }
         other => {
             return Err(PyRuntimeError::new_err(format!(
                 "{} is not supported",
