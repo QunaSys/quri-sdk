@@ -1,5 +1,115 @@
 # Release Notes
 
+## v0.29.0
+
+**Behavior changes**
+
+**`TrotterUCCSD` builds its excitations from the spin sector of the mapping (#629)**
+
+`TrotterUCCSD` and `AllSinglesDoubles` built their excitations as if the lowest `n_fermions` spin orbitals were occupied. For any other spin sector, most excitations acted on the wrong spin orbitals, without an error. `TrotterUCCSD` now uses the `sz` of the fermion-qubit mapping to choose the occupied orbitals:
+
+* With any other `sz`, the ansatz has different excitations and a different number of parameters. For example, 16 spin orbitals and 11 electrons with `sz=2.5` now give 45 parameters instead of 252.
+* An odd number of electrons with `sz=0` now raises a `ValueError`. A nonzero `sz` with `singlet_excitation=True` also raises a `ValueError`.
+* Without `sz` (including the default `jordan_wigner` mapping), the ansatz is unchanged: `sz = 0` for an even count and `sz = 0.5` for an odd count.
+* `AllSinglesDoubles` is unchanged unless you pass its new `sz` argument.
+
+**`convert_circuit` of `quri_parts.tensornetwork` keeps `Identity` gates (#623)**
+
+`convert_circuit` used to skip `Identity` gates. Each `Identity` gate now becomes an identity node in `layer_tensor_map`, like other single-qubit gates. The simulated state is the same, but a gate that comes after an `Identity` gate can be in a later layer than in 0.28.0.
+
+**Dependency changes**
+  
+* `quri-algo` now allows pytest 9: it requires `pytest>=8.3.3,<10.0.0` instead of `<9.0.0` (#644). 
+
+**New features**
+
+**Subwise profiling and call graphs for Qsub (#617)**
+
+When a compiled Qsub program uses more T gates, Toffolis or ancillas than expected, `GateCountEvaluatorHooks` shows the total but not where it comes from. Two new evaluator hooks in `quri_parts.qsub.eval` locate the sub that causes it:
+
+* `SubwiseProfileEvaluatorHooks` reports, for each distinct sub, its call count, its qubit usage and the primitive gates it contains directly and through the subs it calls. It walks the body of each sub only once.
+* `CallGraphEvaluatorHooks` records which sub calls which, with the call counts. `quri_parts.qsub.visualize.draw_call_graph()` draws the graph and can annotate each node with its profile.
+
+Drawing needs the new extra `quri-parts-qsub[visualize]` (the `graphviz` Python package) and the Graphviz system package (`dot`). `MachineSub` also gains a `source_op_id` field, which names the op that a sub implements.
+
+See [How to locate a buggy sub with subwise profiling](https://quri-sdk.qunasys.com/docs/tutorials/quri-parts/subwise.html) for details.
+
+**`VM.sample` works as any QURI Parts sampler (#622)**
+
+`VM.sample` is now a `GeneralSampler`. It works as a `Sampler`, a `ConcurrentSampler`, a `StateSampler` and the parametric samplers, so you can pass `vm.sample` directly to algorithms that need a concurrent sampler.
+
+```python
+counts = vm.sample(circuit, 1000)
+counts_list = vm.sample([(circuit_a, 1000), (circuit_b, 2000)])
+```
+
+Existing calls such as `vm.sample(circuit, shots)` and `vm.sample(circuit, shots=shots)` work as before. `VM.sample` is now a property, not a method, and it raises a `ValueError` for a `QuantumStateVector`.
+
+`GeneralSampler` itself now accepts `circuit` and `shots` as keyword arguments, and NumPy integers such as `np.int64` as the shot count.
+
+**Choose the spin sector of UCCSD ansatzes (#629)**
+
+* `TrotterUCCSD` takes the spin sector from the `sz` of its mapping:
+
+  ```python
+  from quri_parts.openfermion.ansatz import TrotterUCCSD
+  from quri_parts.openfermion.transforms import jordan_wigner
+
+  mapping = jordan_wigner(8, 3, sz=1.5)
+  ansatz = TrotterUCCSD(8, 3, fermion_qubit_mapping=mapping)
+  ```
+
+* `AllSinglesDoubles` takes a new optional argument `sz`.
+* `quri_parts.chem.utils.spin.reference_occupation(n_spin_orbitals, n_fermions, sz)` returns the occupied spin orbitals of the reference state. Use it to prepare the reference state that matches the ansatz, for example with `mapping.state_mapper(reference_occupation(...))`.
+* `quri_parts.chem.utils.excitations.excitations()` takes a new optional argument `occupied_indices`.
+
+**Bug fixes**
+
+* `quri_parts.tensornetwork`: `operator_to_tensor_sequence` multiplied the coefficient of a Pauli term into every single-qubit tensor, so a term `c * P` on `n` qubits became `c**n * P` (#623)
+* `quri_parts.tensornetwork`: converting `PAULI_IDENTITY`, or an operator that contains only the identity term, to a tensor failed. The tensor network estimator now returns the coefficient for such observables (#623)
+
+**Other changes**
+
+* Documentation: the modules of `quri_parts.qsub`, `quri_parts.algo`, the chemistry packages and QURI VM now have module-level docstrings, which appear in the API reference (#621, #647, #648, #652)
+* Documentation: private file paths are removed from the outputs of two documentation notebooks (#633)
+
+**For contributors**
+
+* CI and a pre-commit hook now reject notebooks that contain private home-directory paths such as `/Users/...` (#633)
+* The test and documentation workflows run Julia with the executable that JuliaPkg installs, because `ubuntu-latest` no longer ships Julia (#630)
+* Dependabot opens dependency update PRs again (#626, #631, #646)
+* The `licensed` check runs from the correct root directory again, and its records for Cython, TensorFlow and Keras are updated (#627, #632, #653, #659)
+
+**What's Changed**
+* Subwise Profiling by @Kazutaka333 in https://github.com/QunaSys/quri-sdk/pull/617
+* Make VM.sample a GeneralSampler by @templepmet in https://github.com/QunaSys/quri-sdk/pull/622
+* Tn various fixes by @ThomasenQunasys in https://github.com/QunaSys/quri-sdk/pull/623
+* Provide static metadata for untokenize so uv lock skips building it by @Kazutaka333 in https://github.com/QunaSys/quri-sdk/pull/626
+* Fix root directory of licensed by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/627
+* Run CI Julia steps with the JuliaPkg executable by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/630
+* Update the Cython license record for 3.3.2 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/632
+* Build UCCSD excitations from the spin sector of the reference by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/629
+* Exclude pip requirements files from Dependabot and widen constraints only when necessary by @Kazutaka333 in https://github.com/QunaSys/quri-sdk/pull/631
+* Bump sphinx-autobuild from 2021.3.14 to 2024.10.3 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/634
+* Bump furo from 2023.9.10 to 2025.12.19 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/635
+* Bump notebook from 7.5.7 to 7.6.5 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/636
+* Bump ipykernel from 6.31.0 to 7.3.0 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/638
+* Bump myst-parser from 2.0.0 to 4.0.1 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/637
+* build(deps-dev): bump flake8 from 7.1.1 to 7.4.1 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/643
+* build(deps-dev): bump pytest from 8.4.2 to 9.2.0 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/644
+* Raise the Dependabot open PR limit to 10 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/646
+* build(deps-dev): bump maturin from 1.13.3 to 1.16.0 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/649
+* Prevent private developer paths from leaking into notebooks by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/633
+* Add module-level docstrings to quri-parts qsub modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/621
+* Update the tensorflow license record for 2.22.0 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/653
+* Add module-level docstrings to quri-parts algo modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/648
+* Add module-level docstrings to quri-vm modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/647
+* Add module-level docstrings to quri-parts chemistry modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/652
+* Add the keras license record for 3.16.0 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/659
+* build(deps-dev): bump notebook from 7.6.5 to 7.6.6 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/660
+
+**Full Changelog**: https://github.com/QunaSys/quri-sdk/compare/v0.28.0...v0.29.0
+
 ## v0.28.0
 
 **Behavior changes**
