@@ -16,15 +16,25 @@ import numpy.typing as npt
 import pytest
 
 from quri_parts.circuit import (
+    CNOT,
     Permutation,
     PermutationTable,
     QuantumCircuit,
     QuantumGate,
     UnboundParametricQuantumCircuit,
+    X,
     inverse_circuit,
     inverse_gate,
 )
-from quri_parts.circuit.transpile import QubitRemappingTranspiler
+from quri_parts.circuit.transpile import (
+    CircuitTranspiler,
+    CNOTHCNOTFusingTranspiler,
+    FuseRotationTranspiler,
+    GateSetConversionTranspiler,
+    IdentityInsertionTranspiler,
+    QubitRemappingTranspiler,
+    RZ2RXRYTranspiler,
+)
 
 RNG = np.random.default_rng(7)
 
@@ -103,8 +113,6 @@ class TestPermutationGate:
         assert g.control_values == (1, 1)
 
     def test_other_gates_have_no_permutation(self) -> None:
-        from quri_parts.circuit import X
-
         assert X(0).permutation is None
         assert X(0).control_values == ()
 
@@ -172,3 +180,29 @@ class TestPermutationGate:
         c.add_gate(Permutation((1,), t, (0,)))
         bound = c.bind_parameters([0.1])
         assert bound.gates[1].permutation is t
+
+    @pytest.mark.parametrize(
+        "transpiler",
+        [
+            RZ2RXRYTranspiler(),
+            FuseRotationTranspiler(),
+            CNOTHCNOTFusingTranspiler(),
+            IdentityInsertionTranspiler(),
+            GateSetConversionTranspiler(["H", "CNOT", "RX", "RY", "Permutation"]),
+        ],
+        ids=lambda t: type(t).__name__,
+    )
+    def test_transpilers_keep_gate(self, transpiler: CircuitTranspiler) -> None:
+        t = random_table(2)
+        g = Permutation((0, 1), t, (2,), (0,))
+        c = QuantumCircuit(3)
+        c.extend([X(0), g, X(2), CNOT(0, 1)])
+        c.add_RZ_gate(2, 0.3)
+        (out,) = [h for h in transpiler(c).gates if h.name == "Permutation"]
+        assert out == g and out.permutation is t
+
+    def test_gate_set_conversion_rejects_gate(self) -> None:
+        c = QuantumCircuit(3)
+        c.add_gate(Permutation((0, 1), random_table(2)))
+        with pytest.raises(ValueError, match="cannot be converted"):
+            GateSetConversionTranspiler(["H", "CNOT", "RZ"])(c)
