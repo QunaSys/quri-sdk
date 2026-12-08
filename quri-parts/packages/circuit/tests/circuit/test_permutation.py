@@ -144,6 +144,8 @@ class TestPermutationGate:
         t = random_table(2)
         g = Permutation((0, 1), t, (2, 3), (1, 0))
         assert g == Permutation((0, 1), t, (3, 2), (0, 1))
+        assert hash(g) == hash(Permutation((0, 1), t, (3, 2), (0, 1)))
+        assert {g} == {Permutation((0, 1), t, (3, 2), (0, 1))}
         assert hash(g) == hash(Permutation((0, 1), t, (2, 3), (1, 0)))
         assert g != Permutation((1, 0), t, (2, 3), (1, 0))
         assert g != Permutation((0, 1), t, (2, 3), (1, 1))

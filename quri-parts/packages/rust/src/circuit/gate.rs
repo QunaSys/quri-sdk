@@ -587,6 +587,20 @@ where
         && rhs.all(|q| lhs.clone().find(|r| *r == q).is_some())
 }
 
+/// Hashes the (control index, control value) pairs in sorted order, because
+/// gate equality ignores the control order.
+fn hash_controls(data: &GenericGateProperty, hasher: &mut impl std::hash::Hasher) {
+    use std::hash::Hash;
+    let values = data
+        .control_values
+        .iter()
+        .copied()
+        .chain(std::iter::repeat(1));
+    let mut controls: Vec<(usize, u8)> = data.control_indices.iter().copied().zip(values).collect();
+    controls.sort_unstable();
+    controls.hash(hasher);
+}
+
 pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
@@ -594,13 +608,12 @@ pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
     let data = gate.clone().map_param(Some).into_property();
     data.name.hash(&mut hasher);
     data.target_indices.hash(&mut hasher);
-    data.control_indices.hash(&mut hasher);
+    hash_controls(&data, &mut hasher);
     data.classical_indices.hash(&mut hasher);
     for p in data.params.iter() {
         p.to_le_bytes().hash(&mut hasher);
     }
     data.pauli_ids.hash(&mut hasher);
-    data.control_values.hash(&mut hasher);
     if let Some(table) = &data.permutation {
         table.py_hash().unwrap_or(0).hash(&mut hasher);
     }
@@ -628,13 +641,12 @@ pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbo
         .into_property();
     data.name.hash(&mut hasher);
     data.target_indices.hash(&mut hasher);
-    data.control_indices.hash(&mut hasher);
+    hash_controls(&data, &mut hasher);
     data.classical_indices.hash(&mut hasher);
     for p in data.params.iter() {
         p.to_le_bytes().hash(&mut hasher);
     }
     data.pauli_ids.hash(&mut hasher);
-    data.control_values.hash(&mut hasher);
     if let Some(table) = &data.permutation {
         table.py_hash().unwrap_or(0).hash(&mut hasher);
     }
