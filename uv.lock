@@ -5458,7 +5458,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=1.22.0" },
-    { name = "pyscf", specifier = ">=2.4.0,<3.0.0" },
+    { name = "pyscf", specifier = ">=2.4.0,!=2.15.1,<3.0.0" },
     { name = "quri-parts-chem", editable = "quri-parts/packages/chem" },
     { name = "quri-parts-core", editable = "quri-parts/packages/core" },
     { name = "typing-extensions", specifier = ">=4.1.1,<5.0.0" },
