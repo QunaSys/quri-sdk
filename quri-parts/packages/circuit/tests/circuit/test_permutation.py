@@ -10,6 +10,7 @@
 # limitations under the License.
 
 import pickle
+from typing import Any, Optional
 
 import numpy as np
 import numpy.typing as npt
@@ -55,6 +56,16 @@ class TestPermutationTable:
         assert not t.inverse.flags.writeable
         assert not t.diagonal.flags.writeable
         assert t.table.dtype == np.uint32
+        arrays: list[Optional[npt.NDArray[Any]]] = [
+            t.table,
+            t.inverse,
+            t.diagonal,
+            t.inverted().diagonal,
+        ]
+        for a in arrays:
+            assert a is not None
+            with pytest.raises(ValueError):
+                a.setflags(write=True)
 
     @pytest.mark.parametrize(
         "table, diagonal",

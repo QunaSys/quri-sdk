@@ -15,6 +15,12 @@ import numpy as np
 import numpy.typing as npt
 
 
+def _frozen(a: npt.NDArray[Any]) -> npt.NDArray[Any]:
+    """A read-only copy of ``a`` backed by immutable ``bytes``, so writes
+    cannot be re-enabled with ``setflags``."""
+    return np.frombuffer(a.tobytes(), dtype=a.dtype)
+
+
 class PermutationTable:
     """A permutation of basis states with optional phases, for the
     ``Permutation`` gate.
@@ -64,7 +70,8 @@ class PermutationTable:
             d = np.array(diagonal, dtype=np.complex128)
             if d.shape != (size,) or not np.allclose(np.abs(d), 1):
                 raise ValueError(f"diagonal must be {size} unit-modulus phases")
-        self._init(t, inverse, d)
+            d = _frozen(d)
+        self._init(_frozen(t), _frozen(inverse), d)
 
     def _init(
         self,
@@ -72,9 +79,6 @@ class PermutationTable:
         inverse: npt.NDArray[np.uint32],
         diagonal: Optional[npt.NDArray[np.complex128]],
     ) -> None:
-        for a in (table, inverse, diagonal):
-            if a is not None:
-                a.flags.writeable = False
         self._table = table
         self._inverse = inverse
         self._diagonal = diagonal
@@ -111,7 +115,11 @@ class PermutationTable:
         """
         if self._inverted is None:
             inv = PermutationTable.__new__(PermutationTable)
-            d = None if self._diagonal is None else self._diagonal[self._table].conj()
+            d = (
+                None
+                if self._diagonal is None
+                else _frozen(self._diagonal[self._table].conj())
+            )
             inv._init(self._inverse, self._table, d)
             inv._inverted = self
             self._inverted = inv
