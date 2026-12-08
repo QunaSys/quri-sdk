@@ -134,6 +134,7 @@ impl ImmutableParametricQuantumCircuit {
                     QuantumGate::Measurement(q1, c1) => {
                         QuantumGate::Measurement(q1.clone(), c1.clone())
                     }
+                    QuantumGate::Permutation(g) => QuantumGate::Permutation(g.clone()),
                     QuantumGate::Other(other) => QuantumGate::Other(other.clone()),
                 })
             })

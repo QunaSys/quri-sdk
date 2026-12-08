@@ -8,11 +8,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from typing import Any, Literal, Sequence
+from typing import Any, Literal, Optional, Sequence
 
 from typing_extensions import deprecated
 
 from quri_parts.circuit import gate_names
+from quri_parts.circuit.permutation import PermutationTable
 from quri_parts.rust.circuit.gates import (
     CNOT,
     CZ,
@@ -192,6 +193,35 @@ class MCXFactory:
 
 
 MCX = MCXFactory()
+
+
+def Permutation(
+    target_indices: Sequence[int],
+    permutation: PermutationTable,
+    control_indices: Sequence[int] = (),
+    control_values: Optional[Sequence[int]] = None,
+) -> QuantumGate:
+    """A permutation of basis states with phases, given by a lookup table.
+
+    When every control qubit ``control_indices[j]`` holds ``control_values[j]``,
+    the gate maps ``|i>`` on the target qubits to
+    ``D[P(i)] |P(i)>``, with ``P = permutation.table`` and
+    ``D = permutation.diagonal``. Bit ``j`` of ``i`` is the value of
+    ``target_indices[j]``.
+
+    Args:
+        target_indices: The target qubits, ``permutation.qubit_count`` of them.
+        permutation: The table. Gates made with the same object share it.
+        control_indices: The control qubits.
+        control_values: One 0 or 1 per control qubit. Defaults to all 1.
+    """
+    return QuantumGate(
+        name=gate_names.Permutation,
+        target_indices=target_indices,
+        control_indices=control_indices,
+        control_values=list(control_values or ()),
+        permutation=permutation,
+    )
 
 
 class MCYFactory:
@@ -756,6 +786,7 @@ class MeasurementFactory:
 
 
 __all__ = [
+    "Permutation",
     "XFactory",
     "YFactory",
     "ZFactory",

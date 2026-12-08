@@ -1,0 +1,141 @@
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+from typing import Any, Optional
+
+import numpy as np
+import numpy.typing as npt
+
+
+class PermutationTable:
+    """A permutation of basis states with optional phases, for the
+    ``Permutation`` gate.
+
+    On ``k`` qubits, the table maps ``|i>`` to ``diagonal[table[i]] |table[i]>``.
+    The table, its inverse and the diagonal are stored once as read-only numpy
+    arrays, and every gate made with this object shares them.
+
+    Args:
+        table: ``2**k`` integers, a permutation of ``0 .. 2**k - 1``.
+        diagonal: ``2**k`` unit-modulus phases indexed by the output, or
+            ``None`` for no phase.
+
+    Raises:
+        ValueError: If ``table`` is not a permutation of a power-of-2 length,
+            or ``diagonal`` has the wrong length or entries that are not unit
+            phases.
+    """
+
+    __slots__ = ("_table", "_inverse", "_diagonal", "_hash", "_inverted")
+
+    _table: npt.NDArray[np.uint32]
+    _inverse: npt.NDArray[np.uint32]
+    _diagonal: Optional[npt.NDArray[np.complex128]]
+    _hash: int
+    _inverted: Optional["PermutationTable"]
+
+    def __init__(
+        self, table: npt.ArrayLike, diagonal: Optional[npt.ArrayLike] = None
+    ) -> None:
+        t = np.asarray(table)
+        size = t.size
+        if t.ndim != 1 or size == 0 or size & (size - 1) or size > 2**32:
+            raise ValueError("table length must be a power of 2, at most 2**32")
+        if not np.issubdtype(t.dtype, np.integer):
+            raise ValueError("table entries must be integers")
+        if t.min() < 0 or t.max() >= size:
+            raise ValueError("table is not a permutation")
+        t = t.astype(np.uint32)
+        identity = np.arange(size, dtype=np.uint32)
+        inverse = np.empty(size, dtype=np.uint32)
+        inverse[t] = identity
+        if not np.array_equal(inverse[t], identity):
+            raise ValueError("table is not a permutation")
+        d = None
+        if diagonal is not None:
+            d = np.array(diagonal, dtype=np.complex128)
+            if d.shape != (size,) or not np.allclose(np.abs(d), 1):
+                raise ValueError(f"diagonal must be {size} unit-modulus phases")
+        self._init(t, inverse, d)
+
+    def _init(
+        self,
+        table: npt.NDArray[np.uint32],
+        inverse: npt.NDArray[np.uint32],
+        diagonal: Optional[npt.NDArray[np.complex128]],
+    ) -> None:
+        for a in (table, inverse, diagonal):
+            if a is not None:
+                a.flags.writeable = False
+        self._table = table
+        self._inverse = inverse
+        self._diagonal = diagonal
+        self._hash = hash(
+            (table.tobytes(), None if diagonal is None else diagonal.tobytes())
+        )
+        self._inverted = None
+
+    @property
+    def qubit_count(self) -> int:
+        """The number of target qubits ``k``."""
+        return int(self._table.size).bit_length() - 1
+
+    @property
+    def table(self) -> npt.NDArray[np.uint32]:
+        """The permutation, read-only."""
+        return self._table
+
+    @property
+    def inverse(self) -> npt.NDArray[np.uint32]:
+        """The inverse permutation, read-only."""
+        return self._inverse
+
+    @property
+    def diagonal(self) -> Optional[npt.NDArray[np.complex128]]:
+        """The phases indexed by the output, read-only, or ``None``."""
+        return self._diagonal
+
+    def inverted(self) -> "PermutationTable":
+        """The table of the inverse gate.
+
+        It shares the permutation arrays with this table. The result is
+        cached, and ``t.inverted().inverted() is t``.
+        """
+        if self._inverted is None:
+            inv = PermutationTable.__new__(PermutationTable)
+            d = None if self._diagonal is None else self._diagonal[self._table].conj()
+            inv._init(self._inverse, self._table, d)
+            inv._inverted = self
+            self._inverted = inv
+        return self._inverted
+
+    def __eq__(self, other: object) -> bool:
+        if self is other:
+            return True
+        if not isinstance(other, PermutationTable):
+            return NotImplemented
+        if self._hash != other._hash or not np.array_equal(self._table, other._table):
+            return False
+        if self._diagonal is None or other._diagonal is None:
+            return self._diagonal is None and other._diagonal is None
+        return np.array_equal(self._diagonal, other._diagonal)
+
+    def __hash__(self) -> int:
+        return self._hash
+
+    def __repr__(self) -> str:
+        return (
+            f"PermutationTable(qubit_count={self.qubit_count}, "
+            f"diagonal={self._diagonal is not None})"
+        )
+
+    def __reduce__(self) -> tuple[Any, ...]:
+        return (PermutationTable, (self._table, self._diagonal))

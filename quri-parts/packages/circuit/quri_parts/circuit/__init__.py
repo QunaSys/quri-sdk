@@ -55,6 +55,7 @@ from .gates import (
     ParametricRZ,
     Pauli,
     PauliRotation,
+    Permutation,
     S,
     Sdag,
     SingleQubitUnitaryMatrix,
@@ -78,6 +79,7 @@ from .parameter_mapping import (
     ParameterMapping,
     ParameterOrLinearFunction,
 )
+from .permutation import PermutationTable
 from .utils.circuit_drawer import draw_circuit
 
 #: A placeholder representing a constant term.
@@ -112,6 +114,8 @@ __all__ = [
     "U2",
     "U3",
     "UnitaryMatrix",
+    "Permutation",
+    "PermutationTable",
     "SingleQubitUnitaryMatrix",
     "TwoQubitUnitaryMatrix",
     "CNOT",

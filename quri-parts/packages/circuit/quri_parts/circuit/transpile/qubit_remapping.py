@@ -51,6 +51,8 @@ class QubitRemappingTranspiler(CircuitTranspilerProtocol):
                     gate.params,
                     gate.pauli_ids,
                     gate.unitary_matrix,
+                    gate.control_values,
+                    gate.permutation,
                 )
                 transpiled.add_gate(g)
         except KeyError as e:

@@ -218,6 +218,17 @@ def is_unitary_matrix_gate_name(gate_name: str) -> TypeGuard[UnitaryMatrixGateNa
     return gate_name in UNITARY_MATRIX_GATE_NAMES
 
 
+PermutationGateNameType: TypeAlias = Literal["Permutation"]
+
+Permutation: Literal["Permutation"] = "Permutation"
+
+PERMUTATION_GATE_NAMES: set[PermutationGateNameType] = {Permutation}
+
+
+def is_permutation_gate_name(gate_name: str) -> TypeGuard[PermutationGateNameType]:
+    return gate_name in PERMUTATION_GATE_NAMES
+
+
 ParametricGateNameType: TypeAlias = Literal[
     "ParametricRX",
     "ParametricRY",
@@ -308,6 +319,7 @@ GateNameType: TypeAlias = Literal[
     ParametricGateNameType,
     MeasurementGateNameType,
     MCGateNameType,
+    PermutationGateNameType,
 ]
 
 GATE_NAMES: set[GateNameType] = (
@@ -319,6 +331,7 @@ GATE_NAMES: set[GateNameType] = (
     | PARAMETRIC_GATE_NAMES
     | MEASUREMENT_GATE_NAMES
     | MC_GATE_NAMES
+    | PERMUTATION_GATE_NAMES
 )
 
 

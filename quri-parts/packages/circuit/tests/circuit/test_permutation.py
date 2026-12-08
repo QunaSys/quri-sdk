@@ -1,0 +1,174 @@
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import pickle
+
+import numpy as np
+import numpy.typing as npt
+import pytest
+
+from quri_parts.circuit import (
+    Permutation,
+    PermutationTable,
+    QuantumCircuit,
+    QuantumGate,
+    UnboundParametricQuantumCircuit,
+    inverse_circuit,
+    inverse_gate,
+)
+from quri_parts.circuit.transpile import QubitRemappingTranspiler
+
+RNG = np.random.default_rng(7)
+
+
+def random_table(k: int, phases: bool = True) -> PermutationTable:
+    d = np.exp(1j * RNG.uniform(0, 2 * np.pi, 2**k)) if phases else None
+    return PermutationTable(RNG.permutation(2**k), d)
+
+
+class TestPermutationTable:
+    def test_arrays(self) -> None:
+        t = PermutationTable([1, 2, 3, 0], [1, 1j, -1, -1j])
+        assert t.qubit_count == 2
+        assert t.table.tolist() == [1, 2, 3, 0]
+        assert t.inverse.tolist() == [3, 0, 1, 2]
+        assert t.diagonal is not None
+        assert not t.table.flags.writeable
+        assert not t.inverse.flags.writeable
+        assert not t.diagonal.flags.writeable
+        assert t.table.dtype == np.uint32
+
+    @pytest.mark.parametrize(
+        "table, diagonal",
+        [
+            ([0, 1, 2], None),
+            ([0, 0, 1, 2], None),
+            ([0, 1, 2, 4], None),
+            ([0, -1, 2, 3], None),
+            ([0.0, 1.0], None),
+            ([0, 1], [1, 2]),
+            ([0, 1], [1]),
+        ],
+    )
+    def test_rejects_invalid(self, table: list[float], diagonal: object) -> None:
+        with pytest.raises(ValueError):
+            PermutationTable(table, diagonal)  # type: ignore[arg-type]
+
+    def test_inverted(self) -> None:
+        t = random_table(4)
+        inv = t.inverted()
+        assert inv.inverted() is t
+        # The inverse shares the arrays of t.
+        assert np.shares_memory(inv.table, t.inverse)
+        u = _dense(t)
+        np.testing.assert_allclose(_dense(inv) @ u, np.eye(16), atol=1e-12)
+
+    def test_eq_hash_pickle(self) -> None:
+        t = random_table(3)
+        same = PermutationTable(t.table.copy(), t.diagonal)
+        assert t == same and hash(t) == hash(same)
+        assert t != PermutationTable(t.table, None)
+        assert pickle.loads(pickle.dumps(t)) == t
+
+
+def _dense(t: PermutationTable) -> npt.NDArray[np.complex128]:
+    n = t.table.size
+    u = np.zeros((n, n), dtype=complex)
+    d = np.ones(n) if t.diagonal is None else t.diagonal
+    u[t.table, np.arange(n)] = d[t.table]
+    return u
+
+
+class TestPermutationGate:
+    def test_fields(self) -> None:
+        t = random_table(2)
+        g = Permutation((3, 1), t, control_indices=(0, 2), control_values=(1, 0))
+        assert g.name == "Permutation"
+        assert g.target_indices == (3, 1)
+        assert g.control_indices == (0, 2)
+        assert g.control_values == (1, 0)
+        assert g.permutation is t
+        assert "PermutationTable(qubit_count=2" in repr(g)
+
+    def test_default_control_values(self) -> None:
+        g = Permutation((1,), random_table(1), control_indices=(0, 2))
+        assert g.control_values == (1, 1)
+
+    def test_other_gates_have_no_permutation(self) -> None:
+        from quri_parts.circuit import X
+
+        assert X(0).permutation is None
+        assert X(0).control_values == ()
+
+    def test_name_guards(self) -> None:
+        t = random_table(1)
+        with pytest.raises(ValueError):
+            QuantumGate("Permutation", (0,))
+        with pytest.raises(ValueError):
+            QuantumGate("X", (0,), permutation=t)
+        with pytest.raises(ValueError):
+            QuantumGate("X", (0,), control_values=[1])
+        with pytest.raises(ValueError):
+            Permutation((0, 1), t)
+        with pytest.raises(ValueError):
+            Permutation((0,), t, control_indices=(1,), control_values=(2,))
+
+    def test_eq_hash(self) -> None:
+        t = random_table(2)
+        g = Permutation((0, 1), t, (2, 3), (1, 0))
+        assert g == Permutation((0, 1), t, (3, 2), (0, 1))
+        assert hash(g) == hash(Permutation((0, 1), t, (2, 3), (1, 0)))
+        assert g != Permutation((1, 0), t, (2, 3), (1, 0))
+        assert g != Permutation((0, 1), t, (2, 3), (1, 1))
+        assert g != Permutation((0, 1), random_table(2), (2, 3), (1, 0))
+
+    def test_pickle_shares_table(self) -> None:
+        t = random_table(2)
+        gs = [Permutation((0, 1), t), Permutation((1, 2), t)]
+        g0, g1 = pickle.loads(pickle.dumps(gs))
+        assert g0 == gs[0] and g1 == gs[1]
+        assert g0.permutation is g1.permutation
+
+    def test_circuit_shares_table(self) -> None:
+        t = random_table(2)
+        c = QuantumCircuit(3)
+        c.add_gate(Permutation((0, 1), t))
+        c.add_gate(Permutation((1, 2), t, (0,), (0,)))
+        assert all(g.permutation is t for g in c.gates)
+
+    def test_inverse_gate(self) -> None:
+        t = random_table(2)
+        g = Permutation((0, 1), t, (2,), (0,))
+        inv = inverse_gate(g)
+        assert inv.permutation is t.inverted()
+        assert inv.control_values == (0,)
+        assert inverse_gate(inv) == g
+
+    def test_inverse_circuit(self) -> None:
+        t = random_table(2)
+        c = QuantumCircuit(3)
+        c.add_gate(Permutation((0, 1), t))
+        assert inverse_circuit(c).gates[0].permutation is t.inverted()
+
+    def test_qubit_remapping(self) -> None:
+        t = random_table(2)
+        c = QuantumCircuit(3)
+        c.add_gate(Permutation((0, 1), t, (2,), (0,)))
+        (g,) = QubitRemappingTranspiler({0: 2, 1: 0, 2: 1})(c).gates
+        assert g == Permutation((2, 0), t, (1,), (0,))
+
+    def test_parametric_circuit(self) -> None:
+        t = random_table(1)
+        c = UnboundParametricQuantumCircuit(2)
+        c.add_ParametricRX_gate(0)
+        c.add_gate(Permutation((1,), t, (0,)))
+        bound = c.bind_parameters([0.1])
+        assert bound.gates[1].permutation is t

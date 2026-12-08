@@ -23,6 +23,14 @@ pub fn inverse_gate(gate: &QuantumGate) -> QuantumGate {
         QuantumGate::PauliRotation(target_indices, pauli_ids, angle) => {
             QuantumGate::PauliRotation(target_indices.clone(), pauli_ids.clone(), -*angle)
         }
+        QuantumGate::Permutation(g) => {
+            let mut inv = (**g).clone();
+            inv.table = g
+                .table
+                .inverted()
+                .expect("PermutationTable.inverted() failed");
+            QuantumGate::Permutation(Box::new(inv))
+        }
         QuantumGate::UnitaryMatrix(target_indices, unitary) => {
             let n = unitary.len();
             let mut inverse_unitary = vec![vec![Complex64::default(); n]; n];
