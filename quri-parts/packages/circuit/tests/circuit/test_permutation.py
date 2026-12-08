@@ -66,6 +66,14 @@ class TestPermutationTable:
             assert a is not None
             with pytest.raises(ValueError):
                 a.setflags(write=True)
+            a.shape = (2, 2)
+        fresh: list[Optional[npt.NDArray[Any]]] = [
+            t.table,
+            t.inverse,
+            t.diagonal,
+            t.inverted().diagonal,
+        ]
+        assert all(a is not None and a.shape == (4,) for a in fresh)
 
     @pytest.mark.parametrize(
         "table, diagonal",

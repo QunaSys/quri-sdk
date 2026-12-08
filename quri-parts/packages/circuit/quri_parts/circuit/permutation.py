@@ -94,18 +94,20 @@ class PermutationTable:
 
     @property
     def table(self) -> npt.NDArray[np.uint32]:
-        """The permutation, read-only."""
-        return self._table
+        """The permutation, as a new read-only view of the shared array."""
+        return self._table[:]
 
     @property
     def inverse(self) -> npt.NDArray[np.uint32]:
-        """The inverse permutation, read-only."""
-        return self._inverse
+        """The inverse permutation, as a new read-only view of the shared
+        array."""
+        return self._inverse[:]
 
     @property
     def diagonal(self) -> Optional[npt.NDArray[np.complex128]]:
-        """The phases indexed by the output, read-only, or ``None``."""
-        return self._diagonal
+        """The phases indexed by the output, as a new read-only view of the
+        shared array, or ``None``."""
+        return None if self._diagonal is None else self._diagonal[:]
 
     def inverted(self) -> "PermutationTable":
         """The table of the inverse gate.
