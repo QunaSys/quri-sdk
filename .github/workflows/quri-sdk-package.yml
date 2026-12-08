@@ -35,11 +35,13 @@ jobs:
 
         # process pyproject.toml files
         # Packages with dynamic versioning (uv-dynamic-versioning) have no
-        # static `version = "..."` line; skip them.
+        # static version in the [project] table; skip them.
+        # Read only [project].version: other tables can also have a `version`
+        # key (for example [[tool.uv.dependency-metadata]]).
         for FILE in $(find . -name "pyproject.toml"); do
-          PYPROJECT_VERSION="$(sed -ne 's/^version = "\(.*\)"$/\1/p' "$FILE" | head -n 1)"
+          PYPROJECT_VERSION="$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb")).get("project", {}).get("version", ""))' "$FILE")"
           if [[ -n "$PYPROJECT_VERSION" && ! "$PYPROJECT_VERSION" = "0.0.0" && ! "v$PYPROJECT_VERSION" = $GIT_VERSION_TAG ]]; then
-            echo "Version mismatch in $FILE; #PYPROJECT_VERSION != $GIT_VERSION_TAG" 1>&2
+            echo "Version mismatch in $FILE; $PYPROJECT_VERSION != $GIT_VERSION_TAG" 1>&2
             false
           fi
         done
@@ -48,7 +50,7 @@ jobs:
         for FILE in $(find . -name "Cargo.toml"); do
           CARGO_VERSION="$(sed -ne 's/^version = "\(.*\)"$/\1/p' "$FILE" | head -n 1)"
           if [[ ! "v$CARGO_VERSION" = $GIT_VERSION_TAG ]]; then
-            echo "Version mismatch in $FILE; #CARGO_VERSION != $GIT_VERSION_TAG" 1>&2
+            echo "Version mismatch in $FILE; $CARGO_VERSION != $GIT_VERSION_TAG" 1>&2
             false
           fi
         done
