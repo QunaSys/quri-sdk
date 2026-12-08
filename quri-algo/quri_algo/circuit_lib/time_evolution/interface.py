@@ -13,12 +13,7 @@
 from typing import Protocol
 
 from quri_parts.qsub.op import OpFactory
-from typing_extensions import Concatenate
-
-from quri_algo.problem import QubitHamiltonian
 
 
-class TimeEvolutionOpFactory(
-    OpFactory[Concatenate[QubitHamiltonian, float, ...]], Protocol
-):
+class TimeEvolutionOpFactory(OpFactory[...], Protocol):
     ...
