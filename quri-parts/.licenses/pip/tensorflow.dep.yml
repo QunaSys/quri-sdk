@@ -1,12 +1,12 @@
 ---
 name: tensorflow
-version: 2.21.0
+version: 2.22.0
 type: pip
 summary: TensorFlow is an open source machine learning framework for everyone.
 homepage: https://www.tensorflow.org/
 license: apache-2.0
 licenses:
-- sources: https://github.com/tensorflow/tensorflow/blob/v2.21.0/LICENSE
+- sources: https://github.com/tensorflow/tensorflow/blob/v2.22.0/LICENSE
   text: |2-
                                      Apache License
                                Version 2.0, January 2004

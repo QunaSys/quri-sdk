@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Readout mitigation (:mod:`quri_parts.algo.mitigation.readout_mitigation.readout_mitigation`)
+============================================================================================
+
+Correct measurement (readout) errors by constructing a filter matrix
+from calibration measurements on computational-basis states and
+applying its pseudo-inverse to noisy counts.
+
+Contents:
+
+- :func:`create_filter_matrix`: build the inverse confusion matrix
+- :func:`readout_mitigation`: apply the filter to sampling results
+- :func:`create_readout_mitigation_sampler`: wrap a sampler with automatic readout
+  correction
+"""
+
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, cast
 

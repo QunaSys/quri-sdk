@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Quantum Virtual Machine (:mod:`quri_vm.vm`)
+===========================================
+
+Provides the :class:`VM` class, the main entry point for executing and
+analyzing quantum programs across different architectures and devices.
+The :mod:`quri_vm` namespace package re-exports :class:`VM` together
+with the simulator and backend types defined in
+:mod:`quri_vm.simulator` and :mod:`quri_vm.vm_backend`.
+
+Contents:
+
+- :class:`VM`: executor and analyzer of quantum programs
+"""
+
 from quri_parts.backend.device import DeviceProperty
 from quri_parts.circuit import NonParametricQuantumCircuit
 from quri_parts.core.estimator import Estimatable, Estimate

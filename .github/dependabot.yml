@@ -13,6 +13,7 @@ updates:
       timezone: "Asia/Tokyo"
     target-branch: "main"
     versioning-strategy: "increase-if-necessary"
+    open-pull-requests-limit: 10
     exclude-paths:
       - "quri-parts/requirements-local.txt"
       - "quri-algo/requirements.txt"
