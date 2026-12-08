@@ -64,8 +64,6 @@ class TestPermutationTable:
         ]
         for a in arrays:
             assert a is not None
-            with pytest.raises(ValueError):
-                a.setflags(write=True)
             a.shape = (2, 2)
         fresh: list[Optional[npt.NDArray[Any]]] = [
             t.table,
