@@ -53,7 +53,8 @@ class MultiMappedNode(AbstractNode):  # type: ignore
             if e.node2 == self.node:
                 e.node2 = self
 
-        self.name = name
+        # AbstractNode rejects a non-str name, so use its own default.
+        self.name = name if name is not None else "__unnamed_node__"
         if input_qubit_edge_mapping:
             self._input_qubit_index_mapping = {}
             for qb in input_qubit_edge_mapping:

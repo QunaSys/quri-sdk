@@ -59,13 +59,13 @@ def get_hs_operator(alpha: float, lattice_size: int) -> Operator:
 
     combined_operator = Operator()
     if alpha:
-        HSoperator = cast(Operator, prod(HSfactors))  # type: ignore[arg-type]
+        HSoperator = cast(Operator, prod(HSfactors))
         HSoperator *= -1.0
         HSoperator.add_term(PAULI_IDENTITY, 1.0)
         HSoperator *= alpha
         combined_operator += HSoperator
     if alpha != 1.0:
-        LHSoperator = cast(Operator, sum(HSfactors, start=Operator()))
+        LHSoperator = sum(HSfactors, start=Operator())
         LHSoperator *= -1.0 / lattice_size
         LHSoperator.add_term(PAULI_IDENTITY, 1.0)
         LHSoperator *= 1 - alpha
