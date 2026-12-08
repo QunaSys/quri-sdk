@@ -160,12 +160,10 @@ def parameter_shift_gradient_estimates(
         isinstance(raw_param_state, ParametricCircuitQuantumState)
         or isinstance(raw_param_state, ParametricQuantumStateVector)
     ):
-        raise NotImplementedError(
-            """
+        raise NotImplementedError("""
             Only the case that raw_param_state is _ParametricStateT
             has been implemented.
-            """
-        )
+            """)
 
     estimates = estimator(
         op, cast(_ParametricStateT, raw_param_state), gate_params_list

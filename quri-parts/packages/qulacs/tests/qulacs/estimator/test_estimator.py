@@ -555,7 +555,9 @@ class TestVectorConcurrentParametricEstimator:
 class TestGeneralVectorEstimator:
     @staticmethod
     def execute_test(
-        general_estimator: GeneralQuantumEstimator[QulacsStateT, QulacsParametricStateT]
+        general_estimator: GeneralQuantumEstimator[
+            QulacsStateT, QulacsParametricStateT
+        ],
     ) -> None:
         pauli = pauli_label("Z0 Z2 Z5")
         operator = Operator(

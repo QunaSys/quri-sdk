@@ -132,8 +132,7 @@ def _evaluate_qp_state_to_qulacs_state(
     state: QulacsStateT,
     noise_model: NoiseModel,
     backend: QulacsBackend = DEFAULT_BACKEND,
-) -> ql.DensityMatrix:
-    ...
+) -> ql.DensityMatrix: ...
 
 
 @overload
@@ -141,8 +140,7 @@ def _evaluate_qp_state_to_qulacs_state(
     state: QulacsStateT,
     *,
     backend: QulacsBackend = DEFAULT_BACKEND,
-) -> ql.QuantumState:
-    ...
+) -> ql.QuantumState: ...
 
 
 def _evaluate_qp_state_to_qulacs_state(
@@ -306,7 +304,7 @@ def create_concurrent_vector_state_sampler(
         ]
 
     def concurrent_state_sampler(
-        state_shots_tuples: Iterable[tuple[QulacsStateT, int]]
+        state_shots_tuples: Iterable[tuple[QulacsStateT, int]],
     ) -> Iterable[MeasurementCounts]:
         state_shots_list = list(state_shots_tuples)
         if random_seed is None:

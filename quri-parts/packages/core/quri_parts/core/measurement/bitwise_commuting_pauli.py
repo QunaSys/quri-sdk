@@ -95,7 +95,7 @@ def bitwise_pauli_reconstructor_factory(pauli: PauliLabel) -> PauliReconstructor
 
 
 def bitwise_commuting_pauli_measurement(
-    paulis: Union[Operator, Iterable[PauliLabel]]
+    paulis: Union[Operator, Iterable[PauliLabel]],
 ) -> Collection[CommutablePauliSetMeasurement]:
     """Groups the given Pauli operators into sets of bitwise commuting Pauli
     operators and returns measurement schemes for them."""
@@ -111,7 +111,7 @@ def bitwise_commuting_pauli_measurement(
 
 
 def individual_pauli_measurement(
-    paulis: Union[Operator, Iterable[PauliLabel]]
+    paulis: Union[Operator, Iterable[PauliLabel]],
 ) -> Collection[CommutablePauliSetMeasurement]:
     """Returns measurement schemes for Pauli operators where each operator is
     measured individually (i.e. no grouping)."""

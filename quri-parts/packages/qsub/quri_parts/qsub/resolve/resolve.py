@@ -26,8 +26,7 @@ logger = logging.getLogger(__name__)
 
 
 class SubResolver(Protocol):
-    def __call__(self, op: Op, repository: "SubRepository") -> Sub | None:
-        ...
+    def __call__(self, op: Op, repository: "SubRepository") -> Sub | None: ...
 
 
 @dataclass
@@ -53,16 +52,13 @@ SubResolverCondition: TypeAlias = Callable[[Ident], bool]
 
 class SubRepository(Protocol):
     @abstractmethod
-    def find_resolver(self, op: Op) -> SubResolver | None:
-        ...
+    def find_resolver(self, op: Op) -> SubResolver | None: ...
 
     @abstractmethod
-    def copy(self) -> Self:
-        ...
+    def copy(self) -> Self: ...
 
     @abstractmethod
-    def with_override(self, addition: "SubRepository") -> "SubRepository":
-        ...
+    def with_override(self, addition: "SubRepository") -> "SubRepository": ...
 
 
 class SimpleSubRepository(SubRepository):

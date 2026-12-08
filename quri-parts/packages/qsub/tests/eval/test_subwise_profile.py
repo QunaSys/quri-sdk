@@ -133,7 +133,7 @@ def test_qubit_counts_with_auxiliary() -> None:
     fb.add_op(std.X, (fa0,))
 
     rb = SubBuilder(2)
-    (rq0, _rq1) = rb.qubits
+    rq0, _rq1 = rb.qubits
     rb.add_aux_qubit()
     rb.add_op(F, (rq0,))
 

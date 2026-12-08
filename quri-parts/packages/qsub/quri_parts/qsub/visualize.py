@@ -470,16 +470,18 @@ def _call_graph_node_names(
     """Name each node by its short ident, falling back to the fully qualified
     one where truncation would make distinct subs look alike."""
     short = {
-        node: _ident_str(node, False, _NODE_PARAM_TRUNCATE)
-        if node is not None
-        else "(unnamed)"
+        node: (
+            _ident_str(node, False, _NODE_PARAM_TRUNCATE)
+            if node is not None
+            else "(unnamed)"
+        )
         for node in nodes
     }
     collisions = {name for name, n in Counter(short.values()).items() if n > 1}
     return {
-        node: _ident_str(node, True)
-        if node is not None and name in collisions
-        else name
+        node: (
+            _ident_str(node, True) if node is not None and name in collisions else name
+        )
         for node, name in short.items()
     }
 

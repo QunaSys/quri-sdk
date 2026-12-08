@@ -351,7 +351,7 @@ def MultiControlledNamedMCGatesSub(
 def generate_multicontrolled_to_mc_sub_resolver(
     s_and: Callable[
         [SubBuilder, Qubit, Qubit], AbstractContextManager[Qubit]
-    ] = scoped_and  # type: ignore
+    ] = scoped_and,  # type: ignore
 ) -> SubResolver:
     """Generates a resolver that expands MultiControlled to named MC operations
     when possible.

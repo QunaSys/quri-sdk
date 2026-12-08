@@ -37,8 +37,7 @@ class TimeEvolutionExpectationValueEstimator(
     @abstractmethod
     def __call__(
         self, state: StateT, evolution_time: float, shots: Optional[int] = None
-    ) -> Estimate[complex]:
-        ...
+    ) -> Estimate[complex]: ...
 
 
 class TimeEvolutionHadamardTest(TimeEvolutionExpectationValueEstimator[StateT]):

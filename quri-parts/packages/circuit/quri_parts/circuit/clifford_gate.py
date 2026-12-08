@@ -45,7 +45,5 @@ def is_clifford(gate: QuantumGate, rtol: float = 1.0e-5, atol: float = 1.0e-8) -
             return False
 
     else:
-        raise NotImplementedError(
-            f"A code to determine whether input gate\
-            {gate.name} is Clifford gate or not has not been implemented."
-        )
+        raise NotImplementedError(f"A code to determine whether input gate\
+            {gate.name} is Clifford gate or not has not been implemented.")

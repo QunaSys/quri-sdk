@@ -94,7 +94,7 @@ def create_readout_mitigation_concurrent_sampler(
     filter_matrix = create_filter_matrix(qubit_count, sampler, shots)
 
     def wrapped_sampler(
-        pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         return readout_mitigation(sampler(pairs), filter_matrix)
 

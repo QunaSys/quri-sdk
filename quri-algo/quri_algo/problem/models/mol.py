@@ -98,9 +98,9 @@ class MolecularSystem(HamiltonianMixin):
     charge: int = 0
     spin: int = 0
     frozen: Optional[list[int]] = None
-    backend: Literal[
-        "pyscf_mem_efficient", "pyscf_density_fitting"
-    ] = "pyscf_mem_efficient"
+    backend: Literal["pyscf_mem_efficient", "pyscf_density_fitting"] = (
+        "pyscf_mem_efficient"
+    )
     fermion_qubit_mapping: OpenFermionQubitMapperFactory = jordan_wigner
     sz: Optional[float] = None
 

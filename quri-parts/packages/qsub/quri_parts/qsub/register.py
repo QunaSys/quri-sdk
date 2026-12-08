@@ -40,12 +40,10 @@ class QuantumRegister:
         return len(self.qubits)
 
     @overload
-    def __getitem__(self, idx: int) -> Qubit:
-        ...
+    def __getitem__(self, idx: int) -> Qubit: ...
 
     @overload
-    def __getitem__(self, idx: slice) -> Sequence[Qubit]:
-        ...
+    def __getitem__(self, idx: slice) -> Sequence[Qubit]: ...
 
     def __getitem__(self, idx: int | slice) -> Qubit | Sequence[Qubit]:
         return self.qubits[idx]
@@ -71,6 +69,6 @@ def get_default_qreg_sequence(qubit_count: int) -> Sequence[QRegSpec]:
 
 
 def get_qregs_from_quantum_register_map(
-    qr_map: dict[str, QuantumRegister]
+    qr_map: dict[str, QuantumRegister],
 ) -> Sequence[QRegSpec]:
     return tuple(QRegSpec(name, len(qr.qubits)) for name, qr in qr_map.items())
