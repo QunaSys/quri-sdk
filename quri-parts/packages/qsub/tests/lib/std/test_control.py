@@ -9,9 +9,11 @@ from quri_parts.qsub.lib.std import (
     RY,
     RZ,
     SWAP,
+    Cbz,
     Controlled,
     H,
     Inverse,
+    Label,
     M,
     MultiControlled,
     Phase,
@@ -27,6 +29,7 @@ from quri_parts.qsub.lib.std import (
     X,
     Y,
     Z,
+    scoped_and_single_toffoli,
 )
 from quri_parts.qsub.lib.std.control import (
     controlled_sub_resolver,
@@ -263,6 +266,51 @@ class TestControlledSub:
             (M, (q1,), (r,)),
         )
         assert sub.phase == 0
+
+    def test_expand_measured_and_keeps_aux_measurement_uncontrolled(self) -> None:
+        # Controlled(H) before M would measure |0> in the Z basis with the control
+        # off and reveal the control; only the conditional CZ needs the control.
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 2)
+        builder = SubBuilder(2)
+        with scoped_and_single_toffoli(builder, *builder.qubits):
+            pass
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        sub = controlled_sub_resolver(Controlled(F), repository)
+        assert sub
+        assert [o for o, _, _ in sub.operations] == [
+            Controlled(Toffoli),
+            H,
+            M,
+            Cbz,
+            Controlled(CZ),
+            X,
+            Label,
+        ]
+
+    def test_expand_hadamard_test_keeps_h_controlled(self) -> None:
+        # The aux is |+> before the last H, so a bare H changes P(r = 1) from
+        # 0 to 0.25 at c = |+>, q = |0>.
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1)
+        builder = SubBuilder(1)
+        (q,) = builder.qubits
+        a = builder.add_aux_qubit()
+        builder.add_op(H, (a,))
+        builder.add_op(CZ, (a, q))
+        builder.add_op(H, (a,))
+        builder.add_op(M, (a,), (builder.add_aux_register(),))
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        sub = controlled_sub_resolver(Controlled(F), repository)
+        assert sub
+        assert [o for o, _, _ in sub.operations] == [
+            Controlled(H),
+            Controlled(CZ),
+            Controlled(H),
+            M,
+        ]
 
     def test_expand_sub_with_phase(self) -> None:
         F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1)
