@@ -43,6 +43,7 @@ from quri_parts.qsub.lib.std import (
     CZ,
     Cbz,
     Controlled,
+    Inverse,
     Label,
     M,
     MultiControlled,
@@ -98,18 +99,38 @@ def _op_controls(op: Op, offset: int = 0) -> Collection[ControlQubit]:
     return ()
 
 
+#: Ops that wrap a target op given as their first parameter. They are drawn
+#: as the target op with control markers or an inverse mark, not as boxes
+#: named after the wrapper.
+_WRAPPER_BASE_IDS = (Controlled.base_id, MultiControlled.base_id, Inverse.base_id)
+
+#: Mark appended to the name of an inverted op, as in ``QFT⁻¹``.
+_INVERSE_SUFFIX = "\u207b\u00b9"
+
+
 def op_to_vis_data(
     op: Op,
     qubits: Sequence[Qubit],
     regs: Sequence[Register],
     register_indices: Optional[Mapping[int, int]] = None,
 ) -> GateData:
-    """Convert an Op to data used by the visualization layer."""
+    """Convert an Op to data used by the visualization layer.
+
+    ``Controlled`` and ``MultiControlled`` become control markers on their
+    target op. ``Inverse`` is shown as its target op name followed by
+    ``⁻¹``; a double inverse or the inverse of a self-inverse op shows the
+    plain name.
+    """
     if register_indices is None:
         register_indices = {}
     offset = 0
     controls = _op_controls(op, offset)
-    while op.base_id == Controlled.base_id or op.base_id == MultiControlled.base_id:
+    inverted = False
+    while op.base_id in _WRAPPER_BASE_IDS:
+        # Inverse keeps the qubit order of its target, so controls found
+        # inside it are numbered the same way as outside.
+        if op.base_id == Inverse.base_id:
+            inverted = not inverted
         _op = op.id.params[0]
         assert isinstance(_op, Op)
         op = _op
@@ -117,6 +138,8 @@ def op_to_vis_data(
         controls = (*controls, *_op_controls(op, offset))
 
     name = op.id.to_str(full=False, param_truncate=8)
+    if inverted and not op.self_inverse:
+        name += _INVERSE_SUFFIX
     control_info = [ControlBitInfo(qubits[c[0]].uid, c[1]) for c in controls]
     control_indices = [c[0] for c in controls]
     target_bits = [
