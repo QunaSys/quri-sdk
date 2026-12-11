@@ -197,6 +197,8 @@ def inverse_multicontrolled_resolver(op: Op, repository: SubRepository) -> Sub:
     assert target.base_id == MultiControlled.base_id
     inner_op, control_bits, control_value = target.id.params
     assert isinstance(inner_op, Op)
+    assert isinstance(control_bits, int)
+    assert isinstance(control_value, int)
     builder = SubBuilder(op.qubit_count, op.reg_count, op.qregs)
     builder.add_op(
         MultiControlled(Inverse(inner_op), control_bits, control_value), builder.qubits

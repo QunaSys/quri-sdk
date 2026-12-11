@@ -12,7 +12,7 @@ from abc import ABC, abstractproperty
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from types import MappingProxyType
-from typing import Callable, Protocol, Union, cast
+from typing import Callable, Protocol, Union
 
 from typing_extensions import TypeAlias
 
@@ -260,7 +260,6 @@ class LinearParameterMapping(ParameterMappingBase):
                     return False
                 used_in_params.append(mapping)
             else:
-                mapping = cast(LinearParameterFunction, mapping)
                 if (
                     len(mapping) != 1
                     or next(iter(mapping.values())) != 1.0

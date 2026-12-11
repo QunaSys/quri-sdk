@@ -6,7 +6,7 @@ from typing import Callable
 from typing_extensions import TypeAlias
 
 DIR = r"../packages/"
-TYPE_ALIAS_RECORDER = {}
+TYPE_ALIAS_RECORDER: dict[str, str] = {}
 ALIAS_JSON = "qp_type_aliases.json"
 
 Action: TypeAlias = Callable[[str], None]
