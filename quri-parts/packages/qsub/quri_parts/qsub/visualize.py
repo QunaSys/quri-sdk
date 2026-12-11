@@ -116,10 +116,10 @@ def op_to_vis_data(
 ) -> GateData:
     """Convert an Op to data used by the visualization layer.
 
-    ``Controlled`` and ``MultiControlled`` become control markers on their
-    target op. ``Inverse`` is shown as its target op name followed by
-    ``⁻¹``; a double inverse or the inverse of a self-inverse op shows the
-    plain name.
+    ``Controlled`` and ``MultiControlled`` become control markers on
+    their target op. ``Inverse`` is shown as its target op name followed
+    by ``⁻¹``; a double inverse or the inverse of a self-inverse op
+    shows the plain name.
     """
     if register_indices is None:
         register_indices = {}
