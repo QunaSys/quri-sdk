@@ -26,6 +26,7 @@ from quri_parts.qsub.lib.std import (
     X,
     Y,
     Z,
+    scoped_and_single_toffoli,
 )
 from quri_parts.qsub.lib.std.inverse import inverse_sub_resolver
 from quri_parts.qsub.namespace import NameSpace
@@ -164,6 +165,18 @@ class TestInverseSub:
             (H, (q,), ()),
         )
         assert sub.phase == 0
+
+    def test_inverse_sub_with_conditional_raises(self) -> None:
+        # Reversed M, Cbz, Label would branch before measuring.
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 2)
+        builder = SubBuilder(2)
+        with scoped_and_single_toffoli(builder, *builder.qubits):
+            pass
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        with pytest.raises(ValueError):
+            inverse_sub_resolver(Inverse(F), repository)
 
     def test_inverse_global_phase(self) -> None:
         F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1, 0)
