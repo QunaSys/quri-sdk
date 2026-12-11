@@ -120,8 +120,7 @@ def test_convert_circuit() -> None:
     qp_circ.add_PauliRotation_gate([1, 3, 4], [1, 2, 3], 3 * np.pi / 2)
     qp_circ.add_U3_gate(4, np.pi, 3 * np.pi / 2, -np.pi / 2)
 
-    stim_circuit = StimCircuit(
-        """
+    stim_circuit = StimCircuit("""
         H 1
         CZ 1 0
         SQRT_X 2
@@ -137,6 +136,5 @@ def test_convert_circuit() -> None:
         I 4
         SQRT_X 4
         S 4
-    """
-    )
+    """)
     assert convert_circuit(qp_circ) == stim_circuit

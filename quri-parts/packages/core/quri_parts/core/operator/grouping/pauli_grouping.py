@@ -25,7 +25,7 @@ from ..representation import (
 
 
 def individual_pauli_grouping(
-    paulis: Union[Operator, Iterable[PauliLabel]]
+    paulis: Union[Operator, Iterable[PauliLabel]],
 ) -> Iterable[CommutablePauliSet]:
     """An implementation of :class:`~PauliGrouping`, which creates a group for
     each of the PauliLabel's (i.e. no grouping)."""
@@ -41,7 +41,7 @@ class _Group:
 
 
 def bitwise_pauli_grouping(
-    paulis: Union[Operator, Iterable[PauliLabel]]
+    paulis: Union[Operator, Iterable[PauliLabel]],
 ) -> Iterable[CommutablePauliSet]:
     """An implementation of :class:`~PauliGrouping`, which groups the
     PauliLabel's based on bitwise commutability.
@@ -105,7 +105,7 @@ def bitwise_pauli_grouping(
 
 
 def sorted_injection_grouping(
-    paulis: Union[Operator, Iterable[PauliLabel]]
+    paulis: Union[Operator, Iterable[PauliLabel]],
 ) -> Iterable[CommutablePauliSet]:
     """An implementation of :class:`~PauliGrouping`, which groups the
     PauliLabel's based on the sorted injection algorithm.

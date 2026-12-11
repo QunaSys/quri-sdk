@@ -55,7 +55,7 @@ GateSequence: TypeAlias = Union["ImmutableQuantumCircuit", Sequence[QuantumGate]
 
 
 def is_gate_sequence(
-    gates: Union["QuantumCircuitProtocol", GateSequence]
+    gates: Union["QuantumCircuitProtocol", GateSequence],
 ) -> TypeGuard[GateSequence]:
     return isinstance(gates, (ImmutableQuantumCircuit, Sequence))
 

@@ -74,7 +74,7 @@ def test_compare_to_expand() -> None:
         qubit_count = 5
 
         def sub(self, builder: SubBuilder) -> None:
-            (a, b, c, d, e) = builder.qubits
+            a, b, c, d, e = builder.qubits
             builder.add_op(S, (e,))
             builder.add_op(G, (e, c, a))
             builder.add_op(G, (d, b, c))

@@ -85,7 +85,7 @@ def fake_sampler(circuit: NonParametricQuantumCircuit, shot: int) -> Measurement
 
 
 def fake_concurrent_sampler(
-    circuit_shot_pairs: Iterable[tuple[NonParametricQuantumCircuit, int]]
+    circuit_shot_pairs: Iterable[tuple[NonParametricQuantumCircuit, int]],
 ) -> Iterable[MeasurementCounts]:
     return [fake_sampler(c, s) for c, s in circuit_shot_pairs]
 
@@ -104,7 +104,7 @@ def fake_state_sampler(
 def fake_concurrent_state_sampler(
     state_shot_pairs: Iterable[
         tuple[Union[CircuitQuantumState, QuantumStateVector], int]
-    ]
+    ],
 ) -> Iterable[MeasurementCounts]:
     return [fake_state_sampler(c, s) for c, s in state_shot_pairs]
 

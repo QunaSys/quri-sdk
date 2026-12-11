@@ -125,7 +125,7 @@ def create_qulacs_vector_concurrent_sampler(
         return [sampler(circuit, shots) for circuit, shots in tuples]
 
     def _concurrent_sampler(
-        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         circuit_shots_list = list(circuit_shots_tuples)
         if random_seed is None:
@@ -395,7 +395,7 @@ def _create_qulacs_concurrent_sampler_with_noise_model(
         return [sampler(circuit, shots) for circuit, shots in circuit_shots_tuples]
 
     def sampler(
-        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         circuit_shots_list = list(circuit_shots_tuples)
         if random_seed is None:

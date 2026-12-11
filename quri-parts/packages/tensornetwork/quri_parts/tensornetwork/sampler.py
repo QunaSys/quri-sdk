@@ -143,7 +143,7 @@ def create_tensornetwork_concurrent_sampler(
     """
 
     def sampler(
-        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         return sample_concurrently(circuit_shots_tuples, executor, concurrency, seed)
 
