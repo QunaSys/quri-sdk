@@ -204,7 +204,7 @@ class RY2RZSqrtXTranspiler(GateKindDecomposer):
 
 
 class S2RZTranspiler(GateKindDecomposer):
-    """CircuitTranspiler, which decomposes S gates into of gates."""
+    """CircuitTranspiler, which decomposes S gates into RZ gates."""
 
     @property
     def target_gate_names(self) -> Sequence[str]:
@@ -660,7 +660,7 @@ class X2SqrtXTranspiler(GateKindDecomposer):
 
 
 class Y2RZXTranspiler(GateKindDecomposer):
-    """CircuitTranspiler, which decomposes Y gates into sequences of RZ and T
+    """CircuitTranspiler, which decomposes Y gates into sequences of RZ and X
     gates."""
 
     @property
