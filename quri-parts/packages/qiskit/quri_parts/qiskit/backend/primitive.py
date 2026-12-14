@@ -321,7 +321,6 @@ class QiskitRuntimeSamplingBackend(SamplingBackend):
             qiskit_runtime_job = runtime_sampler.run(
                 [qiskit_circuit], shots=s, **self._run_kwargs
             )
-            print(qiskit_runtime_job)
             qiskit_runtime_sampling_job = QiskitRuntimeSamplingJob(qiskit_runtime_job)
 
             if self.tracker is not None:
