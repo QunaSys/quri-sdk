@@ -21,6 +21,14 @@ Contents:
 - :class:`RZ2RXRYTranspiler`: RZ to RX + RY
 - :class:`RY2RXRZTranspiler`: RY to RX + RZ
 - :class:`RX2RYRZTranspiler`: RX to RY + RZ
+- :class:`RX2RZHTranspiler`: RX to RZ + H
+- :class:`RY2RZHTranspiler`: RY to RZ + H
+- :class:`ParametricRX2RZHTranspiler`: parametric RX to RZ + H
+- :class:`ParametricRY2RZHTranspiler`: parametric RY to RZ + H
+- :class:`IdentityTranspiler`: return the input circuit unchanged
+- :class:`RotationConversionTranspiler`: convert between RX, RY, and RZ
+- :class:`GateSetConversionTranspiler`: convert a circuit to a given gate set
+- :class:`CliffordTSetTranspiler`: transpile to Clifford gates, T, and Tdag
 """
 
 

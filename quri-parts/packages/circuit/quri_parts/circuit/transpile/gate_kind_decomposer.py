@@ -21,6 +21,39 @@ Contents:
 - :class:`CZ2CNOTHTranspiler`: CZ to CNOT + H
 - :class:`CZ2RXRYCNOTTranspiler`: CZ to RX + RY + CNOT
 - :class:`H2RZSqrtXTranspiler`: H to RZ + SqrtX
+- :class:`H2RXRYTranspiler`: H to RX + RY
+- :class:`Identity2RZTranspiler`: Identity to RZ
+- :class:`RX2RZSqrtXTranspiler`: RX to RZ + SqrtX
+- :class:`RY2RZSqrtXTranspiler`: RY to RZ + SqrtX
+- :class:`S2RZTranspiler`: S to RZ
+- :class:`Sdag2RZTranspiler`: Sdag to RZ
+- :class:`SqrtX2RXTranspiler`: SqrtX to RX
+- :class:`SqrtX2RZHTranspiler`: SqrtX to RZ + H
+- :class:`SqrtXdag2RXTranspiler`: SqrtXdag to RX
+- :class:`SqrtXdag2RZSqrtXTranspiler`: SqrtXdag to RZ + SqrtX
+- :class:`SqrtY2RYTranspiler`: SqrtY to RY
+- :class:`SqrtY2RZSqrtXTranspiler`: SqrtY to RZ + SqrtX
+- :class:`SqrtYdag2RYTranspiler`: SqrtYdag to RY
+- :class:`SqrtYdag2RZSqrtXTranspiler`: SqrtYdag to RZ + SqrtX
+- :class:`SWAP2CNOTTranspiler`: SWAP to CNOT
+- :class:`SWAPInsertionTranspiler`: insert SWAP gates for linear qubit connectivity
+- :class:`T2RZTranspiler`: T to RZ
+- :class:`Tdag2RZTranspiler`: Tdag to RZ
+- :class:`Tdag2STTranspiler`: Tdag to S + T
+- :class:`TOFFOLI2HTTdagCNOTTranspiler`: TOFFOLI to H + T + Tdag + CNOT
+- :class:`TOFFOLI2CNOTTTranspiler`: TOFFOLI to H + T + Tdag + CNOT
+- :class:`U1ToRZTranspiler`: U1 to RZ
+- :class:`U2ToRZSqrtXTranspiler`: U2 to RZ + SqrtX
+- :class:`U2ToRXRZTranspiler`: U2 to RX + RZ
+- :class:`U3ToRZSqrtXTranspiler`: U3 to RZ + SqrtX
+- :class:`U3ToRXRZTranspiler`: U3 to RX + RZ
+- :class:`X2HZTranspiler`: X to H + Z
+- :class:`X2RXTranspiler`: X to RX
+- :class:`X2SqrtXTranspiler`: X to SqrtX
+- :class:`Y2RZXTranspiler`: Y to RZ + X
+- :class:`Y2RYTranspiler`: Y to RY
+- :class:`Z2RZTranspiler`: Z to RZ
+- :class:`Z2HXTranspiler`: Z to H + X
 """
 
 
