@@ -20,8 +20,8 @@ Contents:
 - :data:`RZSetTranspiler`: transpile to X, SqrtX, CNOT, and RZ
 - :data:`RotationSetTranspiler`: transpile to RX, RY, RZ, and CNOT
 - :class:`CliffordRZSetTranspiler`: transpile to Clifford gates, RZ, CZ, and CNOT
-- :data:`STARSetTranspiler`: transpile to the STAR architecture gate set (H, RZ, and
-  CNOT)
+- :data:`STARSetTranspiler`: transpile to the STAR architecture gate set (H, S, RZ,
+  and CNOT)
 """
 
 
@@ -214,8 +214,8 @@ class CliffordRZSetTranspiler(SequentialTranspiler):
         )
 
 
-#: CircuitTranspiler to transpile a QuntumCircuit into another
-#: QuantumCircuit containing only basic gates for STAR architecture (H, RZ, and CNOT).
+#: CircuitTranspiler to transpile a QuntumCircuit into another QuantumCircuit
+#: containing only basic gates for STAR architecture (H, S, RZ, and CNOT).
 #: (UnitaryMatrix gate for 3 or more qubits are not decomposed.)
 STARSetTranspiler: Callable[[], CircuitTranspiler] = lambda: SequentialTranspiler(
     [

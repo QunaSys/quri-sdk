@@ -18,7 +18,7 @@ to parametric quantum circuits.
 Contents:
 
 - :class:`ParameterShiftsAndCoef`: shift vector paired with its coefficient
-- :class:`ShiftedParameters`: collection of shifts for one parameter
+- :class:`ShiftedParameters`: parameter shifts and coefficients from the shift rule
 """
 
 

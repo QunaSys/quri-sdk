@@ -18,7 +18,7 @@ noise instructions for use in noisy circuit simulation.
 Contents:
 
 - :class:`NoiseModel`: collection of noise instructions applied to a circuit
-- :class:`CircuitNoiseInstance`: a noise instruction acting at the circuit level
+- :class:`CircuitNoiseInstance`: per-circuit state that resolves noises for each gate
 """
 
 from quri_parts.rust.circuit.noise import CircuitNoiseInstance, NoiseModel
