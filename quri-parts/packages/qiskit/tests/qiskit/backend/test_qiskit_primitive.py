@@ -247,6 +247,40 @@ class TestQiskitPrimitive:
         assert isinstance(job, QiskitRuntimeSamplingJob)
         assert job.result().counts == {1: 10.0}
 
+    @patch("quri_parts.qiskit.backend.primitive.Sampler")
+    @patch("quri_parts.qiskit.backend.primitive.Session")
+    @patch("qiskit.transpile", fake_qiskit_transpile)
+    def test_sampler_run_receives_only_shots(
+        self,
+        session_cls: MagicMock,
+        sampler_cls: MagicMock,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        # SamplerV2.run() accepts no keyword arguments other than ``shots``.
+        sampler_cls.return_value.run.side_effect = fake_run
+        backend = mock_get_backend().backend()
+
+        with pytest.warns(DeprecationWarning, match="run_kwargs"):
+            sampler = QiskitRuntimeSamplingBackend(
+                backend=backend, run_kwargs={"memory": True}
+            )
+        sampler.sample(QuantumCircuit(2), 10)
+
+        run = sampler_cls.return_value.run
+        run.assert_called_once()
+        assert run.call_args.kwargs == {"shots": 10}
+        # Submitting a job must not write to stdout.
+        assert capsys.readouterr().out == ""
+
+    @patch("qiskit.transpile", fake_qiskit_transpile)
+    def test_empty_run_kwargs_does_not_warn(self) -> None:
+        backend = mock_get_backend().backend()
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            QiskitRuntimeSamplingBackend(backend=backend)
+            QiskitRuntimeSamplingBackend(backend=backend, run_kwargs={})
+
     @pytest.mark.api
     def test_sampler_live_simple(self) -> None:
         service = QiskitRuntimeService()
