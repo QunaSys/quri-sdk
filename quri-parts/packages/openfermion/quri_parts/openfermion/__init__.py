@@ -8,6 +8,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+OpenFermion integration (:mod:`quri_parts.openfermion`)
+=======================================================
+
+OpenFermion integration for QURI Parts chemistry workflows.
+
+Re-exports key ansatze, Hamiltonian construction helpers, and
+fermion-to-qubit mapping factories backed by OpenFermion.
+"""
+
 from .ansatz import KUpCCGSD, TrotterUCCSD
 from .mol import get_qubit_mapped_hamiltonian
 from .transforms import bravyi_kitaev, jordan_wigner, symmetry_conserving_bravyi_kitaev

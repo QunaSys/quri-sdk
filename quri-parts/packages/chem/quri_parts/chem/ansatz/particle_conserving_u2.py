@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Particle-conserving U2 (:mod:`quri_parts.chem.ansatz.particle_conserving_u2`)
+=============================================================================
+
+Particle-conserving U2 ansatz.
+
+Provides a parametric quantum circuit that conserves particle number
+and spin under the Jordan-Wigner mapping, using per-qubit RZ rotations
+and controlled RX exchange gates.
+
+Reference: P. Kl. Barkoutsos et al., Phys. Rev. A 98, 022322 (2018),
+`arXiv:1805.04340 <https://arxiv.org/abs/1805.04340>`_.
+
+Contents:
+
+- :class:`ParticleConservingU2`: the U2 parametric circuit
+"""
+
 from typing import Sequence
 
 from quri_parts.circuit import (
