@@ -2,6 +2,7 @@ from typing import Callable, Sequence, Union
 
 import numpy as np
 import numpy.typing as npt
+import pytest
 from scipy.stats import unitary_group
 from typing_extensions import TypeAlias
 
@@ -26,6 +27,7 @@ from quri_parts.circuit import (
     T,
     Tdag,
     UnitaryMatrix,
+    gates,
     inverse_circuit,
     inverse_gate,
 )
@@ -191,3 +193,38 @@ def test_inverse_circuit() -> None:
         inv_target_indices = target_indices[::-1]
         rc = _multi_idx_unitary_circuit(inv_target_indices, unitary_daggers_list)
         _assert_inverse_circuits(lc, rc)
+
+
+_multi_controlled_gates: list[QuantumGate] = [
+    gates.MCX(2, [0, 1]),
+    gates.MCY(2, [0, 1]),
+    gates.MCZ(2, [0, 1]),
+    gates.MCH(2, [0, 1]),
+    gates.MCS(2, [0, 1]),
+    gates.MCSdag(2, [0, 1]),
+    gates.MCT(2, [0, 1]),
+    gates.MCTdag(2, [0, 1]),
+    gates.MCSqrtX(2, [0, 1]),
+    gates.MCSqrtXdag(2, [0, 1]),
+    gates.MCSqrtY(2, [0, 1]),
+    gates.MCSqrtYdag(2, [0, 1]),
+    gates.MCRX(2, 0.3, [0, 1]),
+    gates.MCRY(2, 0.3, [0, 1]),
+    gates.MCRZ(2, 0.3, [0, 1]),
+    gates.MCU1(2, 0.3, [0, 1]),
+]
+
+
+@pytest.mark.parametrize("gate", _multi_controlled_gates, ids=lambda gate: gate.name)
+def test_inverse_multi_controlled_gate(gate: QuantumGate) -> None:
+    qulacs = pytest.importorskip("qulacs")
+    qulacs_circuit = pytest.importorskip("quri_parts.qulacs.circuit")
+
+    circuit = qulacs_circuit.convert_circuit(
+        QuantumCircuit(3, gates=[gate, inverse_gate(gate)])
+    )
+    for i in range(8):
+        state = qulacs.QuantumState(3)
+        state.set_computational_basis(i)
+        circuit.update_quantum_state(state)
+        assert np.allclose(state.get_vector(), np.eye(8)[i])
