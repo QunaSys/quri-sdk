@@ -53,7 +53,6 @@ from quri_parts.qsub.resolve import (
 from quri_parts.qsub.sub import Sub, SubBuilder
 
 from . import NS
-from .conditional import Cbz, Label
 from .rotation import RX, RY, RZ, Phase
 from .single_clifford import S, Sdag, SqrtX, SqrtXdag, SqrtY, SqrtYdag
 from .t import T, Tdag
@@ -121,15 +120,13 @@ def get_inverted_sub(target_sub: Sub) -> Sub:
             io = o
         elif o.unitary:
             io = Inverse(o)
-        elif o in (Cbz, Label):
-            # Reversing a conditional block puts Label before its Cbz and both
-            # before the M that sets the condition, so the result is invalid.
+        else:
+            # A non-unitary op (M, Cbz, Label) has no inverse, and reversing it
+            # in place puts a branch before the M that sets its condition.
             raise ValueError(
-                f"Cannot invert a Sub holding the branch op {o}; register an"
+                f"Cannot invert a Sub holding the non-unitary op {o}; register an"
                 " explicit inverse resolver for the target op instead."
             )
-        else:
-            io = o
         builder.add_op(io, qubits, regs)
     phase = target_sub.phase
     builder.add_phase(-phase)
