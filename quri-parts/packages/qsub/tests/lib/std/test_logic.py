@@ -80,7 +80,6 @@ def _clifford_t_uncompute_and(
 
 
 def test_scoped_and_clifford_t() -> None:
-    """Measured AND must reset its ancilla."""
     builder = SubBuilder(arg_qubits_count=3)
     q0, q1, q2 = builder.qubits
     with scoped_and_clifford_t(builder, q0, q1) as a:
