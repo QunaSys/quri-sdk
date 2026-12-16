@@ -121,7 +121,12 @@ def get_inverted_sub(target_sub: Sub) -> Sub:
         elif o.unitary:
             io = Inverse(o)
         else:
-            io = o
+            # A non-unitary op (M, Cbz, Label) has no inverse, and reversing it
+            # in place puts a branch before the M that sets its condition.
+            raise ValueError(
+                f"Cannot invert a Sub holding the non-unitary op {o}; register an"
+                " explicit inverse resolver for the target op instead."
+            )
         builder.add_op(io, qubits, regs)
     phase = target_sub.phase
     builder.add_phase(-phase)

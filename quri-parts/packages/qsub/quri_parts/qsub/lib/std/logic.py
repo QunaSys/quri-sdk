@@ -32,7 +32,7 @@ from .cnot import CNOT
 from .conditional import conditional
 from .cz import CZ
 from .measure import M
-from .single_clifford import H, Sdag
+from .single_clifford import H, Sdag, X
 from .t import T, Tdag
 from .toffoli import Toffoli
 
@@ -70,6 +70,8 @@ def scoped_and_clifford_t(
     builder.add_op(M, (a,), (r,))
     with conditional(builder, r):
         builder.add_op(CZ, (i0, i1))
+        # M leaves a in |r>; reset it so the released aux qubit is |0> again.
+        builder.add_op(X, (a,))
 
 
 @contextmanager
@@ -84,3 +86,5 @@ def scoped_and_single_toffoli(
     builder.add_op(M, (a,), (r,))
     with conditional(builder, r):
         builder.add_op(CZ, (i0, i1))
+        # M leaves a in |r>; reset it so the released aux qubit is |0> again.
+        builder.add_op(X, (a,))
