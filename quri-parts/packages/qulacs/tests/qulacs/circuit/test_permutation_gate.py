@@ -18,11 +18,22 @@ from quri_parts.circuit import (
     PermutationTable,
     QuantumCircuit,
     QuantumGate,
+    UnboundParametricQuantumCircuit,
     inverse_circuit,
 )
 from quri_parts.circuit.noise import NoiseModel
-from quri_parts.core.state import quantum_state
+from quri_parts.core.operator import Operator, pauli_label
+from quri_parts.core.state import ParametricCircuitQuantumState, quantum_state
 from quri_parts.qulacs.circuit.noise import convert_circuit_with_noise_model
+from quri_parts.qulacs.estimator import (
+    create_qulacs_density_matrix_concurrent_estimator,
+    create_qulacs_density_matrix_concurrent_parametric_estimator,
+    create_qulacs_density_matrix_estimator,
+)
+from quri_parts.qulacs.sampler import (
+    create_qulacs_density_matrix_sampler,
+    create_qulacs_noisesimulator_sampler,
+)
 from quri_parts.qulacs.simulator import evaluate_state_to_vector
 
 N = 5
@@ -99,3 +110,32 @@ def test_rust_converter() -> None:
     circuit.add_gate(Permutation((0, 2), t, (1,), (0,)))
     qc = convert_circuit_with_noise_model(circuit, NoiseModel())
     assert qc.get_gate_count() == 1
+
+
+def test_density_matrix_not_supported() -> None:
+    gate = Permutation((0,), PermutationTable([1, 0]))
+    circuit = QuantumCircuit(1)
+    circuit.add_gate(gate)
+    state = quantum_state(1, circuit=circuit)
+    parametric = UnboundParametricQuantumCircuit(1)
+    parametric.add_gate(gate)
+    param_state = ParametricCircuitQuantumState(1, parametric)
+    op = Operator({pauli_label("Z0"): 1.0})
+    model = NoiseModel()
+    msg = "not supported in Qulacs density matrix"
+    with pytest.raises(ValueError, match=msg):
+        create_qulacs_density_matrix_sampler(model)(circuit, 10)
+    with pytest.raises(ValueError, match=msg):
+        create_qulacs_density_matrix_estimator(model)(op, state)
+    with pytest.raises(ValueError, match=msg):
+        create_qulacs_density_matrix_concurrent_estimator(model)([op, op], [state])
+    with pytest.raises(ValueError, match=msg):
+        create_qulacs_density_matrix_concurrent_parametric_estimator(model)(
+            op, param_state, [[]]
+        )
+
+
+def test_noise_simulator() -> None:
+    circuit = QuantumCircuit(1)
+    circuit.add_gate(Permutation((0,), PermutationTable([1, 0])))
+    assert create_qulacs_noisesimulator_sampler(NoiseModel())(circuit, 10) == {1: 10}

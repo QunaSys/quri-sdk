@@ -169,9 +169,8 @@ def _dense_matrix_gate_qulacs(
 
 
 def _permutation_gate_qulacs(gate: QuantumGate) -> qulacs.QuantumGateBase:
-    # ponytail: Qulacs sparse gates take no controls, so the controls are part of
-    # the matrix: 2**(k + c) columns. Fine for tests and small tables; simulators
-    # that apply permutations natively should not go through this.
+    # Qulacs sparse gates take no controls, so the controls are part of the matrix:
+    # 2**(k + c) columns. This suits small gates only.
     import numpy as np
     from scipy.sparse import csc_matrix
 
