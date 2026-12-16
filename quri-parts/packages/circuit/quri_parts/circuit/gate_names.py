@@ -8,6 +8,42 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Gate name constants and type guards (:mod:`quri_parts.circuit.gate_names`)
+==========================================================================
+
+Canonical string-literal gate names, grouped type aliases, and
+:func:`~typing.TypeGuard` predicates used throughout the circuit layer
+for gate identification and dispatch.
+
+Contents:
+
+- :data:`GATE_NAMES`: set of all gate name strings
+- :func:`is_gate_name`: type-guard for any valid gate name
+- :data:`SINGLE_QUBIT_GATE_NAMES`: set of 1-qubit gate name strings
+- :func:`is_single_qubit_gate_name`: type-guard for 1-qubit gate names
+- :data:`TWO_QUBIT_GATE_NAMES`: set of 2-qubit gate name strings
+- :func:`is_two_qubit_gate_name`: type-guard for 2-qubit gate names
+- :data:`THREE_QUBIT_GATE_NAMES`: set of 3-qubit gate name strings
+- :func:`is_three_qubit_gate_name`: type-guard for 3-qubit gate names
+- :data:`MULTI_QUBIT_GATE_NAMES`: set of multi-qubit gate name strings
+- :func:`is_multi_qubit_gate_name`: type-guard for multi-qubit gate names
+- :data:`MC_GATE_NAMES`: set of multi-controlled gate name strings
+- :func:`is_mc_gate_name`: type-guard for multi-controlled gate names
+- :func:`is_non_parametric_gate_name`: type-guard for non-parametric gate names
+- :data:`UNITARY_MATRIX_GATE_NAMES`: set of unitary matrix gate name strings
+- :func:`is_unitary_matrix_gate_name`: type-guard for unitary matrix gate names
+- :data:`PARAMETRIC_GATE_NAMES`: set of parametric gate name strings
+- :func:`is_parametric_gate_name`: type-guard for parametric gate names
+- :data:`MEASUREMENT_GATE_NAMES`: set of measurement gate name strings
+- :data:`PAULI_NAMES`: set of Pauli gate name strings
+- :func:`is_pauli_name`: type-guard for Pauli gate names
+- :data:`CLIFFORD_GATE_NAMES`: set of Clifford gate name strings
+
+The module also defines one string constant per gate name (for example
+:data:`X` and :data:`CNOT`) and a ``*Type`` literal alias for each group.
+"""
+
 from typing import Literal, Union
 
 from typing_extensions import TypeAlias, TypeGuard

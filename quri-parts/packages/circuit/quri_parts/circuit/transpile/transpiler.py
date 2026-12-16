@@ -8,6 +8,28 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Transpiler (:mod:`quri_parts.circuit.transpile.transpiler`)
+===========================================================
+
+Base protocols and combinators for composing circuit
+transpilation passes.
+
+Contents:
+
+- :data:`CircuitTranspiler`: callable type mapping a circuit to a circuit
+- :class:`CircuitTranspilerProtocol`: callable protocol for transpilers
+- :class:`SequentialTranspiler`: chain transpilers in sequence
+- :class:`GateDecomposer`: per-gate decomposition base class
+- :class:`GateKindDecomposer`: gate-kind-based decomposition base class
+- :class:`ParallelDecomposer`: apply several gate-kind decomposers in one pass
+- :data:`ParametricCircuitTranspiler`: callable type for parametric circuits
+- :class:`ParametricCircuitTranspilerProtocol`: protocol for parametric transpilers
+- :class:`ParametricTranspiler`: apply a transpiler to a parametric circuit
+- :class:`ParametricSequentialTranspiler`: chain parametric transpilers in sequence
+"""
+
+
 from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
 from typing import Callable, Protocol

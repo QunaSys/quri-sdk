@@ -8,6 +8,37 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Noise instructions (:mod:`quri_parts.circuit.noise.noise_instruction`)
+======================================================================
+
+Factory functions constructing common single- and multi-qubit
+noise instructions.
+
+Contents:
+
+- :func:`BitFlipNoise`: single-qubit bit flip noise
+- :func:`PhaseFlipNoise`: single-qubit phase flip noise
+- :func:`BitPhaseFlipNoise`: single-qubit bit and phase flip noise
+- :func:`DepolarizingNoise`: single-qubit depolarizing noise
+- :func:`ResetNoise`: single-qubit reset noise
+- :func:`PhaseDampingNoise`: single-qubit phase damping noise
+- :func:`AmplitudeDampingNoise`: single-qubit amplitude damping noise
+- :func:`PhaseAmplitudeDampingNoise`: single-qubit phase and amplitude damping noise
+- :func:`ThermalRelaxationNoise`: single-qubit thermal relaxation noise
+- :func:`PauliNoise`: multi-qubit Pauli noise
+- :func:`GeneralDepolarizingNoise`: multi-qubit general depolarizing noise
+- :func:`ProbabilisticNoise`: multi-qubit probabilistic noise
+- :func:`KrausNoise`: multi-qubit Kraus noise
+- :class:`GateNoiseInstruction`: noise applied to individual gates
+- :class:`GateIntervalNoise`: noise applied to a qubit after every n gates on it
+- :class:`DepthIntervalNoise`: noise applied to qubits every n layers of depth
+- :class:`MeasurementNoise`: noise applied at the end of the circuit
+- :data:`NoiseInstruction`: any noise instruction accepted by a noise model
+- :data:`CircuitNoiseInstruction`: noise instructions acting at the circuit level
+"""
+
+
 import itertools as it
 
 # from abc import ABC, abstractmethod
