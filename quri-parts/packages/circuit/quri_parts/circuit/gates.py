@@ -219,7 +219,11 @@ def Permutation(
         name=gate_names.Permutation,
         target_indices=target_indices,
         control_indices=control_indices,
-        control_values=list(control_values or ()),
+        control_values=(
+            [1] * len(control_indices)
+            if control_values is None
+            else list(control_values)
+        ),
         permutation=permutation,
     )
 

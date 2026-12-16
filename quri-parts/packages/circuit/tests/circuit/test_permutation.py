@@ -18,6 +18,7 @@ import pytest
 
 from quri_parts.circuit import (
     CNOT,
+    TOFFOLI,
     Permutation,
     PermutationTable,
     QuantumCircuit,
@@ -27,6 +28,7 @@ from quri_parts.circuit import (
     inverse_circuit,
     inverse_gate,
 )
+from quri_parts.circuit.gates import MCX
 from quri_parts.circuit.transpile import (
     CircuitTranspiler,
     CNOTHCNOTFusingTranspiler,
@@ -129,9 +131,48 @@ class TestPermutationGate:
         g = Permutation((1,), random_table(1), control_indices=(0, 2))
         assert g.control_values == (1, 1)
 
+    def test_control_values_array(self) -> None:
+        t = random_table(1)
+        g = Permutation((1,), t, (0,), np.array([0]))  # type: ignore[arg-type]
+        assert g.control_values == (0,)
+        g = Permutation((1,), t, (0, 2), np.array([0, 1]))  # type: ignore[arg-type]
+        assert g.control_values == (0, 1)
+
+    def test_control_values_must_match_controls(self) -> None:
+        t = random_table(1)
+        with pytest.raises(ValueError, match="one 0 or 1 per control"):
+            Permutation((1,), t, (0,), ())
+        with pytest.raises(ValueError, match="one 0 or 1 per control"):
+            QuantumGate("Permutation", (1,), (0,), permutation=t)
+
+    def test_rejects_other_table_types(self) -> None:
+        class Duck:
+            qubit_count = 1
+
+        with pytest.raises(TypeError, match="PermutationTable"):
+            Permutation((0,), Duck())  # type: ignore[arg-type]
+
     def test_other_gates_have_no_permutation(self) -> None:
         assert X(0).permutation is None
         assert X(0).control_values == ()
+
+    @pytest.mark.parametrize("gate", [CNOT(0, 1), TOFFOLI(0, 1, 2), MCX(0, (1, 2, 3))])
+    def test_other_gates_report_controls_on_one(self, gate: QuantumGate) -> None:
+        assert gate.control_values == (1,) * len(gate.control_indices)
+        rebuilt = QuantumGate(
+            gate.name,
+            gate.target_indices,
+            gate.control_indices,
+            control_values=gate.control_values,
+        )
+        assert rebuilt == gate and hash(rebuilt) == hash(gate)
+        with pytest.raises(ValueError, match="only control_values of 1"):
+            QuantumGate(
+                gate.name,
+                gate.target_indices,
+                gate.control_indices,
+                control_values=[0] * len(gate.control_indices),
+            )
 
     def test_name_guards(self) -> None:
         t = random_table(1)

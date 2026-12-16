@@ -44,6 +44,15 @@ pub enum QuantumGate<P = f64> {
 pub struct PermutationTableRef(pub Py<PyAny>);
 
 impl PermutationTableRef {
+    fn is_permutation_table(&self) -> PyResult<bool> {
+        Python::attach(|py| {
+            let class = py
+                .import("quri_parts.circuit.permutation")?
+                .getattr("PermutationTable")?;
+            self.0.bind(py).is_instance(&class)
+        })
+    }
+
     pub fn qubit_count(&self) -> PyResult<usize> {
         Python::attach(|py| self.0.bind(py).getattr("qubit_count")?.extract())
     }
@@ -316,14 +325,14 @@ pub struct GenericGateProperty {
     pub params: Vec<f64>,
     pub pauli_ids: Vec<u8>,
     pub unitary_matrix: Option<Vec<Vec<Complex64>>>,
-    /// Only for the `Permutation` gate.
+    /// Only for the `Permutation` gate. Empty for other gates, whose controls are all on 1.
     pub control_values: Vec<u8>,
     /// Only for the `Permutation` gate.
     pub permutation: Option<PermutationTableRef>,
 }
 
 impl GenericGateProperty {
-    pub fn into_gate(self) -> PyResult<QuantumGate<Option<f64>>> {
+    pub fn into_gate(mut self) -> PyResult<QuantumGate<Option<f64>>> {
         let is_nonpara_named_1q_gate = || {
             self.target_indices.len() == 1
                 && self.control_indices.is_empty()
@@ -343,12 +352,15 @@ impl GenericGateProperty {
         };
 
         if self.name != "Permutation" {
-            if self.permutation.is_some() || !self.control_values.is_empty() {
+            let all_on = self.control_values.len() == self.control_indices.len()
+                && self.control_values.iter().all(|&v| v == 1);
+            if self.permutation.is_some() || !(self.control_values.is_empty() || all_on) {
                 return Err(pyo3::exceptions::PyValueError::new_err(format!(
-                    "{} gate takes no permutation or control_values",
+                    "{} gate takes no permutation and only control_values of 1",
                     &self.name
                 )));
             }
+            self.control_values.clear();
         } else {
             return self.into_permutation_gate();
         }
@@ -547,6 +559,11 @@ impl GenericGateProperty {
         {
             return err("Permutation gate takes only target and control qubits");
         }
+        if !table.is_permutation_table()? {
+            return Err(pyo3::exceptions::PyTypeError::new_err(
+                "permutation must be a PermutationTable",
+            ));
+        }
         if table.qubit_count()? != self.target_indices.len() {
             return err("Permutation table size does not match the target qubit count");
         }
@@ -556,20 +573,15 @@ impl GenericGateProperty {
         if qubits.windows(2).any(|w| w[0] == w[1]) {
             return err("Permutation gate target and control qubits must be distinct");
         }
-        let control_values = if self.control_values.is_empty() {
-            vec![1; self.control_indices.len()]
-        } else {
-            self.control_values
-        };
-        if control_values.len() != self.control_indices.len()
-            || control_values.iter().any(|&v| v > 1)
+        if self.control_values.len() != self.control_indices.len()
+            || self.control_values.iter().any(|&v| v > 1)
         {
             return err("control_values must hold one 0 or 1 per control qubit");
         }
         Ok(QuantumGate::Permutation(Box::new(PermutationGate {
             target_indices: self.target_indices,
             control_indices: self.control_indices,
-            control_values,
+            control_values: self.control_values,
             table,
         })))
     }
@@ -985,7 +997,14 @@ mod wrapper {
         fn get_control_values<'py>(slf: &Bound<'py, Self>) -> PyResult<Bound<'py, PyTuple>> {
             let v: Vec<u32> = match &slf.get().0 {
                 QuantumGate::Permutation(g) => g.control_values.iter().map(|&b| b as u32).collect(),
-                _ => vec![],
+                g => vec![
+                    1;
+                    g.clone()
+                        .map_param(Some)
+                        .into_property()
+                        .control_indices
+                        .len()
+                ],
             };
             PyTuple::new(slf.py(), v)
         }
