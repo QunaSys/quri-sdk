@@ -308,6 +308,32 @@ class TestSamplingEstimate:
         )
         assert isinstance(estimate.value, complex)
 
+    def test_sampling_estimate_zero_shot_group_keeps_counts_aligned(self) -> None:
+        # <Z0> = 1 on |0>. The X0 group gets no shots, so only the Z0 circuit
+        # is sampled; its counts must still be paired with the Z0 group.
+        op = Operator({pauli_label("X0"): 0.001, pauli_label("Z0"): 1.0})
+        state = ComputationalBasisState(1, bits=0)
+
+        def sampler(
+            shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        ) -> Iterable[MeasurementCounts]:
+            return [{0: s} for _, s in shot_circuit_pairs]
+
+        def allocator(
+            op: Operator, pauli_sets: Collection[CommutablePauliSet], total_shots: int
+        ) -> Collection[PauliSamplingSetting]:
+            return [
+                PauliSamplingSetting(
+                    pauli_set, 0 if pauli_label("X0") in pauli_set else total_shots
+                )
+                for pauli_set in pauli_sets
+            ]
+
+        estimate = sampling_estimate(
+            op, state, 100, sampler, bitwise_commuting_pauli_measurement, allocator
+        )
+        assert estimate.value == 1.0
+
 
 class TestSamplingEstimator:
     def test_sampling_estimator(self) -> None:
