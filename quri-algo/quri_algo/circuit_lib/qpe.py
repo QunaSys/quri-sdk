@@ -130,17 +130,17 @@ QPE = __qpe_result[0]
 QPESub = __qpe_result[1]
 
 
-class _QPEListUk(ParamUnitarySubDef[int, tuple[Op]]):
+class _QPEListUk(ParamUnitarySubDef[int, tuple[Op, ...]]):
     ns = NS
     name = "QPEListUk"
 
-    def qubit_count_fn(self, bits: int, ops: tuple[Op]) -> int:
+    def qubit_count_fn(self, bits: int, ops: tuple[Op, ...]) -> int:
         return bits + ops[0].qubit_count
 
-    def qregs_fn(self, bits: int, ops: tuple[Op]) -> Sequence[QRegSpec]:
+    def qregs_fn(self, bits: int, ops: tuple[Op, ...]) -> Sequence[QRegSpec]:
         return (QRegSpec("read_out", bits), QRegSpec("system", ops[0].qubit_count))
 
-    def sub(self, builder: SubBuilder, bits: int, ops: tuple[Op]) -> None:
+    def sub(self, builder: SubBuilder, bits: int, ops: tuple[Op, ...]) -> None:
         pqs = builder.qregs["read_out"].qubits
         sqs = builder.qregs["system"].qubits
 

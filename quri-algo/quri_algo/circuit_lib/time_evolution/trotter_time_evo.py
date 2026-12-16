@@ -57,7 +57,8 @@ class _TrotterTimeEvo(ParamUnitarySubDef[QubitHamiltonian, float, int, int]):
                 qubits, pauli_ids = p.index_and_pauli_id_list
                 op_q_list.append(
                     (
-                        PauliRotation(tuple(pauli_ids), c),
+                        # Operator coefficients are typed complex.
+                        PauliRotation(tuple(pauli_ids), c),  # type: ignore[arg-type]
                         tuple(builder.qubits[q] for q in qubits),
                     )
                 )

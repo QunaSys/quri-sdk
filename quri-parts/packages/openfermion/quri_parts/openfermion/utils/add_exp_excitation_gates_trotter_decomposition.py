@@ -24,7 +24,7 @@ Contents:
   operator for a single or double excitation
 """
 
-from typing import Sequence, TypeVar, Union, cast
+from typing import Sequence, TypeVar, Union
 
 from openfermion.ops import FermionOperator
 
@@ -83,7 +83,6 @@ def create_anti_hermitian_sd_excitation_operator(
             ((excitation_indices[0], 1), (excitation_indices[1], 0)), -1.0
         )
     elif len(excitation_indices) == 4:
-        excitation_indices = cast(DoubleExcitation, excitation_indices)
         op += FermionOperator(
             (
                 (excitation_indices[3], 1),
