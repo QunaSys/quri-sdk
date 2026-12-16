@@ -13,7 +13,7 @@ Conjugation (:mod:`quri_parts.core.operator.conjugation`)
 =========================================================
 
 Clifford-gate conjugation of Pauli operators, mapping
-P to U^dag P U for Clifford gates U.
+P to U P U^dag for Clifford gates U.
 
 Contents:
 
