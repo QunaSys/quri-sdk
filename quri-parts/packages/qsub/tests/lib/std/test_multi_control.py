@@ -102,6 +102,7 @@ def _clifford_t_uncompute_and(
         (M, (a,), (r,)),
         (Cbz, (), (r, l0)),
         (CZ, (q0, q1), ()),
+        (X, (a,), ()),
         (Label, (), (l0,)),
     )
 
