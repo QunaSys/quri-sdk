@@ -19,6 +19,8 @@ from quri_parts.circuit import (
     SWAP,
     ParametricQuantumCircuit,
     PauliRotation,
+    Permutation,
+    PermutationTable,
     QuantumCircuit,
     UnitaryMatrix,
     X,
@@ -185,3 +187,18 @@ def test_compact_repr_reflects_actual_class() -> None:
     finally:
         del sys.modules[module_name]
         sys.modules[module_name] = original
+
+
+def test_permutation_controls() -> None:
+    table = PermutationTable([1, 2, 3, 0])
+    gate = Permutation((1, 3), table, (0, 2, 4), (0, 1, 0))
+    rows = _generate_gate_aa(gate, gate_idx=0)
+    # Qubit q is drawn on row 4 * q + 2.
+    assert [rows[4 * q + 2] for q in range(5)] == [
+        "   ○   ",
+        "-|0  |-",
+        "--|●|--",
+        "-|   |-",
+        "   ○   ",
+    ]
+    assert rows[5] == " |Prm| "
