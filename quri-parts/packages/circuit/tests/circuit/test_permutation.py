@@ -9,7 +9,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import gc
 import pickle
+import weakref
 from typing import Any, Optional
 
 import numpy as np
@@ -84,6 +86,8 @@ class TestPermutationTable:
             ([0, -1, 2, 3], None),
             ([0.0, 1.0], None),
             ([0, 1], [1, 2]),
+            ([0, 1], [1, 1.00001]),
+            ([0, 1], [1, np.nan]),
             ([0, 1], [1]),
         ],
     )
@@ -99,6 +103,37 @@ class TestPermutationTable:
         assert np.shares_memory(inv.table, t.inverse)
         u = _dense(t)
         np.testing.assert_allclose(_dense(inv) @ u, np.eye(16), atol=1e-12)
+
+    def test_diagonal_is_normalized(self) -> None:
+        d = np.exp(1j * RNG.uniform(0, 2 * np.pi, 8))
+        exact = PermutationTable(np.arange(8), d)
+        assert exact.diagonal is not None
+        np.testing.assert_array_equal(exact.diagonal, d)
+        t = PermutationTable(np.arange(8), d.astype(np.complex64))
+        assert t.diagonal is not None
+        np.testing.assert_allclose(np.abs(t.diagonal), 1, rtol=0, atol=1e-15)
+        assert pickle.loads(pickle.dumps(t)) == t
+
+    def test_signed_zeros_are_equal(self) -> None:
+        inv = PermutationTable([1, 0], [1, -1]).inverted()
+        same = PermutationTable([1, 0], [-1, 1])
+        assert inv == same and hash(inv) == hash(same)
+
+    def test_inverted_makes_no_reference_cycle(self) -> None:
+        t = random_table(2)
+        inv = t.inverted()
+        ref = weakref.ref(t)
+        gc.disable()
+        try:
+            del t
+            assert ref() is None
+        finally:
+            gc.enable()
+        # The inverse still works alone.
+        assert inv.inverted().inverted() is inv
+        np.testing.assert_allclose(
+            _dense(inv.inverted()) @ _dense(inv), np.eye(4), atol=1e-12
+        )
 
     def test_eq_hash_pickle(self) -> None:
         t = random_table(3)

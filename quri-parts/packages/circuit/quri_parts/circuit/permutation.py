@@ -9,6 +9,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import weakref
 from typing import Any, Optional
 
 import numpy as np
@@ -26,7 +27,8 @@ class PermutationTable:
     Args:
         table: ``2**k`` integers, a permutation of ``0 .. 2**k - 1``.
         diagonal: ``2**k`` unit-modulus phases indexed by the output, or
-            ``None`` for no phase.
+            ``None`` for no phase. Entries whose modulus differs from 1 by up to
+            1e-6 are normalized.
 
     Raises:
         ValueError: If ``table`` is not a permutation of a power-of-2 length,
@@ -34,13 +36,22 @@ class PermutationTable:
             phases.
     """
 
-    __slots__ = ("_table", "_inverse", "_diagonal", "_hash", "_inverted")
+    __slots__ = (
+        "_table",
+        "_inverse",
+        "_diagonal",
+        "_hash",
+        "_inverted",
+        "_origin",
+        "__weakref__",
+    )
 
     _table: npt.NDArray[np.uint32]
     _inverse: npt.NDArray[np.uint32]
     _diagonal: Optional[npt.NDArray[np.complex128]]
     _hash: int
     _inverted: Optional["PermutationTable"]
+    _origin: Optional["weakref.ref[PermutationTable]"]
 
     def __init__(
         self, table: npt.ArrayLike, diagonal: Optional[npt.ArrayLike] = None
@@ -62,8 +73,13 @@ class PermutationTable:
         d = None
         if diagonal is not None:
             d = np.array(diagonal, dtype=np.complex128)
-            if d.shape != (size,) or not np.allclose(np.abs(d), 1):
+            modulus = np.abs(d)
+            if d.shape != (size,) or not np.all(np.abs(modulus - 1) <= 1e-6):
                 raise ValueError(f"diagonal must be {size} unit-modulus phases")
+            # Entries that are already unit phases up to rounding stay bit-identical,
+            # so a table rebuilt from its own arrays (pickle) compares equal.
+            off = np.abs(modulus - 1) > 4 * np.finfo(np.float64).eps
+            d[off] /= modulus[off]
         self._init(t, inverse, d)
 
     def _init(
@@ -72,6 +88,8 @@ class PermutationTable:
         inverse: npt.NDArray[np.uint32],
         diagonal: Optional[npt.NDArray[np.complex128]],
     ) -> None:
+        if diagonal is not None:
+            diagonal = diagonal + 0.0  # -0.0 to 0.0: the hash uses the bytes
         for a in (table, inverse, diagonal):
             if a is not None:
                 a.flags.writeable = False
@@ -82,6 +100,7 @@ class PermutationTable:
             (table.tobytes(), None if diagonal is None else diagonal.tobytes())
         )
         self._inverted = None
+        self._origin = None
 
     @property
     def qubit_count(self) -> int:
@@ -109,13 +128,19 @@ class PermutationTable:
         """The table of the inverse gate.
 
         It shares the permutation arrays with this table. The result is
-        cached, and ``t.inverted().inverted() is t``.
+        cached, and ``t.inverted().inverted() is t`` while ``t`` is
+        alive.
         """
+        origin = None if self._origin is None else self._origin()
+        if origin is not None:
+            return origin
         if self._inverted is None:
             inv = PermutationTable.__new__(PermutationTable)
             d = None if self._diagonal is None else self._diagonal[self._table].conj()
             inv._init(self._inverse, self._table, d)
-            inv._inverted = self
+            # Weak, so the pair is no reference cycle and large tables are freed
+            # as soon as they are unused.
+            inv._origin = weakref.ref(self)
             self._inverted = inv
         return self._inverted
 
