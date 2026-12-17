@@ -21,10 +21,9 @@ from quri_parts.circuit import (
     UnboundParametricQuantumCircuit,
     inverse_circuit,
 )
-from quri_parts.circuit.noise import NoiseModel
+from quri_parts.circuit.noise import BitFlipNoise, NoiseModel
 from quri_parts.core.operator import Operator, pauli_label
 from quri_parts.core.state import ParametricCircuitQuantumState, quantum_state
-from quri_parts.qulacs.circuit.noise import convert_circuit_with_noise_model
 from quri_parts.qulacs.estimator import (
     create_qulacs_density_matrix_concurrent_estimator,
     create_qulacs_density_matrix_concurrent_parametric_estimator,
@@ -76,7 +75,7 @@ def random_state() -> npt.NDArray[np.complex128]:
         ((0,), (), None, False),
         ((2, 0), (), None, True),
         ((1, 3, 4), (0,), (0,), True),
-        ((4, 1), (0, 2), (1, 0), True),
+        ((4, 1), (2, 0), (1, 0), True),
         ((3, 2), (4, 0), (0, 0), False),
     ],
 )
@@ -103,15 +102,6 @@ def test_matches_reference(
     np.testing.assert_allclose(got.vector, init, atol=1e-12)
 
 
-def test_rust_converter() -> None:
-    # The noise-model path converts gates in Rust.
-    t = PermutationTable(RNG.permutation(4))
-    circuit = QuantumCircuit(3)
-    circuit.add_gate(Permutation((0, 2), t, (1,), (0,)))
-    qc = convert_circuit_with_noise_model(circuit, NoiseModel())
-    assert qc.get_gate_count() == 1
-
-
 def test_density_matrix_not_supported() -> None:
     gate = Permutation((0,), PermutationTable([1, 0]))
     circuit = QuantumCircuit(1)
@@ -136,6 +126,8 @@ def test_density_matrix_not_supported() -> None:
 
 
 def test_noise_simulator() -> None:
-    circuit = QuantumCircuit(1)
-    circuit.add_gate(Permutation((0,), PermutationTable([1, 0])))
-    assert create_qulacs_noisesimulator_sampler(NoiseModel())(circuit, 10) == {1: 10}
+    # The noise-model path converts gates in Rust.
+    circuit = QuantumCircuit(3)
+    circuit.add_gate(Permutation((0, 2), PermutationTable([2, 0, 3, 1]), (1,), (0,)))
+    model = NoiseModel([BitFlipNoise(1.0, [0])])
+    assert create_qulacs_noisesimulator_sampler(model)(circuit, 10) == {5: 10}
