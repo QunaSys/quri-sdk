@@ -267,7 +267,7 @@ def _generate_gate_aa(
             gate_string = _create_lower_control_part(gate_string, c_idxs, t_idxs)
 
         # Mark controls between targets, and controls on 0 with an open circle.
-        if isinstance(gate, QuantumGate):
+        if c_idxs and isinstance(gate, QuantumGate):
             top = min(t_idxs + c_idxs)
             for q_idx, value in zip(gate.control_indices, gate.control_values):
                 row = (q_idx - top) * 4 + 2
