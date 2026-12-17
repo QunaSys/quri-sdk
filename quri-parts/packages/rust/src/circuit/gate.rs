@@ -564,6 +564,9 @@ impl GenericGateProperty {
                 "permutation must be a PermutationTable",
             ));
         }
+        if self.target_indices.is_empty() {
+            return err("Permutation gate needs at least one target qubit");
+        }
         if table.qubit_count()? != self.target_indices.len() {
             return err("Permutation table size does not match the target qubit count");
         }

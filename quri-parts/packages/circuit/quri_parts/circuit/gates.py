@@ -210,7 +210,8 @@ def Permutation(
     ``target_indices[j]``.
 
     Args:
-        target_indices: The target qubits, ``permutation.qubit_count`` of them.
+        target_indices: The target qubits, ``permutation.qubit_count`` of them, at
+            least one.
         permutation: The table. Gates made with the same object share it.
         control_indices: The control qubits.
         control_values: One 0 or 1 per control qubit. Defaults to all 1.

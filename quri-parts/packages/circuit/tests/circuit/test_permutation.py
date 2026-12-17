@@ -180,6 +180,11 @@ class TestPermutationGate:
         with pytest.raises(ValueError, match="one 0 or 1 per control"):
             QuantumGate("Permutation", (1,), (0,), permutation=t)
 
+    @pytest.mark.parametrize("controls", [(), (0,)])
+    def test_rejects_zero_targets(self, controls: tuple[int, ...]) -> None:
+        with pytest.raises(ValueError, match="at least one target"):
+            Permutation((), PermutationTable([0], [1j]), controls)
+
     def test_rejects_other_table_types(self) -> None:
         class Duck:
             qubit_count = 1
