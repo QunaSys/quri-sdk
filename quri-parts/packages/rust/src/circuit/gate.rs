@@ -342,19 +342,18 @@ impl GenericGateProperty {
                 && self.unitary_matrix.is_none()
         };
 
-        if self.name != "Permutation" {
-            let all_on = self.control_values.len() == self.control_indices.len()
-                && self.control_values.iter().all(|&v| v == 1);
-            if self.permutation.is_some() || !(self.control_values.is_empty() || all_on) {
-                return Err(pyo3::exceptions::PyValueError::new_err(format!(
-                    "{} gate takes no permutation and only control_values of 1",
-                    &self.name
-                )));
-            }
-            self.control_values.clear();
-        } else {
+        if self.name == "Permutation" {
             return self.into_permutation_gate();
         }
+        let all_on = self.control_values.len() == self.control_indices.len()
+            && self.control_values.iter().all(|&v| v == 1);
+        if self.permutation.is_some() || !(self.control_values.is_empty() || all_on) {
+            return Err(pyo3::exceptions::PyValueError::new_err(format!(
+                "{} gate takes no permutation and only control_values of 1",
+                &self.name
+            )));
+        }
+        self.control_values.clear();
 
         match self.name.as_str() {
             "Identity" if is_nonpara_named_1q_gate() => {
