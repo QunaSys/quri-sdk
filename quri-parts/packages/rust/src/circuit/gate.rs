@@ -193,11 +193,6 @@ impl QuantumGate<Option<f64>> {
             GenericGateProperty {
                 name: name.to_owned().into(),
                 target_indices: vec![q].into(),
-                control_indices: vec![].into(),
-                classical_indices: vec![].into(),
-                params: vec![].into(),
-                pauli_ids: vec![].into(),
-                unitary_matrix: None,
                 ..Default::default()
             }
         }
@@ -206,11 +201,7 @@ impl QuantumGate<Option<f64>> {
             GenericGateProperty {
                 name: name.to_owned().into(),
                 target_indices: vec![q].into(),
-                control_indices: vec![].into(),
-                classical_indices: vec![].into(),
                 params: vec![p].into(),
-                pauli_ids: vec![].into(),
-                unitary_matrix: None,
                 ..Default::default()
             }
         }
