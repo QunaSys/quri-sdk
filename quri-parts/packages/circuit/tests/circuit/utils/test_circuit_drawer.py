@@ -202,3 +202,10 @@ def test_permutation_controls() -> None:
         "   ○   ",
     ]
     assert rows[5] == " |Prm| "
+
+    # The wire continues on both sides of an open circle.
+    circuit = QuantumCircuit(5)
+    circuit.add_gate(gate)
+    lines = circuit_to_string(circuit).split("\n")
+    assert "-○-" in lines[2]
+    assert "-○-" in lines[18]
