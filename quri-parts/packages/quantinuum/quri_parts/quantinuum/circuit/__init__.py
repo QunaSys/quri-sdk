@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Quantinuum native gates (:mod:`quri_parts.quantinuum.circuit`)
+==============================================================
+
+Re-exports the Quantinuum hardware-native gate instances defined in
+:mod:`quri_parts.quantinuum.circuit.gates` for convenient top-level access.
+
+Contents:
+
+- :data:`U1q`: native single-qubit rotation gate constructor
+- :data:`ZZ`: native fixed-angle two-qubit ZZ gate constructor
+- :data:`RZZ`: native arbitrary-angle two-qubit ZZ gate constructor
+"""
+
 from .gates import RZZ, ZZ, U1q
 
 __all__ = [

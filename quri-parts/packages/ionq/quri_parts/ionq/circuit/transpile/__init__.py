@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+IonQ transpiler set (:mod:`quri_parts.ionq.circuit.transpile`)
+==============================================================
+
+Provides transpilers that convert a QURI Parts circuit into one using only
+IonQ's native GPi, GPi2, and MS gates, via an intermediate RX/RY/XX gate
+set.
+
+Contents:
+
+- :data:`IonQSetTranspiler`: combines rotation decomposition, CNOT-to-XX decomposition,
+  and native-gate conversion into one transpiler
+- :class:`IonQNativeTranspiler`: converts RX, RY, RZ, and XX gates into GPi, GPi2, and
+  MS native gates
+- :class:`CNOT2RXRYXXTranspiler`: decomposes CNOT gates into RX, RY, and XX gates
+"""
+
 from typing import Callable
 
 from quri_parts.circuit.transpile import (

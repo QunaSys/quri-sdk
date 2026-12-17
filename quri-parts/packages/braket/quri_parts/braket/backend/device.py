@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Braket device connectivity (:mod:`quri_parts.braket.backend.device`)
+====================================================================
+
+Extracts a qubit connectivity graph from a Braket device's paradigm
+properties, for reasoning about hardware topology.
+
+Contents:
+
+- :func:`device_connectivity_graph`: build a connectivity graph for a Braket device
+"""
+
 import networkx as nx
 from braket.aws import AwsDevice
 

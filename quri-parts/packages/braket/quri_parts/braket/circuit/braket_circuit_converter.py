@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Braket to QURI Parts conversion (:mod:`quri_parts.braket.circuit.braket_circuit_converter`)
+===========================================================================================
+
+Converts Braket ``braket.circuits.Circuit`` and ``braket.circuits.Instruction``
+objects back into QURI Parts circuits and gates, handling single-, two-,
+and three-qubit gates, unitary matrices, and the U1/U2/U3 phase-shift
+gate family.
+
+Contents:
+
+- :func:`gate_from_braket`: convert a single Braket `Instruction` to a
+  :class:`~quri_parts.circuit.QuantumGate`
+- :func:`circuit_from_braket`: convert a Braket `Circuit` to a QURI Parts
+  :class:`~quri_parts.circuit.QuantumCircuit`
+"""
+
 from typing import Callable, Mapping
 
 import numpy as np

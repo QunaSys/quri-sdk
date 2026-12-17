@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Circuit conversion for Qulacs (:mod:`quri_parts.qulacs.circuit`)
+================================================================
+
+Converts QURI Parts gates and circuits to Qulacs objects and vice versa.
+
+Contents:
+
+- :func:`convert_gate`: convert a single gate to a Qulacs gate
+- :func:`convert_circuit`: convert a non-parametric circuit to Qulacs
+- :func:`convert_parametric_circuit`: convert a parametric circuit to Qulacs
+- :func:`compile_circuit`: pre-compile a circuit for repeated Qulacs execution
+- :func:`circuit_from_qulacs`: convert a Qulacs circuit back to QURI Parts
+"""
+
 from collections.abc import Mapping, Sequence
 from typing import Callable, Union, cast
 

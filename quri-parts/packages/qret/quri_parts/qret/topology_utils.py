@@ -1,3 +1,18 @@
+"""
+QRET topology YAML generation (:mod:`quri_parts.qret.topology_utils`)
+=====================================================================
+
+Generates plane surface-code topology descriptions, sized to hold a requested qubit count
+plus slack and magic-state factories, and writes them out as YAML.
+
+Contents:
+
+- :class:`TopologySpec`: derives grid width/height and site counts from required qubits,
+  slack, and factory count
+- :func:`generate_plane_topology_yaml`: render a plane topology as a YAML string
+- :func:`write_generated_topology`: write a generated plane topology YAML to a file path
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

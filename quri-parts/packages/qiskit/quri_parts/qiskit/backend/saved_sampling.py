@@ -8,6 +8,27 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Saved-data sampling backend (:mod:`quri_parts.qiskit.backend.saved_sampling`)
+=============================================================================
+
+Sampling backend that replays previously recorded (circuit, n_shots) -> counts
+pairs instead of executing them on real hardware, letting an experiment be
+reproduced deterministically from saved data.
+
+Contents:
+
+- :class:`QiskitSavedDataSamplingBackend`: replay saved (circuit, n_shots) results
+  instead of executing them
+- :class:`QiskitSavedDataSamplingJob`: sampling job that returns a pre-recorded result
+- :class:`QiskitSavedDataSamplingResult`: sampling result built from raw saved qiskit
+  counts
+- :func:`decode_json_to_saved_data_sequence`: parse saved-data JSON into a sequence of
+  jobs
+- :func:`encode_saved_data_job_sequence_to_json`: serialize a sequence of saved-data
+  jobs to JSON
+"""
+
 import json
 from collections import defaultdict
 from typing import Any, Mapping, Optional, Sequence

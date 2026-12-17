@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Runtime job billing tracker (:mod:`quri_parts.qiskit.backend.tracker`)
+======================================================================
+
+Tracks billable execution time accumulated by Qiskit Runtime sampling jobs,
+separating still-running jobs from finished ones so a total-time-limit
+backend knows when to stop submitting new work.
+
+Contents:
+
+- :class:`Tracker`: accumulate billable run time across Qiskit Runtime sampling jobs
+"""
+
 from typing import TYPE_CHECKING, Sequence
 
 # from qiskit_ibm_runtime.runtime_job_v2 import JobStatus

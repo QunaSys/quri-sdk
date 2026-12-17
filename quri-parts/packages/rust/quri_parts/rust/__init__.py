@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Rust extension bootstrap (:mod:`quri_parts.rust`)
+=================================================
+
+Loads the compiled `quri_parts_rust` extension and registers its `circuit`
+and `qulacs` submodules under ``sys.modules`` so they are importable as
+`quri_parts.rust.circuit` and `quri_parts.rust.qulacs`.
+
+Contents:
+
+- :mod:`quri_parts.rust.circuit`: compiled circuit submodule (gates, parametric
+  circuits, noise, etc.)
+- :mod:`quri_parts.rust.qulacs`: compiled Qulacs-conversion submodule
+"""
+
 import sys
 from typing import Any
 
@@ -30,6 +45,8 @@ sys.modules["quri_parts.rust.circuit.noise"] = circuit.noise
 # qulacs
 sys.modules["quri_parts.rust.qulacs"] = qulacs
 
+# Make ParametricQuantumCircuit.__iadd__ return NotImplemented instead of
+# raising NotImplementedError, so `+=` falls back to __add__ / __radd__.
 _old__iadd__ = circuit.circuit_parametric.ParametricQuantumCircuit.__iadd__
 
 

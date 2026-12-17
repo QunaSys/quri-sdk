@@ -1,3 +1,21 @@
+"""
+QRET qsub-to-module conversion (:mod:`quri_parts.qret.convert_qsub`)
+====================================================================
+
+Lowers qsub machine subroutines into pyqret `Module` objects, mapping each supported qsub
+primitive to its pyqret intrinsic gate and threading ancilla qubits and auxiliary
+registers through nested subroutine calls.
+
+Contents:
+
+- :func:`create_module_from_qsub_op`: lower a qsub :class:`~Op` entry point into a
+  pyqret `Module`
+- :data:`QRETInstrSet`: qsub primitives the QRET IR can lower directly
+- :data:`QRETInstrBaseIds`: base ids of the instructions in :data:`QRETInstrSet`
+- :func:`generate_qubits`: merge a sequence of pyqret `Qubit` objects into one `Qubits`
+  unification
+"""
+
 from collections.abc import Iterable, Mapping, Sequence
 from typing import cast
 
