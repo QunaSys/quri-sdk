@@ -14,7 +14,12 @@ Molecular System (:mod:`quri_algo.problem.models.mol`)
 
 PySCF-backed molecular problem model providing the fermionic and qubit
 Hamiltonians and a Hartree-Fock reference state.
+
+Contents:
+
+- :class:`MolecularSystem`: Represents a molecular system using PySCF as a backend
 """
+
 
 from dataclasses import dataclass
 from functools import cached_property

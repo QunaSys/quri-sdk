@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Phase estimation interface (:mod:`quri_algo.algo.phase_estimation.interface`)
+=============================================================================
+
+Abstract base classes and result dataclasses for phase estimation
+algorithms.
+
+Contents:
+
+- :class:`PhaseEstimationBase`: generic base for phase estimation
+- :class:`PhaseEstimationResult`: single-phase result container
+- :class:`MultiplePhaseEstimationResult`: multi-phase result container
+"""
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Generic, Optional, Sequence

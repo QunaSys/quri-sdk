@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Hadamard test (:mod:`quri_algo.core.estimator.hadamard_test`)
+=============================================================
+
+Hadamard-test-based estimation of unitary expectation values
+<psi|U|psi> from ancilla qubit measurements.
+
+Contents:
+
+- :class:`HadamardTestMeasurementCount`: counts container for Hadamard test
+- :class:`HadamardTest`: estimate <U> via ancilla measurement
+- :func:`shift_state_circuit`: shift qubit indices by one
+- :func:`remap_state_for_hadamard_test`: remap state for ancilla qubit
+- :func:`get_hadamard_test_ancilla_qubit_counter`: extract ancilla counts
+- :func:`get_expectation_val_from_hadamard_counter`: compute <U> from ancilla counts
+"""
+
+
 from collections import defaultdict
 from functools import reduce
 from typing import Any, NamedTuple, Union, cast

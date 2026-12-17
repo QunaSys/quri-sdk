@@ -10,6 +10,20 @@
 
 # NOTE: This module has a deprecated counterpart at
 # quri_algo/qsub/time_evolution/trotter_time_evo.py which re-exports from here.
+
+"""
+Trotter time evolution (:mod:`quri_algo.circuit_lib.time_evolution.trotter_time_evo`)
+=====================================================================================
+
+First-order and higher-order Trotter-Suzuki decomposition of
+Hamiltonian time evolution into Pauli-rotation gates.
+
+Contents:
+
+- :data:`TrotterTimeEvo`: sub-routine factory for Trotterized time evolution
+- :data:`TrotterTimeEvoSub`: the underlying Sub definition
+"""
+
 from typing import Any, Sequence
 
 from quri_parts.core.operator import PAULI_IDENTITY, trotter_suzuki_decomposition

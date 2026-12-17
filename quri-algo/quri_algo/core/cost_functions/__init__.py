@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Cost functions (:mod:`quri_algo.core.cost_functions`)
+=====================================================
+
+Hilbert-Schmidt test cost function for variational quantum compilation.
+"""
+
+
 from .base_classes import _Estimate
 from .hilbert_schmidt_test import HilbertSchmidtTest
 

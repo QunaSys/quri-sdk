@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Phase estimation (:mod:`quri_algo.algo.phase_estimation`)
+=========================================================
+
+Namespace package for phase estimation algorithm implementations
+including QPE and statistical phase estimation (SPE) variants.
+"""
+
 # Licensed under the MIT License (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at

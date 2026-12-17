@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_algo.core.estimator.time_evolution.interface`)
+====================================================================
+
+Abstract interfaces for time-evolution expectation-value
+estimators.
+
+Contents:
+
+- :class:`TimeEvolutionExpectationValueEstimator`: estimator for :math:`\\langle
+  e^{-iHt} \\rangle`
+- :class:`TimeEvolutionHadamardTest`: Hadamard-test estimator for time evolution
+- :class:`TimeEvolutionPowerEstimator`: compose single-step estimator into multi-step
+"""
+
+
 from abc import abstractmethod
 from typing import Optional, Protocol, Union
 

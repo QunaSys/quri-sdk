@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Timer (:mod:`quri_algo.algo.utils.timer`)
+=========================================
+
+Timing decorator and protocol for measuring elapsed wall time.
+
+Contents:
+
+- :class:`HasElapsedTime`: protocol exposing elapsed_time attribute
+- :func:`timer`: decorator that records wall-clock time
+"""
+
+
 from functools import wraps
 from time import time
 from typing import Callable, ParamSpec, Protocol, TypeVar

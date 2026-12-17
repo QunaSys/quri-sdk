@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Adiabatic state preparation (:mod:`quri_algo.state.adiabatic_state_preparation`)
+================================================================================
+
+Adiabatic state-preparation protocols that evolve an initial
+state toward a target ground state via a time-dependent Hamiltonian.
+"""
+
+
 from .adiabatic_state_preparation import (
     AdiabaticTimeEvolutionStateFactory,
     get_linear_hamiltonian_mapping,

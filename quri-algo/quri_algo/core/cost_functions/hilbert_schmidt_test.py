@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Hilbert-Schmidt test (:mod:`quri_algo.core.cost_functions.hilbert_schmidt_test`)
+================================================================================
+
+Hilbert-Schmidt test cost function for measuring the overlap
+between a compiled circuit and its target unitary.
+
+Contents:
+
+- :class:`HilbertSchmidtTest`: HS-test cost function
+- :func:`create_default_hilbert_schmidt_test`: factory with default settings
+"""
+
+
 from typing import Optional
 
 from quri_parts.circuit import NonParametricQuantumCircuit
