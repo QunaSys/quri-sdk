@@ -622,7 +622,7 @@ fn hash_controls(data: &GenericGateProperty, hasher: &mut impl std::hash::Hasher
     controls.hash(hasher);
 }
 
-pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
+pub(crate) fn py_hash(gate: &QuantumGate) -> PyResult<u64> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
     let mut hasher = DefaultHasher::new();
@@ -636,7 +636,7 @@ pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
     }
     data.pauli_ids.hash(&mut hasher);
     if let Some(table) = &data.permutation {
-        table.py_hash().unwrap_or(0).hash(&mut hasher);
+        table.py_hash()?.hash(&mut hasher);
     }
     if let Some(matrix) = &data.unitary_matrix {
         for p in matrix.iter() {
@@ -646,10 +646,12 @@ pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
             }
         }
     }
-    hasher.finish()
+    Ok(hasher.finish())
 }
 
-pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbound>) -> u64 {
+pub(crate) fn py_hash_maybe_unbound(
+    gate: &QuantumGate<crate::circuit::MaybeUnbound>,
+) -> PyResult<u64> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
     let mut hasher = DefaultHasher::new();
@@ -669,7 +671,7 @@ pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbo
     }
     data.pauli_ids.hash(&mut hasher);
     if let Some(table) = &data.permutation {
-        table.py_hash().unwrap_or(0).hash(&mut hasher);
+        table.py_hash()?.hash(&mut hasher);
     }
     if let Some(matrix) = &data.unitary_matrix {
         for p in matrix.iter() {
@@ -679,7 +681,7 @@ pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbo
             }
         }
     }
-    hasher.finish()
+    Ok(hasher.finish())
 }
 
 #[test]
@@ -916,7 +918,7 @@ mod wrapper {
         }
 
         #[pyo3(name = "__hash__")]
-        pub(crate) fn py_hash(&self) -> u64 {
+        pub(crate) fn py_hash(&self) -> PyResult<u64> {
             super::py_hash(&self.0)
         }
 

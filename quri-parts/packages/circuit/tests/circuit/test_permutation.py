@@ -242,6 +242,18 @@ class TestPermutationGate:
         assert g != Permutation((0, 1), t, (2, 3), (1, 1))
         assert g != Permutation((0, 1), random_table(2), (2, 3), (1, 0))
 
+    def test_unhashable_table(self) -> None:
+        class Unhashable(PermutationTable):
+            __hash__ = None  # type: ignore[assignment]
+
+        g = Permutation((0,), Unhashable([1, 0]))
+        c = QuantumCircuit(1)
+        c.add_gate(g)
+        with pytest.raises(TypeError):
+            hash(g)
+        with pytest.raises(TypeError):
+            hash(c.freeze())
+
     def test_pickle_shares_table(self) -> None:
         t = random_table(2)
         gs = [Permutation((0, 1), t), Permutation((1, 2), t)]
