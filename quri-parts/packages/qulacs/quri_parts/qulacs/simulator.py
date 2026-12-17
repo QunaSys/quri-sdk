@@ -163,8 +163,8 @@ def _evaluate_qp_state_to_qulacs_state(
         _apply_circuit_to_qulacs_state(state.circuit, qulacs_state)
         return qulacs_state
 
-    density_matrix = _init_qulacs_density_matrix(state, backend)
     qs_circuit = convert_circuit_for_density_matrix(state.circuit, noise_model)
+    density_matrix = _init_qulacs_density_matrix(state, backend)
     qs_circuit.update_quantum_state(density_matrix)
     return density_matrix
 
