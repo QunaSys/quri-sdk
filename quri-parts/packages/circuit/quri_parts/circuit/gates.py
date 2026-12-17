@@ -176,25 +176,6 @@ Y = Y
 X = X
 
 
-class MCXFactory:
-    name: Literal["MCX"] = gate_names.MCX
-
-    def __call__(
-        self, target_index: int, control_indices: Sequence[int] = []
-    ) -> QuantumGate:
-        if len(control_indices) == 0:
-            return QuantumGate(name=self.name, target_indices=(target_index,))
-        else:
-            return QuantumGate(
-                name=self.name,
-                target_indices=(target_index,),
-                control_indices=list(control_indices),
-            )
-
-
-MCX = MCXFactory()
-
-
 def Permutation(
     target_indices: Sequence[int],
     permutation: PermutationTable,
@@ -227,6 +208,25 @@ def Permutation(
         ),
         permutation=permutation,
     )
+
+
+class MCXFactory:
+    name: Literal["MCX"] = gate_names.MCX
+
+    def __call__(
+        self, target_index: int, control_indices: Sequence[int] = []
+    ) -> QuantumGate:
+        if len(control_indices) == 0:
+            return QuantumGate(name=self.name, target_indices=(target_index,))
+        else:
+            return QuantumGate(
+                name=self.name,
+                target_indices=(target_index,),
+                control_indices=list(control_indices),
+            )
+
+
+MCX = MCXFactory()
 
 
 class MCYFactory:
