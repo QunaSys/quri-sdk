@@ -125,21 +125,19 @@ def get_job_mapper_and_circuit_transpiler(
         circuit_transpiler = SequentialTranspiler(
             [circuit_transpiler, mapper.circuit_transpiler]
         )
-        composite_job_qubit_mapper: Callable[
-            [SamplingJob], SamplingJob
-        ] = lambda job: QubitMappedSamplingJob(
-            job, mapper
+        composite_job_qubit_mapper: Callable[[SamplingJob], SamplingJob] = (
+            lambda job: QubitMappedSamplingJob(job, mapper)
         )  # noqa: E731
         return composite_job_qubit_mapper, circuit_transpiler
     else:
-        simple_job_qubit_mapper: Callable[
-            [SamplingJob], SamplingJob
-        ] = lambda job: job  # noqa: E731
+        simple_job_qubit_mapper: Callable[[SamplingJob], SamplingJob] = (
+            lambda job: job
+        )  # noqa: E731
         return simple_job_qubit_mapper, circuit_transpiler
 
 
 def convert_qiskit_sampling_count_to_qp_sampling_count(
-    qiskit_counts: Mapping[str, int]
+    qiskit_counts: Mapping[str, int],
 ) -> SamplingCounts:
     """Converts the raw counter returned from qiskit backends to quri-parts
     couter.

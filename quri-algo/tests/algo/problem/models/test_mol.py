@@ -163,7 +163,7 @@ def test_cached_attributes(h2o_system: MolecularSystem) -> None:
 
 @pytest.mark.parametrize("backend", ["pyscf_mem_efficient", "pyscf_density_fitting"])
 def test_hartree_fock_matches_pyscf_and_backend(
-    backend: Literal["pyscf_mem_efficient", "pyscf_density_fitting"]
+    backend: Literal["pyscf_mem_efficient", "pyscf_density_fitting"],
 ) -> None:
     sys = MolecularSystem(atom=H2O_COORDS, basis="sto-3g", backend=backend)
     mf = sys.get_hartree_fock()

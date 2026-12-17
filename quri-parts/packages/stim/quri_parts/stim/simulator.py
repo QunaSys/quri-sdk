@@ -21,7 +21,7 @@ from .circuit import convert_circuit
 
 
 def evaluate_state_to_vector(
-    state: Union[GeneralCircuitQuantumState, QuantumStateVector]
+    state: Union[GeneralCircuitQuantumState, QuantumStateVector],
 ) -> QuantumStateVector:
     """Convert GeneralCircuitQuantumState or QuantumStateVector to
     QuantumStateVector that only contains the state vector."""
@@ -33,10 +33,8 @@ def evaluate_state_to_vector(
         init_state_vector = zeros(2**n_qubits, dtype=complex)
         init_state_vector[0] = 1.0
     else:
-        raise TypeError(
-            "the input state should be either a GeneralCircuitQuantumState\
-             or a QuantumStateVector"
-        )
+        raise TypeError("the input state should be either a GeneralCircuitQuantumState\
+             or a QuantumStateVector")
 
     out_state_vector = run_circuit(state.circuit, init_state_vector)
 

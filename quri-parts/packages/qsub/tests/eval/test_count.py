@@ -121,7 +121,7 @@ def test_total_qubits_simple_nested_aux() -> None:
     fsub = fb.build()
 
     builder = SubBuilder(2)
-    (q0, _q1) = builder.qubits
+    q0, _q1 = builder.qubits
     builder.add_aux_qubit()
     builder.add_op(F, (q0,))
     sub = builder.build()

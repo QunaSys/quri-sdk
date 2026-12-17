@@ -250,7 +250,7 @@ PauliLabel.from_str("X0 Y1 Z2")
 
 
 def pauli_label(
-    p: Union[str, PauliLabelProvider, Iterable[tuple[int, int]]]
+    p: Union[str, PauliLabelProvider, Iterable[tuple[int, int]]],
 ) -> PauliLabel:
     """Create a PauliLabel.
 

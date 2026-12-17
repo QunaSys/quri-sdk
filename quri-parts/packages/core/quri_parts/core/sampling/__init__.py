@@ -342,16 +342,16 @@ class GeneralSampler(Generic[_StateT, _ParametricStateT]):
     def _distribute_for_concurrent_sampling(
         param_circuit_or_state: UnboundParametricQuantumCircuitProtocol,
         shot_param_tuples: Iterable[tuple[int, Sequence[float]]],
-    ) -> Iterable[tuple[UnboundParametricQuantumCircuitProtocol, int, Sequence[float]]]:
-        ...
+    ) -> Iterable[
+        tuple[UnboundParametricQuantumCircuitProtocol, int, Sequence[float]]
+    ]: ...
 
     @overload
     @staticmethod
     def _distribute_for_concurrent_sampling(
         param_circuit_or_state: _StateT,
         shot_param_tuples: Iterable[tuple[int, Sequence[float]]],
-    ) -> Iterable[tuple[_StateT, int, Sequence[float]]]:
-        ...
+    ) -> Iterable[tuple[_StateT, int, Sequence[float]]]: ...
 
     @staticmethod
     def _distribute_for_concurrent_sampling(
@@ -569,7 +569,7 @@ def create_concurrent_sampler_from_sampling_backend(
     :class:`~SamplingBackend`."""
 
     def sampler(
-        shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         jobs = [backend.sample(circuit, shots) for circuit, shots in shot_circuit_pairs]
         return map(lambda j: j.result().counts, jobs)
@@ -654,7 +654,7 @@ def create_readout_error_concurrent_sampler(
         return noisy_counts
 
     def sampler(
-        shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         pairs = list(shot_circuit_pairs)
         return [

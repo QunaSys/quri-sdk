@@ -19,7 +19,7 @@ def _recursive_msub_with_primitives() -> tuple[MachineSub, set[Op]]:
     H = Op.from_qubit_count(Ident(NS, "H"), 1)
 
     fb = SubBuilder(2)
-    (q0, q1) = fb.qubits
+    q0, q1 = fb.qubits
     fb.add_op(H, (q0,))
     fb.add_op(G, (q1,))
     fsub = fb.build()

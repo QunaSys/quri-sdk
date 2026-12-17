@@ -61,7 +61,7 @@ def test_create_general_post_selection_sampler() -> None:
 
 
 def _mock_concurrent_sampler(
-    _: Iterable[tuple[ImmutableQuantumCircuit, int]]
+    _: Iterable[tuple[ImmutableQuantumCircuit, int]],
 ) -> Iterable[MeasurementCounts]:
     return [
         {0b01: 1, 0b10: 10, 0b111: 20, 0b0101: 5, 0b1110: 100},

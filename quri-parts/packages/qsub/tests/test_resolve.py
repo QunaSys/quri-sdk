@@ -527,7 +527,7 @@ class TestCollectSubs:
         # control op1 (for expectation)
         def control_op1_sub() -> Sub:
             builder = SubBuilder(2)
-            (q0, q1) = builder.qubits
+            q0, q1 = builder.qubits
             builder.add_op(control(Y), (q0, q1))
             builder.add_op(control(Y), (q0, q1))
             return builder.build()

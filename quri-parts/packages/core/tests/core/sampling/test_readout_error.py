@@ -23,7 +23,7 @@ from quri_parts.core.sampling import (
 
 def fixed_sampler(counts: MeasurementCounts) -> ConcurrentSampler:
     def sampler(
-        pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         return [counts for _ in pairs]
 

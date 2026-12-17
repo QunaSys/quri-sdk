@@ -72,7 +72,7 @@ def create_general_post_selection_concurrent_sampler(
     """
 
     def post_selection_concurrent_sampler(
-        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         meas_counts = concurrent_sampler(circuit_shots_tuples)
         filtered_counts = []

@@ -360,7 +360,7 @@ class OpenFermionJordanWigner(JordanWigner, OpenFermionQubitMapping):
         """
 
         def mapper(
-            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"]
+            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"],
         ) -> "Operator":
             return operator_from_openfermion_op(of_jordan_wigner(op))
 
@@ -434,7 +434,7 @@ class OpenFermionBravyiKitaev(BravyiKitaev, OpenFermionQubitMapping):
         """
 
         def mapper(
-            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"]
+            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"],
         ) -> "Operator":
             return operator_from_openfermion_op(
                 of_bravyi_kitaev(op, n_qubits=self.n_spin_orbitals)
@@ -540,7 +540,7 @@ class OpenFermionSymmetryConservingBravyiKitaev(
         sz = self.sz
 
         def mapper(
-            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"]
+            op: Union["FermionOperator", "InteractionOperator", "MajoranaOperator"],
         ) -> "Operator":
             if not isinstance(op, FermionOperator):
                 op = get_fermion_operator(op)

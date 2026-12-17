@@ -49,7 +49,7 @@ class _Estimate(NamedTuple):
 
 
 def _create_qulacs_initial_state(
-    state: Union[QulacsStateT, QulacsParametricStateT]
+    state: Union[QulacsStateT, QulacsParametricStateT],
 ) -> qulacs.QuantumState:
     qs_state = qulacs.QuantumState(state.qubit_count)
     if isinstance(state, (QuantumStateVector, ParametricQuantumStateVector)):

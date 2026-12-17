@@ -9,6 +9,7 @@
 # limitations under the License.
 
 """Interfaces and classes representing quantum states."""
+
 from typing import Sequence, TypeVar
 
 from .comp_basis import ComputationalBasisState, comp_basis_superposition

@@ -87,7 +87,7 @@ def total_shots() -> int:
 
 
 def sampler(
-    shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+    shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
 ) -> Iterable[MeasurementCounts]:
     return [counts() for _ in shot_circuit_pairs]
 
@@ -99,7 +99,7 @@ def mock_sampler() -> Mock:
 
 
 def measurement_factory(
-    op: Union[Operator, Iterable[PauliLabel]]
+    op: Union[Operator, Iterable[PauliLabel]],
 ) -> Iterable[CommutablePauliSetMeasurement]:
     return [
         CommutablePauliSetMeasurementTuple(
@@ -289,7 +289,7 @@ class TestSamplingEstimate:
 
     def test_sampling_estimate_zero_shots(self) -> None:
         def sampler(
-            shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]]
+            shot_circuit_pairs: Iterable[tuple[ImmutableQuantumCircuit, int]],
         ) -> Iterable[MeasurementCounts]:
             return [{} if s == 0 else counts() for _, s in shot_circuit_pairs]
 

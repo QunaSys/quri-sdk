@@ -64,7 +64,7 @@ def create_stim_clifford_concurrent_sampler(
     for sampling."""
 
     def sampler(
-        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]]
+        circuit_shots_tuples: Iterable[tuple[ImmutableQuantumCircuit, int]],
     ) -> Iterable[MeasurementCounts]:
         return _sample_concurrently(circuit_shots_tuples, executor, concurrency)
 
