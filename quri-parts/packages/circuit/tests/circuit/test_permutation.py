@@ -234,9 +234,9 @@ class TestPermutationGate:
     def test_eq_hash(self) -> None:
         t = random_table(2)
         g = Permutation((0, 1), t, (2, 3), (1, 0))
-        assert g == Permutation((0, 1), t, (3, 2), (0, 1))
-        assert hash(g) == hash(Permutation((0, 1), t, (3, 2), (0, 1)))
-        assert {g} == {Permutation((0, 1), t, (3, 2), (0, 1))}
+        other = Permutation((0, 1), t, (3, 2), (0, 1))
+        assert g == other
+        assert hash(g) == hash(other)
         assert hash(g) == hash(Permutation((0, 1), t, (2, 3), (1, 0)))
         assert g != Permutation((1, 0), t, (2, 3), (1, 0))
         assert g != Permutation((0, 1), t, (2, 3), (1, 1))
@@ -256,7 +256,7 @@ class TestPermutationGate:
 
     def test_pickle_shares_table(self) -> None:
         t = random_table(2)
-        gs = [Permutation((0, 1), t), Permutation((1, 2), t)]
+        gs = [Permutation((0, 1), t, (2,), (0,)), Permutation((1, 2), t)]
         g0, g1 = pickle.loads(pickle.dumps(gs))
         assert g0 == gs[0] and g1 == gs[1]
         assert g0.permutation is g1.permutation
