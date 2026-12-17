@@ -187,12 +187,24 @@ def is_multi_qubit_gate_name(gate_name: str) -> TypeGuard[MultiQubitGateNameType
     return gate_name in MULTI_QUBIT_GATE_NAMES
 
 
+PermutationGateNameType: TypeAlias = Literal["Permutation"]
+
+Permutation: Literal["Permutation"] = "Permutation"
+
+PERMUTATION_GATE_NAMES: set[PermutationGateNameType] = {Permutation}
+
+
+def is_permutation_gate_name(gate_name: str) -> TypeGuard[PermutationGateNameType]:
+    return gate_name in PERMUTATION_GATE_NAMES
+
+
 #: A set of strings representing gate names.
 NonParametricGateNameType: TypeAlias = Union[
     SingleQubitGateNameType,
     TwoQubitGateNameType,
     ThreeQubitGateNameType,
     MultiQubitGateNameType,
+    PermutationGateNameType,
 ]
 
 
@@ -202,6 +214,7 @@ def is_non_parametric_gate_name(gate_name: str) -> TypeGuard[NonParametricGateNa
         | TWO_QUBIT_GATE_NAMES
         | THREE_QUBIT_GATE_NAMES
         | MULTI_QUBIT_GATE_NAMES
+        | PERMUTATION_GATE_NAMES
     )
 
 
@@ -216,17 +229,6 @@ UNITARY_MATRIX_GATE_NAMES: set[UnitaryMatrixGateNameType] = {
 
 def is_unitary_matrix_gate_name(gate_name: str) -> TypeGuard[UnitaryMatrixGateNameType]:
     return gate_name in UNITARY_MATRIX_GATE_NAMES
-
-
-PermutationGateNameType: TypeAlias = Literal["Permutation"]
-
-Permutation: Literal["Permutation"] = "Permutation"
-
-PERMUTATION_GATE_NAMES: set[PermutationGateNameType] = {Permutation}
-
-
-def is_permutation_gate_name(gate_name: str) -> TypeGuard[PermutationGateNameType]:
-    return gate_name in PERMUTATION_GATE_NAMES
 
 
 ParametricGateNameType: TypeAlias = Literal[
