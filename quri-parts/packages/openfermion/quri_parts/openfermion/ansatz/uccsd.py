@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+UCCSD (:mod:`quri_parts.openfermion.ansatz.uccsd`)
+==================================================
+
+Trotterised unitary coupled-cluster singles and doubles (UCCSD) ansatz
+using OpenFermion operator mappings, with optional spin-singlet symmetry
+adaptation.
+
+Contents:
+
+- :class:`TrotterUCCSD`: the UCCSD parametric circuit
+"""
 
 from quri_parts.chem.utils.excitations import (
     DoubleExcitation,
