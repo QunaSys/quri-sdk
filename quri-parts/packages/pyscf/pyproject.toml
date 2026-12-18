@@ -20,7 +20,8 @@ dependencies = [
     "numpy>=1.22.0",
     # pyscf 2.4.0+ ships a py3-none wheel (ctypes-loaded C libs) that works
     # across supported Python versions; 2.3.x had no 3.14-compatible wheel.
-    "pyscf>=2.4.0,<3.0.0",
+    # pyscf 2.15.1 has no macOS arm64 wheel on PyPI, and its sdist fails to build.
+    "pyscf>=2.4.0,<3.0.0,!=2.15.1",
     "quri-parts-core",
     "quri-parts-chem",
 ]

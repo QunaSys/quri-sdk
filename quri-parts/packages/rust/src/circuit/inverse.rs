@@ -38,6 +38,24 @@ pub fn inverse_gate(gate: &QuantumGate) -> PyResult<QuantumGate> {
             }
             QuantumGate::UnitaryMatrix(target_indices.clone(), inverse_unitary)
         }
+        QuantumGate::Other(o) => {
+            let mut inverse = o.clone();
+            match o.name.as_str() {
+                "MCS" => inverse.name = "MCSdag".to_owned(),
+                "MCSdag" => inverse.name = "MCS".to_owned(),
+                "MCT" => inverse.name = "MCTdag".to_owned(),
+                "MCTdag" => inverse.name = "MCT".to_owned(),
+                "MCSqrtX" => inverse.name = "MCSqrtXdag".to_owned(),
+                "MCSqrtXdag" => inverse.name = "MCSqrtX".to_owned(),
+                "MCSqrtY" => inverse.name = "MCSqrtYdag".to_owned(),
+                "MCSqrtYdag" => inverse.name = "MCSqrtY".to_owned(),
+                "MCRX" | "MCRY" | "MCRZ" | "MCU1" => {
+                    inverse.params = o.params.iter().map(|p| -p).collect()
+                }
+                _ => {}
+            }
+            QuantumGate::Other(inverse)
+        }
         _ => gate.clone(),
     })
 }
