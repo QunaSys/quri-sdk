@@ -32,7 +32,67 @@ pub enum QuantumGate<P = f64> {
     Pauli(Vec<usize>, Vec<u8>),
     PauliRotation(Vec<usize>, Vec<u8>, P),
     Measurement(Vec<usize>, Vec<usize>),
+    Permutation(Box<PermutationGate>),
     Other(Box<GenericGateProperty>),
+}
+
+/// A handle to a Python `quri_parts.circuit.PermutationTable`.
+///
+/// The table data stays in Python (numpy arrays), so gates that share a table
+/// share one object, and simulators read the arrays without a copy.
+#[derive(Clone, Debug)]
+pub struct PermutationTableRef(pub Py<PyAny>);
+
+impl PermutationTableRef {
+    fn is_permutation_table(&self) -> PyResult<bool> {
+        Python::attach(|py| {
+            let class = py
+                .import("quri_parts.circuit.permutation")?
+                .getattr("PermutationTable")?;
+            self.0.bind(py).is_instance(&class)
+        })
+    }
+
+    pub fn qubit_count(&self) -> PyResult<usize> {
+        Python::attach(|py| self.0.bind(py).getattr("qubit_count")?.extract())
+    }
+
+    pub fn inverted(&self) -> PyResult<Self> {
+        Python::attach(|py| Ok(Self(self.0.bind(py).call_method0("inverted")?.unbind())))
+    }
+
+    pub fn py_hash(&self) -> PyResult<isize> {
+        Python::attach(|py| self.0.bind(py).hash())
+    }
+
+    pub fn repr(&self) -> String {
+        Python::attach(|py| {
+            self.0
+                .bind(py)
+                .repr()
+                .map(|r| r.to_string())
+                .unwrap_or_else(|_| "PermutationTable(?)".to_owned())
+        })
+    }
+}
+
+impl PartialEq for PermutationTableRef {
+    fn eq(&self, other: &Self) -> bool {
+        Python::attach(|py| {
+            let (a, b) = (self.0.bind(py), other.0.bind(py));
+            a.is(b) || a.eq(b).unwrap_or(false)
+        })
+    }
+}
+
+/// A permutation of basis states with phases on the target qubits, applied
+/// when every control qubit holds its control value.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PermutationGate {
+    pub target_indices: Vec<usize>,
+    pub control_indices: Vec<usize>,
+    pub control_values: Vec<u8>,
+    pub table: PermutationTableRef,
 }
 
 impl<P: Clone> QuantumGate<P> {
@@ -62,6 +122,11 @@ impl<P: Clone> QuantumGate<P> {
             Self::TOFFOLI(q0, q1, q2) => vec![*q0, *q1, *q2],
             Self::UnitaryMatrix(qs, _) | Self::Pauli(qs, _) | Self::PauliRotation(qs, _, _) => {
                 qs.clone().into()
+            }
+            Self::Permutation(g) => {
+                let mut ret = g.control_indices.clone();
+                ret.extend(g.target_indices.clone());
+                ret
             }
             Self::Other(o) => {
                 let mut ret = o.control_indices.clone();
@@ -116,6 +181,7 @@ impl<P: Clone> QuantumGate<P> {
             QuantumGate::Pauli(qs, ps) => QuantumGate::Pauli(qs, ps),
             QuantumGate::PauliRotation(qs, ps, a) => QuantumGate::PauliRotation(qs, ps, f(a)),
             QuantumGate::Measurement(qs, cs) => QuantumGate::Measurement(qs, cs),
+            QuantumGate::Permutation(g) => QuantumGate::Permutation(g),
             QuantumGate::Other(o) => QuantumGate::Other(o),
         }
     }
@@ -127,11 +193,7 @@ impl QuantumGate<Option<f64>> {
             GenericGateProperty {
                 name: name.to_owned().into(),
                 target_indices: vec![q].into(),
-                control_indices: vec![].into(),
-                classical_indices: vec![].into(),
-                params: vec![].into(),
-                pauli_ids: vec![].into(),
-                unitary_matrix: None,
+                ..Default::default()
             }
         }
 
@@ -139,11 +201,8 @@ impl QuantumGate<Option<f64>> {
             GenericGateProperty {
                 name: name.to_owned().into(),
                 target_indices: vec![q].into(),
-                control_indices: vec![].into(),
-                classical_indices: vec![].into(),
                 params: vec![p].into(),
-                pauli_ids: vec![].into(),
-                unitary_matrix: None,
+                ..Default::default()
             }
         }
 
@@ -234,6 +293,14 @@ impl QuantumGate<Option<f64>> {
                 classical_indices,
                 ..Default::default()
             },
+            Self::Permutation(g) => GenericGateProperty {
+                name: "Permutation".to_owned(),
+                target_indices: g.target_indices,
+                control_indices: g.control_indices,
+                control_values: g.control_values,
+                permutation: Some(g.table),
+                ..Default::default()
+            },
             Self::Other(o) => *o,
         }
     }
@@ -249,10 +316,14 @@ pub struct GenericGateProperty {
     pub params: Vec<f64>,
     pub pauli_ids: Vec<u8>,
     pub unitary_matrix: Option<Vec<Vec<Complex64>>>,
+    /// Only for the `Permutation` gate. Empty for other gates, whose controls are all on 1.
+    pub control_values: Vec<u8>,
+    /// Only for the `Permutation` gate.
+    pub permutation: Option<PermutationTableRef>,
 }
 
 impl GenericGateProperty {
-    pub fn into_gate(self) -> PyResult<QuantumGate<Option<f64>>> {
+    pub fn into_gate(mut self) -> PyResult<QuantumGate<Option<f64>>> {
         let is_nonpara_named_1q_gate = || {
             self.target_indices.len() == 1
                 && self.control_indices.is_empty()
@@ -270,6 +341,19 @@ impl GenericGateProperty {
                 && self.pauli_ids.is_empty()
                 && self.unitary_matrix.is_none()
         };
+
+        if self.name == "Permutation" {
+            return self.into_permutation_gate();
+        }
+        let all_on = self.control_values.len() == self.control_indices.len()
+            && self.control_values.iter().all(|&v| v == 1);
+        if self.permutation.is_some() || !(self.control_values.is_empty() || all_on) {
+            return Err(pyo3::exceptions::PyValueError::new_err(format!(
+                "{} gate takes no permutation and only control_values of 1",
+                &self.name
+            )));
+        }
+        self.control_values.clear();
 
         match self.name.as_str() {
             "Identity" if is_nonpara_named_1q_gate() => {
@@ -452,6 +536,50 @@ impl GenericGateProperty {
     }
 }
 
+impl GenericGateProperty {
+    fn into_permutation_gate(self) -> PyResult<QuantumGate<Option<f64>>> {
+        let err = |msg: &str| Err(pyo3::exceptions::PyValueError::new_err(msg.to_owned()));
+        let Some(table) = self.permutation else {
+            return err("Permutation gate needs a permutation table");
+        };
+        if !self.classical_indices.is_empty()
+            || !self.params.is_empty()
+            || !self.pauli_ids.is_empty()
+            || self.unitary_matrix.is_some()
+        {
+            return err("Permutation gate takes only target and control qubits");
+        }
+        if !table.is_permutation_table()? {
+            return Err(pyo3::exceptions::PyTypeError::new_err(
+                "permutation must be a PermutationTable",
+            ));
+        }
+        if self.target_indices.is_empty() {
+            return err("Permutation gate needs at least one target qubit");
+        }
+        if table.qubit_count()? != self.target_indices.len() {
+            return err("Permutation table size does not match the target qubit count");
+        }
+        let mut qubits: Vec<usize> = self.target_indices.clone();
+        qubits.extend(&self.control_indices);
+        qubits.sort_unstable();
+        if qubits.windows(2).any(|w| w[0] == w[1]) {
+            return err("Permutation gate target and control qubits must be distinct");
+        }
+        if self.control_values.len() != self.control_indices.len()
+            || self.control_values.iter().any(|&v| v > 1)
+        {
+            return err("control_values must hold one 0 or 1 per control qubit");
+        }
+        Ok(QuantumGate::Permutation(Box::new(PermutationGate {
+            target_indices: self.target_indices,
+            control_indices: self.control_indices,
+            control_values: self.control_values,
+            table,
+        })))
+    }
+}
+
 fn unordered_eq<I0, I1>(lhs: I0, rhs: I1) -> bool
 where
     I0: IntoIterator,
@@ -470,19 +598,36 @@ where
         && rhs.all(|q| lhs.clone().find(|r| *r == q).is_some())
 }
 
-pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
+/// Hashes the (control index, control value) pairs in sorted order, because
+/// gate equality ignores the control order.
+fn hash_controls(data: &GenericGateProperty, hasher: &mut impl std::hash::Hasher) {
+    use std::hash::Hash;
+    let values = data
+        .control_values
+        .iter()
+        .copied()
+        .chain(std::iter::repeat(1));
+    let mut controls: Vec<(usize, u8)> = data.control_indices.iter().copied().zip(values).collect();
+    controls.sort_unstable();
+    controls.hash(hasher);
+}
+
+pub(crate) fn py_hash(gate: &QuantumGate) -> PyResult<u64> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
     let mut hasher = DefaultHasher::new();
     let data = gate.clone().map_param(Some).into_property();
     data.name.hash(&mut hasher);
     data.target_indices.hash(&mut hasher);
-    data.control_indices.hash(&mut hasher);
+    hash_controls(&data, &mut hasher);
     data.classical_indices.hash(&mut hasher);
     for p in data.params.iter() {
         p.to_le_bytes().hash(&mut hasher);
     }
     data.pauli_ids.hash(&mut hasher);
+    if let Some(table) = &data.permutation {
+        table.py_hash()?.hash(&mut hasher);
+    }
     if let Some(matrix) = &data.unitary_matrix {
         for p in matrix.iter() {
             for q in p.iter() {
@@ -491,10 +636,12 @@ pub(crate) fn py_hash(gate: &QuantumGate) -> u64 {
             }
         }
     }
-    hasher.finish()
+    Ok(hasher.finish())
 }
 
-pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbound>) -> u64 {
+pub(crate) fn py_hash_maybe_unbound(
+    gate: &QuantumGate<crate::circuit::MaybeUnbound>,
+) -> PyResult<u64> {
     use std::collections::hash_map::DefaultHasher;
     use std::hash::{Hash, Hasher};
     let mut hasher = DefaultHasher::new();
@@ -507,12 +654,15 @@ pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbo
         .into_property();
     data.name.hash(&mut hasher);
     data.target_indices.hash(&mut hasher);
-    data.control_indices.hash(&mut hasher);
+    hash_controls(&data, &mut hasher);
     data.classical_indices.hash(&mut hasher);
     for p in data.params.iter() {
         p.to_le_bytes().hash(&mut hasher);
     }
     data.pauli_ids.hash(&mut hasher);
+    if let Some(table) = &data.permutation {
+        table.py_hash()?.hash(&mut hasher);
+    }
     if let Some(matrix) = &data.unitary_matrix {
         for p in matrix.iter() {
             for q in p.iter() {
@@ -521,7 +671,7 @@ pub(crate) fn py_hash_maybe_unbound(gate: &QuantumGate<crate::circuit::MaybeUnbo
             }
         }
     }
-    hasher.finish()
+    Ok(hasher.finish())
 }
 
 #[test]
@@ -536,6 +686,14 @@ impl PartialEq for GenericGateProperty {
             || &self.params != &other.params
         {
             return false;
+        }
+        if &self.name == "Permutation" {
+            return self.target_indices == other.target_indices
+                && unordered_eq(
+                    self.control_indices.iter().zip(&self.control_values),
+                    other.control_indices.iter().zip(&other.control_values),
+                )
+                && self.permutation == other.permutation;
         }
         if &self.name == "UnitaryMatrix" {
             if &self.target_indices != &other.target_indices {
@@ -581,6 +739,15 @@ fn format_tuple<T: core::fmt::Display>(input: &[T]) -> String {
 
 impl GenericGateProperty {
     pub fn get_compat_string(&self) -> String {
+        if let Some(table) = &self.permutation {
+            return format!("QuantumGate(name='{}', target_indices=({}), control_indices=({}), control_values=({}), permutation={})",
+                &self.name,
+                format_tuple(self.target_indices.as_slice()),
+                format_tuple(self.control_indices.as_slice()),
+                format_tuple(self.control_values.as_slice()),
+                table.repr(),
+            );
+        }
         format!("QuantumGate(name='{}', target_indices=({}), control_indices=({}), classical_indices=({}), params=({}), pauli_ids=({}), unitary_matrix={})",
             &self.name,
             format_tuple(self.target_indices.as_slice()),
@@ -633,7 +800,7 @@ mod wrapper {
     impl QuantumGateWrapper {
         #[new]
         #[pyo3(
-            signature = (name, target_indices, control_indices=Vec::new(), classical_indices=Vec::new(), params=Vec::new(), pauli_ids=Vec::new(), unitary_matrix=None),
+            signature = (name, target_indices, control_indices=Vec::new(), classical_indices=Vec::new(), params=Vec::new(), pauli_ids=Vec::new(), unitary_matrix=None, control_values=Vec::new(), permutation=None),
             text_signature = "(
                 name: str,
                 target_indices: Sequence[int],
@@ -641,7 +808,9 @@ mod wrapper {
                 classical_indices: Sequence[int] = [],
                 params: Sequence[float] = [],
                 pauli_ids: Sequence[int] = [],
-                unitary_matrix: Optional[Sequence[Sequence[complex]]] = None
+                unitary_matrix: Optional[Sequence[Sequence[complex]]] = None,
+                control_values: Sequence[int] = [],
+                permutation: Optional[PermutationTable] = None
             )"
         )]
         fn py_new(
@@ -652,6 +821,8 @@ mod wrapper {
             params: Vec<f64>,
             pauli_ids: Vec<u8>,
             mut unitary_matrix: Option<Vec<Vec<Complex64>>>,
+            control_values: Vec<u8>,
+            permutation: Option<Py<PyAny>>,
         ) -> PyResult<Self> {
             if let Some(matrix) = &unitary_matrix {
                 if matrix.len() == 0 {
@@ -668,6 +839,8 @@ mod wrapper {
                 unitary_matrix: unitary_matrix
                     .map(|v| v.into_iter().map(Into::into).collect())
                     .into(),
+                control_values,
+                permutation: permutation.map(PermutationTableRef),
             };
             let mut bad_flag = false;
             let ret = prop.into_gate()?.map_param(|p| match p {
@@ -709,6 +882,8 @@ mod wrapper {
                 Vec<f64>,
                 Vec<u32>,
                 Option<Vec<Vec<Complex64>>>,
+                Vec<u8>,
+                Option<Py<PyAny>>,
             ),
         )> {
             let data = &slf.get().0.clone().map_param(Some).into_property();
@@ -726,12 +901,14 @@ mod wrapper {
                         .clone()
                         .map(|v| v.into_iter().map(Into::into).collect())
                         .into(),
+                    data.control_values.clone(),
+                    data.permutation.clone().map(|t| t.0),
                 ),
             ))
         }
 
         #[pyo3(name = "__hash__")]
-        pub(crate) fn py_hash(&self) -> u64 {
+        pub(crate) fn py_hash(&self) -> PyResult<u64> {
             super::py_hash(&self.0)
         }
 
@@ -809,6 +986,30 @@ mod wrapper {
                 .pauli_ids
                 .into();
             PyTuple::new(slf.py(), v)
+        }
+
+        #[getter]
+        fn get_control_values<'py>(slf: &Bound<'py, Self>) -> PyResult<Bound<'py, PyTuple>> {
+            let v: Vec<u32> = match &slf.get().0 {
+                QuantumGate::Permutation(g) => g.control_values.iter().map(|&b| b as u32).collect(),
+                g => vec![
+                    1;
+                    g.clone()
+                        .map_param(Some)
+                        .into_property()
+                        .control_indices
+                        .len()
+                ],
+            };
+            PyTuple::new(slf.py(), v)
+        }
+
+        #[getter]
+        fn get_permutation(&self, py: Python<'_>) -> Option<Py<PyAny>> {
+            match &self.0 {
+                QuantumGate::Permutation(g) => Some(g.table.0.clone_ref(py)),
+                _ => None,
+            }
         }
 
         #[getter]

@@ -455,6 +455,7 @@ impl QuantumGate<MaybeUnbound> {
                 }
             },
             Self::Measurement(qs, cs) => Ok(Ok(measurement(qs.into(), cs.into())?)),
+            Self::Permutation(g) => Ok(Ok(QuantumGate::Permutation(g))),
             Self::Other(o) => Ok(Ok(QuantumGate::Other(o))),
         }
     }

@@ -262,6 +262,32 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
             if self._gate_stack:
                 self._gate_stack[-1].extend(gates)
 
+    def convert_op(
+        self,
+        op: Op,
+        qubits: Sequence[Qubit],
+        regs: Sequence[Register],
+        qubit_map: Mapping[Qubit, Qubit],
+    ) -> QuantumGate:
+        """Convert one primitive op to a gate.
+
+        Override this in a subclass to emit other gates for some ops, for
+        example a ``Permutation`` gate for an op that has a lookup table.
+        The returned gates take part in the per-sub gate cache like any
+        other gate.
+
+        Args:
+            op: The primitive op.
+            qubits: The op's qubits, before ``qubit_map``.
+            regs: The op's classical registers.
+            qubit_map: Maps the op's qubits to circuit qubits; ``uid`` of the
+                mapped qubit is the circuit qubit index.
+
+        Returns:
+            The gate.
+        """
+        return convert_op(op, qubits, regs, qubit_map)
+
     def primitive(
         self,
         mop: Primitive,
@@ -272,7 +298,7 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         if self._qubit_map is None:
             raise ValueError("Uninitialized qubit mapping")
 
-        g = convert_op(mop.op, qubits, regs, self._qubit_map)
+        g = self.convert_op(mop.op, qubits, regs, self._qubit_map)
         self._gates.append(g)
 
         self._gate_stack[-1].append(g)

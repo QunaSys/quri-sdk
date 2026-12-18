@@ -1,6 +1,8 @@
+from collections.abc import Mapping, Sequence
+
 import pytest
 
-from quri_parts.circuit import QuantumCircuit, gates
+from quri_parts.circuit import PermutationTable, QuantumCircuit, QuantumGate, gates
 from quri_parts.qsub.compile import compile, compile_sub
 from quri_parts.qsub.eval.quriparts import (
     QURIPartsEvaluatorHooks,
@@ -10,7 +12,10 @@ from quri_parts.qsub.eval.quriparts import (
 from quri_parts.qsub.evaluate import Evaluator
 from quri_parts.qsub.expand import full_expand
 from quri_parts.qsub.lib.std import CNOT, CZ, RX, RY, RZ, H, S, T, Toffoli, X
+from quri_parts.qsub.op import Op
 from quri_parts.qsub.opsub import OpSubDef, opsub
+from quri_parts.qsub.qubit import Qubit
+from quri_parts.qsub.register import Register
 from quri_parts.qsub.sub import SubBuilder
 
 
@@ -153,3 +158,66 @@ def test_compile_sub_applies_default_gate_set_conversion() -> None:
 
     with pytest.raises(ValueError, match="not found in calltable"):
         compile_sub(sub, primitives, sub_transpilers=())
+
+
+def test_convert_op_override() -> None:
+    """A subclass can emit its own gate for an op, and the per-sub gate cache
+    replays it."""
+
+    class IncDef(OpSubDef):
+        name = "Inc"
+        qubit_count = 2
+
+        def sub(self, builder: SubBuilder) -> None:
+            a, b = builder.qubits
+            builder.add_op(CNOT, (a, b))
+            builder.add_op(X, (a,))
+
+    Inc, _ = opsub(IncDef)
+
+    class GDef(OpSubDef):
+        name = "G"
+        qubit_count = 3
+
+        def sub(self, builder: SubBuilder) -> None:
+            a, b, c = builder.qubits
+            builder.add_op(Inc, (c, a))
+            builder.add_op(H, (b,))
+
+    G, _ = opsub(GDef)
+
+    table = PermutationTable([1, 2, 3, 0])
+
+    converted: list[Op] = []
+
+    class Hooks(QURIPartsEvaluatorHooks):
+        def convert_op(
+            self,
+            op: Op,
+            qubits: Sequence[Qubit],
+            regs: Sequence[Register],
+            qubit_map: Mapping[Qubit, Qubit],
+        ) -> QuantumGate:
+            converted.append(op)
+            if op == Inc:
+                return gates.Permutation([qubit_map[q].uid for q in qubits], table)
+            return super().convert_op(op, qubits, regs, qubit_map)
+
+    builder = SubBuilder(3)
+    q0, q1, q2 = builder.qubits
+    builder.add_op(G, (q0, q1, q2))
+    builder.add_op(G, (q0, q1, q2))  # served from the gate cache
+    builder.add_op(Inc, (q1, q2))
+
+    circ = Evaluator(Hooks()).run(compile_sub(builder.build(), (H, CNOT, X, Inc)))
+    perm = gates.Permutation
+    assert list(circ.gates) == [
+        perm((2, 0), table),
+        gates.H(1),
+        perm((2, 0), table),
+        gates.H(1),
+        perm((1, 2), table),
+    ]
+    assert all(g.permutation is table for g in circ.gates if g.name == "Permutation")
+    # The second G call did not convert its ops again.
+    assert converted == [Inc, H, Inc]

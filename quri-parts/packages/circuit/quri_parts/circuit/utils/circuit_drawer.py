@@ -59,6 +59,7 @@ _GATE_STR_MAP = {
     gate_names.Pauli: " P ",
     gate_names.PauliRotation: "PR ",
     gate_names.UnitaryMatrix: "Mat",
+    gate_names.Permutation: "Prm",
     gate_names.ParametricRX: "PRX",
     gate_names.ParametricRY: "PRY",
     gate_names.ParametricRZ: "PRZ",
@@ -276,6 +277,14 @@ def _generate_gate_aa(
 
         if len(c_idxs) != 0 and max(t_idxs) < max(c_idxs):
             gate_string = _create_lower_control_part(gate_string, c_idxs, t_idxs)
+
+        # Mark controls between targets, and controls on 0 with an open circle.
+        if c_idxs and isinstance(gate, QuantumGate):
+            top = min(t_idxs + c_idxs)
+            for q_idx, value in zip(gate.control_indices, gate.control_values):
+                row = (q_idx - top) * 4 + 2
+                line = gate_string[row]
+                gate_string[row] = line[:3] + ("●" if value else "○") + line[4:]
     return gate_string
 
 
@@ -420,7 +429,7 @@ def _connect_wire(circuit_picture: npt.NDArray[np.bytes_]) -> npt.NDArray[np.byt
             if p + 1 == horizontal_size:
                 break
             char_now = circuit_picture[row][p]
-            if char_now == "●":
+            if char_now in ("●", "○"):
                 circuit_picture[row][p + 1] = "-"
             elif char_now == "-":
                 if circuit_picture[row][p + 1] == " ":
