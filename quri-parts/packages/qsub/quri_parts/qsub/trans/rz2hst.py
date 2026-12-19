@@ -23,7 +23,9 @@ Contents:
 
 from typing import Optional
 
-from quri_parts.circuit.transpile.rz2hst import GridsynthDriver
+from quri_parts.circuit.transpile.rz2hst import (
+    GridsynthDriver,
+)
 from quri_parts.circuit.transpile.rz2hst import (
     RZ2HSTTranspiler as _CircuitRZ2HSTTranspiler,
 )
