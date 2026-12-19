@@ -11,6 +11,7 @@
 """Interfaces and classes representing quantum states."""
 from typing import Sequence, TypeVar
 
+from .classical import ClassicalState
 from .comp_basis import ComputationalBasisState, comp_basis_superposition
 from .state import CircuitQuantumState, GeneralCircuitQuantumState, QuantumState
 from .state_helper import apply_circuit, quantum_state
@@ -51,6 +52,7 @@ __all__ = [
     "QuantumState",
     "CircuitQuantumState",
     "GeneralCircuitQuantumState",
+    "ClassicalState",
     "ParametricCircuitQuantumState",
     "ComputationalBasisState",
     "comp_basis_superposition",
