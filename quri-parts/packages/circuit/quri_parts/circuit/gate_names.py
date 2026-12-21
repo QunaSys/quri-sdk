@@ -231,6 +231,14 @@ PERMUTATION_GATE_NAMES: set[PermutationGateNameType] = {Permutation}
 
 
 def is_permutation_gate_name(gate_name: str) -> TypeGuard[PermutationGateNameType]:
+    """Check whether the name identifies a permutation gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``Permutation``.
+    """
     return gate_name in PERMUTATION_GATE_NAMES
 
 
