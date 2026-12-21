@@ -7,3 +7,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+TensorNetwork backend (:mod:`quri_parts.tensornetwork`)
+=======================================================
+
+Namespace package for the tensornetwork-based classical simulator backend. It
+ties together the circuit conversion, state, operator, sampler, and estimator
+submodules under this package but does not itself define any public symbols.
+"""

@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Tket circuit conversion (:mod:`quri_parts.tket.circuit`)
+========================================================
+
+Re-exports the gate and circuit conversion functions between QURI Parts and
+``pytket.Circuit``.
+
+Contents:
+
+- :func:`convert_gate`: convert a single gate to a `pytket` `Op`
+- :func:`convert_circuit`: convert a circuit to a ``pytket.Circuit``
+- :func:`circuit_from_tket`: convert a ``pytket.Circuit`` back to a QURI Parts circuit
+"""
+
 from .circuit_converter import convert_circuit, convert_gate
 from .tket_circuit_converter import circuit_from_tket
 

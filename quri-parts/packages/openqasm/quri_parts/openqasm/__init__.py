@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+OpenQASM backend (:mod:`quri_parts.openqasm`)
+=============================================
+
+Package root for the OpenQASM 3 circuit-conversion backend; re-exports the
+circuit-to-string conversion entry point.
+
+Contents:
+
+- :func:`convert_to_qasm_str`: convert a circuit to an OpenQASM 3 program string
+"""
+
 from .circuit import convert_to_qasm_str
 
 __all__ = [

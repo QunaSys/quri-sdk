@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Stim Clifford sampling (:mod:`quri_parts.stim.sampler`)
+=======================================================
+
+Samplers that measure Clifford circuits using stim's compiled sampler and
+return measurement outcomes as QURI Parts :class:`~MeasurementCounts`.
+
+Contents:
+
+- :func:`create_stim_clifford_sampler`: single-circuit sampler
+- :func:`create_stim_clifford_concurrent_sampler`: concurrent sampler over multiple
+  circuits
+"""
+
 from collections import Counter
 from typing import TYPE_CHECKING, Any, Iterable, Optional
 

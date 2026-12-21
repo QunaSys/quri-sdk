@@ -8,6 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Qulacs samplers (:mod:`quri_parts.qulacs.sampler`)
+==================================================
+
+Circuit-level samplers backed by Qulacs, including ideal, noisy
+(density-matrix and stochastic state-vector), and NoiseSimulator variants.
+
+Contents:
+
+- :func:`create_qulacs_vector_sampler`: create a sampler using Qulacs vector simulation
+- :func:`create_qulacs_vector_ideal_sampler`: create a sampler that returns counts
+  proportional to the exact probabilities
+- :func:`create_qulacs_density_matrix_sampler`: create a sampler that samples from a
+  noisy density matrix
+- :func:`create_qulacs_noisesimulator_sampler`: create a sampler that uses the Qulacs
+  ``NoiseSimulator``
+- :func:`create_qulacs_general_vector_sampler`: create a :class:`GeneralSampler` using
+  Qulacs vector simulation
+"""
+
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from functools import partial

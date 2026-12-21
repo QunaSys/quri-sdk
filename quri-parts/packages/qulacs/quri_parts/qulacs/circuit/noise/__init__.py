@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Noisy circuit conversion (:mod:`quri_parts.qulacs.circuit.noise`)
+=================================================================
+
+Converters from a circuit and a noise model to a noisy Qulacs circuit.
+
+Contents:
+
+- :func:`convert_circuit_with_noise_model`: convert a circuit and a noise model into a
+  noisy Qulacs circuit
+- :func:`convert_circuit_for_density_matrix`: same conversion for a Qulacs
+  ``DensityMatrix`` run, rejecting ``Permutation`` gates
+"""
+
 import qulacs
 
 from quri_parts.circuit import ImmutableQuantumCircuit, gate_names

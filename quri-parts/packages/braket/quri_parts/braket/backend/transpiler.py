@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Braket device transpiler (:mod:`quri_parts.braket.backend.transpiler`)
+======================================================================
+
+Provides a transpiler that adapts a circuit to the gate set actually
+supported by a given Braket device, decomposing CZ and Identity gates when
+the device's supported-operations list lacks them.
+
+Contents:
+
+- :class:`AwsDeviceTranspiler`: conditionally decomposes CZ and Identity gates based on
+  a ``braket.aws.AwsDevice``'s supported operations
+"""
+
 from braket.aws import AwsDevice
 
 from quri_parts.circuit.transpile import (

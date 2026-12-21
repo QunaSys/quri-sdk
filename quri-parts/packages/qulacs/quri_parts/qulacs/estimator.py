@@ -8,6 +8,27 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Qulacs estimators (:mod:`quri_parts.qulacs.estimator`)
+======================================================
+
+Expectation-value estimators backed by Qulacs statevector and density-matrix
+simulation, with concurrent and parametric variants.
+
+Contents:
+
+- :func:`create_qulacs_vector_estimator`: create an estimator using Qulacs vector
+  simulation
+- :func:`create_qulacs_vector_concurrent_estimator`: create a concurrent estimator using
+  Qulacs vector simulation
+- :func:`create_qulacs_density_matrix_estimator`: create a noisy estimator using Qulacs
+  density-matrix simulation
+- :func:`create_qulacs_general_vector_estimator`: create a general estimator using
+  Qulacs vector simulation
+- :func:`create_qulacs_general_density_matrix_estimator`: create a general estimator
+  using Qulacs density-matrix simulation
+"""
+
 from collections.abc import Collection, Iterable, Sequence
 from typing import TYPE_CHECKING, Any, Callable, NamedTuple, Optional, Union
 
