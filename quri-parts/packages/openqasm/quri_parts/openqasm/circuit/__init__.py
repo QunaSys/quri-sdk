@@ -16,6 +16,7 @@ from quri_parts.circuit.gate_names import (
     is_gate_name,
     is_multi_qubit_gate_name,
     is_parametric_gate_name,
+    is_permutation_gate_name,
     is_single_qubit_gate_name,
     is_three_qubit_gate_name,
     is_two_qubit_gate_name,
@@ -134,6 +135,8 @@ def convert_gate_to_qasm_line(gate: "QuantumGate") -> str:
     """
     if not is_gate_name(gate.name):
         raise ValueError(f"Unknown gate name: {gate.name}")
+    if is_permutation_gate_name(gate.name):
+        raise ValueError("Permutation gates are not supported by OpenQASM.")
 
     if is_single_qubit_gate_name(gate.name):
         if gate.name in _single_qubit_gate_stdgates_symbol:

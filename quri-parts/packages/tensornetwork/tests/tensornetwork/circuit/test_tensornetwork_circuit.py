@@ -10,10 +10,11 @@
 
 import numpy as np
 import numpy.typing as npt
+import pytest
 import tensornetwork as tn
 from numpy.testing import assert_almost_equal
 
-from quri_parts.circuit import QuantumCircuit
+from quri_parts.circuit import PermutationTable, QuantumCircuit, gates
 from quri_parts.circuit.gates import CNOT, RY, U1, U2, U3, H, Identity, X, Y, Z
 from quri_parts.tensornetwork.circuit import convert_circuit
 
@@ -172,3 +173,11 @@ def test_convert_circuit_nonsymmetric_gates() -> None:
         state_tensor = contracted.tensor[(0,) * n]
         statevector = np.transpose(state_tensor, tuple(range(n))[::-1]).reshape(-1)
         assert_almost_equal(statevector, expected)
+
+
+def test_permutation_gate_not_supported() -> None:
+    gate = gates.Permutation((0, 1), PermutationTable([1, 2, 3, 0]))
+    circuit = QuantumCircuit(2)
+    circuit.add_gate(gate)
+    with pytest.raises(ValueError, match="Permutation gates are not supported"):
+        convert_circuit(circuit)

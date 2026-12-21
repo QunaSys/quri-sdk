@@ -54,7 +54,10 @@ from quri_parts.core.utils.concurrent import execute_concurrently
 from quri_parts.core.utils.deprecation import deprecated_shots_kwarg
 from quri_parts.qulacs.circuit import convert_circuit
 from quri_parts.qulacs.circuit.compiled_circuit import _QulacsCircuit
-from quri_parts.qulacs.circuit.noise import convert_circuit_with_noise_model
+from quri_parts.qulacs.circuit.noise import (
+    convert_circuit_for_density_matrix,
+    convert_circuit_with_noise_model,
+)
 
 from ._backend import DEFAULT_BACKEND, QulacsBackend
 from .types import QulacsStateT
@@ -160,8 +163,8 @@ def _evaluate_qp_state_to_qulacs_state(
         _apply_circuit_to_qulacs_state(state.circuit, qulacs_state)
         return qulacs_state
 
+    qs_circuit = convert_circuit_for_density_matrix(state.circuit, noise_model)
     density_matrix = _init_qulacs_density_matrix(state, backend)
-    qs_circuit = convert_circuit_with_noise_model(state.circuit, noise_model)
     qs_circuit.update_quantum_state(density_matrix)
     return density_matrix
 
