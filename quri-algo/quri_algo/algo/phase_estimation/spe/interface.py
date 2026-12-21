@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_algo.algo.phase_estimation.spe.interface`)
+================================================================
+
+Abstract interfaces for statistical phase estimation (SPE)
+algorithms and their results.
+
+Contents:
+
+- :class:`SPEResult`: result dataclass with phase and confidence
+- :class:`StatisticalPhaseEstimation`: base class for SPE algorithms
+"""
+
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Sequence

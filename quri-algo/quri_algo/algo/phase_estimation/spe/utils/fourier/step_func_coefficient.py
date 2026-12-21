@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Step-function Fourier coefficient (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.step_func_coefficient`)
+==================================================================================================================
+
+Step-function convolution Fourier coefficient sampler for
+LT22-style SPE.
+
+Contents:
+
+- :class:`StepFunctionParam`: step-function hyper-parameters (d, delta)
+- :class:`StepFunctionSampler`: sample step-function Fourier coefficients
+- :func:`get_Tn`: Chebyshev polynomial T_n(x)
+- :func:`get_M`: Chebyshev mollifier M_{d,delta}(x) of LT22
+- :func:`get_M_tilde`: Riemann sum of Fourier transform
+- :func:`get_H_tilde`: Fourier coefficient of Heaviside step
+"""
+
+
 from collections import Counter
 from dataclasses import dataclass
 from typing import Sequence, TypeVar, cast

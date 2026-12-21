@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Exact spectrum (:mod:`quri_algo.core.estimator.time_evolution.exact_spectrum`)
+==============================================================================
+
+Exact time-evolution estimator from a precomputed eigendecomposition
+of the Hamiltonian.
+
+Contents:
+
+- :class:`ExactTimeEvolutionExpectationValueEstimator`: Estimate with matrix
+  multiplication
+"""
+
+
 from typing import NamedTuple, Optional, cast
 
 import numpy as np

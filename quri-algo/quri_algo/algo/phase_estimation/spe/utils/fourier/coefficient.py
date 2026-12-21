@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Fourier coefficient (:mod:`quri_algo.algo.phase_estimation.spe.utils.fourier.coefficient`)
+==========================================================================================
+
+Base types for SPE Fourier coefficients and their samplers.
+
+Contents:
+
+- :class:`SPEFourierCoefficient`: Fourier coefficient for SPE
+- :class:`FourierCoefficientSampler`: Sampler that samples from the discrete Fourier
+  coefficients
+"""
+
+
 from abc import ABC, abstractmethod
 from typing import NamedTuple, Sequence, cast
 

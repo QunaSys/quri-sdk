@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Cost function base classes (:mod:`quri_algo.core.cost_functions.base_classes`)
+==============================================================================
+
+Abstract protocols and base classes for cost functions
+that evaluate circuit quality during compilation.
+
+Contents:
+
+- :class:`CostFunction`: protocol for callable cost functions
+- :class:`NonLocalCostFunction`: cost function using full state
+- :class:`LocalCostFunction`: cost function using local estimates
+"""
+
+
 from abc import ABC, abstractmethod
 from typing import Any, NamedTuple, Protocol
 

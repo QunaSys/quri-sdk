@@ -8,6 +8,18 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Interface (:mod:`quri_algo.problem.interface`)
+==============================================
+
+Abstract problem protocol that all algorithm targets
+must implement.
+
+Contents:
+
+- :class:`Problem`: protocol for algorithm target problems
+"""
+
 
 from typing import Protocol, TypeVar
 

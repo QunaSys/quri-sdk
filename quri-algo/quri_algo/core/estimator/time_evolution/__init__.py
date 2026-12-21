@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Time evolution (:mod:`quri_algo.core.estimator.time_evolution`)
+===============================================================
+
+Time-evolution expectation-value estimators computing
+<exp(-iHt)> via exact, Trotter, and Hadamard-test methods.
+"""
+
+
 from .exact_spectrum import ExactTimeEvolutionExpectationValueEstimator
 from .exact_unitary import ExactUnitaryTimeEvolutionHadamardTest
 from .interface import (

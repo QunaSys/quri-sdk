@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Estimator (:mod:`quri_algo.core.estimator`)
+===========================================
+
+Expectation-value estimator protocols and implementations,
+including Hadamard-test and time-evolution variants.
+"""
+
+
 from .hadamard_test import HadamardTest
 from .interface import (
     ExpectationValueEstimator,
