@@ -179,8 +179,8 @@ def convert_gate(
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         elif gate.name in _mc_single_qubit_reverse_rotation_gate_qulacs:
             base_gate = _mc_single_qubit_reverse_rotation_gate_qulacs[gate.name](
                 gate.target_indices[0], -gate.params[0]
@@ -188,15 +188,15 @@ def convert_gate(
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         elif gate.name == gate_names.MCU1:
             base_gate = qulacs.gate.U1(*gate.target_indices, *gate.params)
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         else:
             raise ValueError(f"Unimplemented gate: {gate.name}")
     elif is_single_qubit_gate_name(gate.name):

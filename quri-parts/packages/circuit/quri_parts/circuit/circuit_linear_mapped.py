@@ -111,7 +111,7 @@ class ImmutableLinearMappedParametricQuantumCircuit(ParametricQuantumCircuitProt
             circuit.extend(self)
             circuit.extend(gates)
         except ValueError:
-            return NotImplemented
+            return NotImplemented  # type: ignore[no-any-return]
         return circuit
 
     def __add__(

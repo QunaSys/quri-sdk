@@ -22,7 +22,7 @@ class CircuitFactory(Protocol):
     transpiler: Optional[CircuitTranspiler]
     qubit_count: int
 
-    @apply_transpiler  # type: ignore
+    @apply_transpiler
     @abstractmethod
     def __call__(self, *args: Any, **kwargs: Any) -> NonParametricQuantumCircuit:
         ...

@@ -12,7 +12,7 @@ import re
 from abc import abstractmethod
 from collections.abc import Collection, Iterable, Mapping, Sequence, Set
 from enum import IntEnum
-from typing import Optional, Protocol, Union, cast, runtime_checkable
+from typing import Optional, Protocol, Union, runtime_checkable
 from weakref import WeakValueDictionary
 
 from typing_extensions import TypeAlias
@@ -183,7 +183,7 @@ PauliLabel.from_str("X0 Y1 Z2")
     """
 
     def __new__(cls, arg: Iterable[tuple[int, int]] = ()) -> "PauliLabel":
-        instance = super().__new__(cls, arg)  # type: ignore
+        instance = super().__new__(cls, arg)
         pl_str = str(instance)
         if pl_str in _pauli_cache:
             return _pauli_cache[pl_str]
@@ -266,7 +266,6 @@ def pauli_label(
     elif isinstance(p, PauliLabelProvider):
         return PauliLabel.of(p)
     elif isinstance(p, Iterable):
-        p = cast(Iterable[tuple[int, int]], p)
         return PauliLabel(p)
     else:
         raise ValueError(f"Invalid argument for pauli_label: {p}")

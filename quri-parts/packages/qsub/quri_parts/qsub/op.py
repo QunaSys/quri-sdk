@@ -37,12 +37,14 @@ from dataclasses import dataclass
 from typing import (
     Any,
     Generic,
+    Mapping,
     NamedTuple,
     Optional,
     ParamSpec,
     Protocol,
     Sequence,
     TypeAlias,
+    cast,
 )
 
 from .namespace import DEFAULT, NameSpace
@@ -160,7 +162,7 @@ class OpFactory(Protocol[Params]):
     def base_id(self) -> BaseIdent:
         ...
 
-    def __call__(self, *params: Params.args) -> Op:
+    def __call__(self, *params: Params.args, **kwargs: Params.kwargs) -> Op:
         ...
 
 
@@ -227,7 +229,7 @@ class ParametricMixin(Generic[Params]):
         if self.qregs is not None:
             return self.qregs
         else:
-            return get_default_qreg_sequence(self.qubit_count_fn(*params))
+            return get_default_qreg_sequence(self.qubit_count_fn(*params, **_))
 
     def self_inverse_fn(self, *params: Params.args, **_: Params.kwargs) -> bool:
         return self.self_inverse
@@ -235,6 +237,15 @@ class ParametricMixin(Generic[Params]):
 
 class ParameterValidationError(Exception):
     ...
+
+
+def _reject_keyword_params(kwargs: Mapping[str, object]) -> None:
+    # ``Ident.params`` records positional parameters only, so a parameter passed
+    # by keyword would be missing from the identity of the resulting ``Op``.
+    if kwargs:
+        raise TypeError(
+            f"Parameters must be passed positionally, got keywords: {sorted(kwargs)}"
+        )
 
 
 class ParamOpDef(ParametricMixin[Params]):
@@ -262,14 +273,17 @@ class _ParamOpFactory(OpFactory[Params]):
     def base_id(self) -> BaseIdent:
         return (self.op_def.ns, self.op_def.name)
 
-    def __call__(self, *params: Params.args) -> Op:
-        self.op_def.validate_params(*params)
-        ident = Ident(self.op_def.ns, self.op_def.name, params=params)
-        qubit_count = self.op_def.qubit_count_fn(*params)
-        reg_count = self.op_def.reg_count_fn(*params)
+    def __call__(self, *params: Params.args, **kwargs: Params.kwargs) -> Op:
+        _reject_keyword_params(kwargs)
+        self.op_def.validate_params(*params, **kwargs)
+        ident = Ident(
+            self.op_def.ns, self.op_def.name, params=cast(tuple[Param, ...], params)
+        )
+        qubit_count = self.op_def.qubit_count_fn(*params, **kwargs)
+        reg_count = self.op_def.reg_count_fn(*params, **kwargs)
         unitary = self.op_def.unitary
-        self_inverse = self.op_def.self_inverse_fn(*params)
-        qregs = self.op_def.qregs_fn(*params)
+        self_inverse = self.op_def.self_inverse_fn(*params, **kwargs)
+        qregs = self.op_def.qregs_fn(*params, **kwargs)
         return Op(
             id=ident,
             qubit_count=qubit_count,
@@ -296,13 +310,14 @@ class SimpleParamOp(ParametricMixin[Params]):
     self_inverse: bool = False
     qregs: Sequence[QRegSpec] | None = None
 
-    def __call__(self, *params: Params.args) -> Op:
-        ident = Ident(*self.base_id, params=params)
-        qubit_count = self.qubit_count_fn(*params)
-        reg_count = self.reg_count_fn(*params)
+    def __call__(self, *params: Params.args, **kwargs: Params.kwargs) -> Op:
+        _reject_keyword_params(kwargs)
+        ident = Ident(*self.base_id, params=cast(tuple[Param, ...], params))
+        qubit_count = self.qubit_count_fn(*params, **kwargs)
+        reg_count = self.reg_count_fn(*params, **kwargs)
         unitary = self.unitary
-        self_inverse = self.self_inverse_fn(*params)
-        qregs = self.qregs_fn(*params)
+        self_inverse = self.self_inverse_fn(*params, **kwargs)
+        qregs = self.qregs_fn(*params, **kwargs)
         return Op(
             id=ident,
             qubit_count=qubit_count,

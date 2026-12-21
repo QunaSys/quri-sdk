@@ -215,7 +215,7 @@ def get_effective_active_space_core_energy(
     delta_E += 2 * trace(mo_1e_int[get_core_array_from_1e])
     delta_E += 2 * trace(trace(mo_2e_int_core_subset, axis1=0, axis2=3))
     delta_E -= 1 * trace(trace(mo_2e_int_core_subset, axis1=0, axis2=2))
-    return core_energy + delta_E
+    return cast(float, core_energy + delta_E)
 
 
 def get_effective_active_space_1e_integrals(

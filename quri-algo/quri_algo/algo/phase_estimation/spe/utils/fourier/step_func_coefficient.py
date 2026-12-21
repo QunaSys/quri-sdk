@@ -112,7 +112,7 @@ _f_tilde_cache: dict[tuple[int, float], npt.NDArray[np.complex128]] = {}
 
 def get_F_tilde(d: int, delta: float) -> npt.NDArray[np.complex128]:
     if (d, delta) in _f_tilde_cache:
-        return cast(npt.NDArray[np.complex128], _f_tilde_cache[(d, delta)].copy())
+        return _f_tilde_cache[(d, delta)].copy()
 
     M_fourier = get_M_tilde(d, delta)
     M_fourier = M_fourier[0 : d + 1]
@@ -122,7 +122,7 @@ def get_F_tilde(d: int, delta: float) -> npt.NDArray[np.complex128]:
     normalized_coeff = normalized_coeff / normalized_coeff[0] * 0.5
     normalized_coeff = _get_minus_k_F_tilde_coefficient(normalized_coeff)
     _f_tilde_cache[(d, delta)] = normalized_coeff.copy()
-    return cast(npt.NDArray[np.complex128], normalized_coeff)
+    return normalized_coeff
 
 
 def get_k_from_idx(idx: int, d: int) -> int:

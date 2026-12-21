@@ -59,7 +59,7 @@ class SimpleSubResolver(SubResolver, Generic[Params]):
         if isinstance(self.sub, Sub):
             return self.sub
         else:
-            return self.sub(*cast(Params.args, op.id.params))
+            return cast(Callable[..., Sub], self.sub)(*op.id.params)
 
 
 def _get_base_id(op: Op | OpFactory[Params] | BaseIdent) -> BaseIdent:
