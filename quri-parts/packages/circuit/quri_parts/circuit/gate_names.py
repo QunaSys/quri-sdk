@@ -147,6 +147,14 @@ MC_GATE_NAMES: set[MCGateNameType] = {
 
 
 def is_mc_gate_name(gate_name: str) -> TypeGuard[MCGateNameType]:
+    """Check whether the name identifies a multi-controlled gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is in ``MC_GATE_NAMES``.
+    """
     return gate_name in MC_GATE_NAMES
 
 
@@ -174,6 +182,14 @@ SINGLE_QUBIT_GATE_NAMES: set[SingleQubitGateNameType] = {
 
 
 def is_single_qubit_gate_name(gate_name: str) -> TypeGuard[SingleQubitGateNameType]:
+    """Check whether the name identifies a single-qubit gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is in ``SINGLE_QUBIT_GATE_NAMES``.
+    """
     return gate_name in SINGLE_QUBIT_GATE_NAMES
 
 
@@ -191,6 +207,14 @@ TWO_QUBIT_GATE_NAMES: set[TwoQubitGateNameType] = {CNOT, CZ, SWAP}
 
 
 def is_two_qubit_gate_name(gate_name: str) -> TypeGuard[TwoQubitGateNameType]:
+    """Check whether the name identifies a two-qubit gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``CNOT``, ``CZ``, or ``SWAP``.
+    """
     return gate_name in TWO_QUBIT_GATE_NAMES
 
 
@@ -202,6 +226,14 @@ THREE_QUBIT_GATE_NAMES: set[ThreeQubitGateNameType] = {TOFFOLI}
 
 
 def is_three_qubit_gate_name(gate_name: str) -> TypeGuard[ThreeQubitGateNameType]:
+    """Check whether the name identifies a three-qubit gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``TOFFOLI``.
+    """
     return gate_name in THREE_QUBIT_GATE_NAMES
 
 
@@ -220,6 +252,14 @@ MULTI_QUBIT_GATE_NAMES: set[MultiQubitGateNameType] = {
 
 
 def is_multi_qubit_gate_name(gate_name: str) -> TypeGuard[MultiQubitGateNameType]:
+    """Check whether the name identifies a Pauli product or rotation.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``Pauli`` or ``PauliRotation``.
+    """
     return gate_name in MULTI_QUBIT_GATE_NAMES
 
 
@@ -253,6 +293,15 @@ NonParametricGateNameType: TypeAlias = Union[
 
 
 def is_non_parametric_gate_name(gate_name: str) -> TypeGuard[NonParametricGateNameType]:
+    """Check whether the name belongs to ``NonParametricGateNameType``.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` for single-, two-, and three-qubit gate names, ``Pauli``,
+        ``PauliRotation``, and ``Permutation``.
+    """
     return gate_name in (
         SINGLE_QUBIT_GATE_NAMES
         | TWO_QUBIT_GATE_NAMES
@@ -272,6 +321,14 @@ UNITARY_MATRIX_GATE_NAMES: set[UnitaryMatrixGateNameType] = {
 
 
 def is_unitary_matrix_gate_name(gate_name: str) -> TypeGuard[UnitaryMatrixGateNameType]:
+    """Check whether the name identifies a unitary matrix gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``UnitaryMatrix``.
+    """
     return gate_name in UNITARY_MATRIX_GATE_NAMES
 
 
@@ -296,6 +353,14 @@ PARAMETRIC_GATE_NAMES: set[ParametricGateNameType] = {
 
 
 def is_parametric_gate_name(gate_name: str) -> TypeGuard[ParametricGateNameType]:
+    """Check whether the name identifies a parametric gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is in ``PARAMETRIC_GATE_NAMES``.
+    """
     return gate_name in PARAMETRIC_GATE_NAMES
 
 
@@ -316,6 +381,14 @@ PAULI_NAMES: set[PauliNameType] = {
 
 
 def is_pauli_name(gate_name: str) -> TypeGuard[PauliNameType]:
+    """Check whether the name identifies a Pauli gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is ``X``, ``Y``, ``Z``, or ``Pauli``.
+    """
     return gate_name in PAULI_NAMES
 
 
@@ -382,4 +455,12 @@ GATE_NAMES: set[GateNameType] = (
 
 
 def is_gate_name(gate_name: str) -> TypeGuard[GateNameType]:
+    """Check whether the name identifies a known QURI Parts gate.
+
+    Args:
+        gate_name: Name to check.
+
+    Returns:
+        ``True`` if the name is in ``GATE_NAMES``.
+    """
     return gate_name in GATE_NAMES
