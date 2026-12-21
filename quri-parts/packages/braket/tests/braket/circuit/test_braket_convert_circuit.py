@@ -12,12 +12,14 @@ from collections.abc import Mapping
 from typing import Callable, Type, cast
 
 import numpy as np
+import pytest
 from braket.circuits import Circuit, Gate, Instruction
 
 from quri_parts.braket.circuit import convert_circuit, convert_gate
 from quri_parts.circuit import (
     LinearMappedParametricQuantumCircuit,
     ParametricQuantumCircuit,
+    PermutationTable,
     QuantumCircuit,
     QuantumGate,
     gates,
@@ -269,3 +271,9 @@ def test_convert_kak_unitary_matrix() -> None:
         target / (target[0, 0] / abs(target[0, 0])),
         expect / (expect[0, 0] / abs(expect[0, 0])),
     )
+
+
+def test_permutation_gate_not_supported() -> None:
+    gate = gates.Permutation((0, 1), PermutationTable([1, 2, 3, 0]))
+    with pytest.raises(ValueError, match="Permutation gates are not supported"):
+        convert_gate(gate)

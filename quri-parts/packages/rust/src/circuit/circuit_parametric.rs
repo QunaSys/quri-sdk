@@ -134,6 +134,7 @@ impl ImmutableParametricQuantumCircuit {
                     QuantumGate::Measurement(q1, c1) => {
                         QuantumGate::Measurement(q1.clone(), c1.clone())
                     }
+                    QuantumGate::Permutation(g) => QuantumGate::Permutation(g.clone()),
                     QuantumGate::Other(other) => QuantumGate::Other(other.clone()),
                 })
             })
@@ -462,16 +463,16 @@ impl ImmutableParametricQuantumCircuit {
     }
 
     #[pyo3(name = "__hash__")]
-    fn py_hash(&self) -> u64 {
+    fn py_hash(&self) -> PyResult<u64> {
         use std::collections::hash_map::DefaultHasher;
         use std::hash::{Hash, Hasher};
         let mut hasher = DefaultHasher::new();
         self.qubit_count.to_le_bytes().hash(&mut hasher);
         self.cbit_count.to_le_bytes().hash(&mut hasher);
         for gate in &self.gates.0 {
-            crate::circuit::gate::py_hash_maybe_unbound(gate).hash(&mut hasher);
+            crate::circuit::gate::py_hash_maybe_unbound(gate)?.hash(&mut hasher);
         }
-        hasher.finish()
+        Ok(hasher.finish())
     }
 }
 
@@ -959,7 +960,7 @@ impl ImmutableBoundParametricQuantumCircuit {
     }
 
     #[pyo3(name = "__hash__")]
-    fn py_hash(slf: PyRef<'_, Self>) -> u64 {
+    fn py_hash(slf: PyRef<'_, Self>) -> PyResult<u64> {
         use std::collections::hash_map::DefaultHasher;
         use std::hash::{Hash, Hasher};
         let mut hasher = DefaultHasher::new();
@@ -969,7 +970,7 @@ impl ImmutableBoundParametricQuantumCircuit {
         super_ref.qubit_count.to_le_bytes().hash(&mut hasher);
         super_ref.cbit_count.to_le_bytes().hash(&mut hasher);
         for gate in &super_ref.gates.0 {
-            crate::circuit::gate::py_hash(gate).hash(&mut hasher);
+            crate::circuit::gate::py_hash(gate)?.hash(&mut hasher);
         }
 
         // Hash the parameter bindings in a deterministic order
@@ -980,7 +981,7 @@ impl ImmutableBoundParametricQuantumCircuit {
             value.to_bits().hash(&mut hasher);
         }
 
-        hasher.finish()
+        Ok(hasher.finish())
     }
 }
 

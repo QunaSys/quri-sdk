@@ -36,6 +36,7 @@ from quri_parts.circuit.gate_names import (
     is_mc_gate_name,
     is_multi_qubit_gate_name,
     is_parametric_gate_name,
+    is_permutation_gate_name,
     is_single_qubit_gate_name,
     is_three_qubit_gate_name,
     is_two_qubit_gate_name,
@@ -167,6 +168,31 @@ def _dense_matrix_gate_qulacs(
     )
 
 
+def _permutation_gate_qulacs(gate: QuantumGate) -> qulacs.QuantumGateBase:
+    # Qulacs sparse gates take no controls, so the controls are part of the matrix:
+    # 2**(k + c) columns. This suits small gates only.
+    import numpy as np
+    from scipy.sparse import csc_matrix
+
+    table = gate.permutation
+    assert table is not None
+    k = len(gate.target_indices)
+    c = len(gate.control_indices)
+    dim = 1 << (k + c)
+    cols = np.arange(dim, dtype=np.int64)
+    rows = cols.copy()
+    data = np.ones(dim, dtype=np.complex128)
+    cv = sum(v << j for j, v in enumerate(gate.control_values))
+    active = cols[(cols >> k) == cv]
+    out = (cv << k) | table.table[active & ((1 << k) - 1)].astype(np.int64)
+    rows[active] = out
+    if table.diagonal is not None:
+        data[active] = table.diagonal[out & ((1 << k) - 1)]
+    matrix = csc_matrix((data, (rows, cols)), shape=(dim, dim))
+    indices = [*gate.target_indices, *gate.control_indices]
+    return qulacs.gate.SparseMatrix(indices, matrix)  # type: ignore
+
+
 def convert_gate(
     gate: QuantumGate,
 ) -> qulacs.QuantumGateBase:
@@ -179,8 +205,8 @@ def convert_gate(
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         elif gate.name in _mc_single_qubit_reverse_rotation_gate_qulacs:
             base_gate = _mc_single_qubit_reverse_rotation_gate_qulacs[gate.name](
                 gate.target_indices[0], -gate.params[0]
@@ -188,15 +214,15 @@ def convert_gate(
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         elif gate.name == gate_names.MCU1:
             base_gate = qulacs.gate.U1(*gate.target_indices, *gate.params)
             base_gate = to_matrix_gate(base_gate)
             for ctrl in gate.control_indices:
                 assert isinstance(ctrl, int), f"ctrl should be int. actual={ctrl}"
-                base_gate.add_control_qubit(ctrl, 1)  # type: ignore
-            return base_gate
+                base_gate.add_control_qubit(ctrl, 1)
+            return cast(qulacs.QuantumGateBase, base_gate)
         else:
             raise ValueError(f"Unimplemented gate: {gate.name}")
     elif is_single_qubit_gate_name(gate.name):
@@ -240,6 +266,8 @@ def convert_gate(
             assert False, "Unreachable"
     elif is_unitary_matrix_gate_name(gate.name):
         return _dense_matrix_gate_qulacs(gate.target_indices, gate.unitary_matrix)
+    elif is_permutation_gate_name(gate.name):
+        return _permutation_gate_qulacs(gate)
     elif is_parametric_gate_name(gate.name):
         raise ValueError("Parametric gates are not supported")
     else:

@@ -22,12 +22,10 @@ Contents:
 - :class:`TimeEvolutionOpFactory`: protocol for time-evolution Op builders
 """
 
-from typing import Any, Protocol
+from typing import Protocol
 
 from quri_parts.qsub.op import OpFactory
 
-from quri_algo.problem import QubitHamiltonian
 
-
-class TimeEvolutionOpFactory(OpFactory[QubitHamiltonian, float, Any], Protocol):
+class TimeEvolutionOpFactory(OpFactory[...], Protocol):
     ...

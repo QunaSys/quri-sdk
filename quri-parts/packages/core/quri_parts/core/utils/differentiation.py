@@ -9,7 +9,7 @@
 # limitations under the License.
 
 from abc import abstractmethod
-from typing import Callable, Protocol, Sequence, TypeVar, Union
+from typing import Callable, Protocol, Sequence, TypeVar
 
 from typing_extensions import TypeAlias
 
@@ -54,7 +54,7 @@ class DifferentiableObjectProtocol(Protocol):
         ...
 
     @abstractmethod
-    def __truediv__(self: _T, other: Union[int, float, complex]) -> _T:
+    def __truediv__(self: _T, other: float) -> _T:
         ...
 
 

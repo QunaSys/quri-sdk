@@ -66,7 +66,7 @@ class TestOpDef:
 
 class TestParametricOpDef:
     def test_parametric_op_minimal(self) -> None:
-        class _D(ParamOpDef[None]):
+        class _D(ParamOpDef[[]]):
             name = "FooBar"
             qubit_count = 3
 
@@ -78,7 +78,7 @@ class TestParametricOpDef:
         assert op.unitary
 
     def test_parametric_unitary(self) -> None:
-        class _D(ParamUnitaryDef[None]):
+        class _D(ParamUnitaryDef[[]]):
             name = "FooBar"
             qubit_count = 3
 
@@ -90,7 +90,7 @@ class TestParametricOpDef:
         assert op.unitary
 
     def test_parametric_non_unitary(self) -> None:
-        class _D(ParamNonUnitaryDef[None]):
+        class _D(ParamNonUnitaryDef[[]]):
             name = "FooBar"
             qubit_count = 3
 

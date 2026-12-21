@@ -8,6 +8,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Circuit (:mod:`quri_parts.circuit`)
+===================================
+
+Public API surface for the QURI Parts circuit package.
+
+Re-exports core circuit primitives, gate factories, parametric circuit
+classes, parameter mapping utilities, and convenience helpers so that
+users can write ``from quri_parts.circuit import ...`` for everyday use.
+"""
+
 from .circuit import (
     GateSequence,
     ImmutableQuantumCircuit,
@@ -55,6 +66,7 @@ from .gates import (
     ParametricRZ,
     Pauli,
     PauliRotation,
+    Permutation,
     S,
     Sdag,
     SingleQubitUnitaryMatrix,
@@ -78,6 +90,7 @@ from .parameter_mapping import (
     ParameterMapping,
     ParameterOrLinearFunction,
 )
+from .permutation import PermutationTable
 from .utils.circuit_drawer import draw_circuit
 
 #: A placeholder representing a constant term.
@@ -112,6 +125,8 @@ __all__ = [
     "U2",
     "U3",
     "UnitaryMatrix",
+    "Permutation",
+    "PermutationTable",
     "SingleQubitUnitaryMatrix",
     "TwoQubitUnitaryMatrix",
     "CNOT",

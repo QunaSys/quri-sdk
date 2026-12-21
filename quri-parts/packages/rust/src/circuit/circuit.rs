@@ -152,16 +152,16 @@ impl ImmutableQuantumCircuit {
     }
 
     #[pyo3(name = "__hash__")]
-    fn py_hash(&self) -> u64 {
+    fn py_hash(&self) -> PyResult<u64> {
         use std::collections::hash_map::DefaultHasher;
         use std::hash::{Hash, Hasher};
         let mut hasher = DefaultHasher::new();
         self.qubit_count.to_le_bytes().hash(&mut hasher);
         self.cbit_count.to_le_bytes().hash(&mut hasher);
         for gate in &self.gates.0 {
-            crate::circuit::gate::py_hash(gate).hash(&mut hasher);
+            crate::circuit::gate::py_hash(gate)?.hash(&mut hasher);
         }
-        hasher.finish()
+        Ok(hasher.finish())
     }
 
     fn freeze(slf: Bound<'_, Self>) -> PyResult<Bound<'_, Self>> {
@@ -205,7 +205,7 @@ impl ImmutableQuantumCircuit {
     }
 
     fn inverse(slf: PyRef<'_, Self>) -> PyResult<Py<QuantumCircuit>> {
-        let inverse = crate::circuit::inverse::inverse_circuit(&slf);
+        let inverse = crate::circuit::inverse::inverse_circuit(&slf)?;
         Py::new(slf.py(), (QuantumCircuit(), inverse))
     }
 

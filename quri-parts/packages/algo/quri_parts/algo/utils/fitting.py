@@ -58,7 +58,9 @@ def polynomial_fitting(
         at the input point of the fitted function (can be accessed with :attr:`.value`).
     """
 
-    fitted_params = list(Polynomial.fit(x_data, y_data, order).convert().coef)
+    fitted_params = cast(
+        list[float], list(Polynomial.fit(x_data, y_data, order).convert().coef)
+    )
     fitted_value = cast(float, Polynomial(fitted_params)(point))
     return FittedResult(parameters=fitted_params, value=fitted_value)
 

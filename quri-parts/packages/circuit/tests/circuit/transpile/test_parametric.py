@@ -172,7 +172,7 @@ def _assert_param_map_name_equal(
             assert xv == yv
         else:
             for (xvp, xvv), (yvp, yvv) in zip(
-                cast(LinearParameterFunction, xv).items(),
+                xv.items(),
                 cast(LinearParameterFunction, yv).items(),
             ):
                 assert xvp.name == yvp.name

@@ -320,11 +320,13 @@ class ParamSubDef(ParametricMixin[Params]):
 def param_sub(sub_def: type[ParamSubDef[Params]]) -> SubFactory[Params]:
     d = sub_def()
 
-    def s(*params: Params.args, **_: Params.kwargs) -> Sub:
+    def s(*params: Params.args, **kwargs: Params.kwargs) -> Sub:
         builder = SubBuilder(
-            d.qubit_count_fn(*params), d.reg_count_fn(*params), d.qregs_fn(*params)
+            d.qubit_count_fn(*params, **kwargs),
+            d.reg_count_fn(*params, **kwargs),
+            d.qregs_fn(*params, **kwargs),
         )
-        d.sub(builder, *params)
+        d.sub(builder, *params, **kwargs)
         return builder.build()
 
     return s

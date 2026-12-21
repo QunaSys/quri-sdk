@@ -1,5 +1,7 @@
 from typing import Any, Optional, Sequence, Tuple
 
+from quri_parts.circuit.permutation import PermutationTable
+
 class QuantumGate:
     def __init__(
         self,
@@ -10,6 +12,8 @@ class QuantumGate:
         params: Sequence[float] = [],
         pauli_ids: Sequence[int] = [],
         unitary_matrix: Optional[Sequence[Sequence[complex]]] = None,
+        control_values: Sequence[int] = [],
+        permutation: Optional[PermutationTable] = None,
     ) -> None: ...
     def __repr__(self) -> str: ...
     def __reduce__(self) -> Tuple[type, Any]: ...
@@ -28,6 +32,10 @@ class QuantumGate:
     def pauli_ids(self) -> Sequence[int]: ...
     @property
     def unitary_matrix(self) -> Sequence[Sequence[complex]]: ...
+    @property
+    def control_values(self) -> Sequence[int]: ...
+    @property
+    def permutation(self) -> Optional[PermutationTable]: ...
 
 class ParametricQuantumGate:
     def __init__(

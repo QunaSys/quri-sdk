@@ -8,11 +8,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Parameter mapping (:mod:`quri_parts.circuit.parameter_mapping`)
+===============================================================
+
+Maps circuit-level parameters to gate-level parameters,
+supporting arbitrary and linear (affine) transforms.
+
+Contents:
+
+- :class:`ParameterMapping`: abstract parameter-mapping protocol
+- :class:`ParameterMappingBase`: base class for mapping implementations
+- :class:`LinearParameterMapping`: affine parameter mapping
+"""
+
+
 from abc import ABC, abstractproperty
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from types import MappingProxyType
-from typing import Callable, Protocol, Union, cast
+from typing import Callable, Protocol, Union
 
 from typing_extensions import TypeAlias
 
@@ -260,7 +275,6 @@ class LinearParameterMapping(ParameterMappingBase):
                     return False
                 used_in_params.append(mapping)
             else:
-                mapping = cast(LinearParameterFunction, mapping)
                 if (
                     len(mapping) != 1
                     or next(iter(mapping.values())) != 1.0

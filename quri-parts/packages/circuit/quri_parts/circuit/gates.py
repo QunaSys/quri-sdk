@@ -8,11 +8,28 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from typing import Any, Literal, Sequence
+"""
+Gate factory functions (:mod:`quri_parts.circuit.gates`)
+========================================================
+
+Convenience constructors that create :class:`~QuantumGate` and
+:class:`~ParametricQuantumGate` instances for every supported gate kind,
+including multi-controlled (MC) variants.
+
+Contents:
+
+- :func:`H`, :func:`X`, :func:`CNOT`, ...: standard gate factories
+- :func:`RX`, :func:`RY`, :func:`RZ`: rotation gate factories
+- :func:`ParametricRX`, :func:`ParametricRY`: parametric factories
+- :func:`MCX`, :func:`MCZ`, ...: multi-controlled gate factories
+"""
+
+from typing import Any, Literal, Optional, Sequence
 
 from typing_extensions import deprecated
 
 from quri_parts.circuit import gate_names
+from quri_parts.circuit.permutation import PermutationTable
 from quri_parts.rust.circuit.gates import (
     CNOT,
     CZ,
@@ -173,6 +190,40 @@ Y = Y
 #: Pauli X gate represented by matrix
 #: :math:`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`
 X = X
+
+
+def Permutation(
+    target_indices: Sequence[int],
+    permutation: PermutationTable,
+    control_indices: Sequence[int] = (),
+    control_values: Optional[Sequence[int]] = None,
+) -> QuantumGate:
+    """A permutation of basis states with phases, given by a lookup table.
+
+    When every control qubit ``control_indices[j]`` holds ``control_values[j]``,
+    the gate maps ``|i>`` on the target qubits to
+    ``D[P(i)] |P(i)>``, with ``P = permutation.table`` and
+    ``D = permutation.diagonal``. Bit ``j`` of ``i`` is the value of
+    ``target_indices[j]``.
+
+    Args:
+        target_indices: The target qubits, ``permutation.qubit_count`` of them, at
+            least one.
+        permutation: The table. Gates made with the same object share it.
+        control_indices: The control qubits.
+        control_values: One 0 or 1 per control qubit. Defaults to all 1.
+    """
+    return QuantumGate(
+        name=gate_names.Permutation,
+        target_indices=target_indices,
+        control_indices=control_indices,
+        control_values=(
+            [1] * len(control_indices)
+            if control_values is None
+            else list(control_values)
+        ),
+        permutation=permutation,
+    )
 
 
 class MCXFactory:
@@ -756,6 +807,7 @@ class MeasurementFactory:
 
 
 __all__ = [
+    "Permutation",
     "XFactory",
     "YFactory",
     "ZFactory",
