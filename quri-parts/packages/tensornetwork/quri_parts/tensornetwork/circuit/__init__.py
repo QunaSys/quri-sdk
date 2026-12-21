@@ -36,6 +36,7 @@ from quri_parts.circuit.gate_names import (
     ThreeQubitGateNameType,
     TwoQubitGateNameType,
     is_gate_name,
+    is_permutation_gate_name,
     is_single_qubit_gate_name,
     is_three_qubit_gate_name,
     is_two_qubit_gate_name,
@@ -265,6 +266,8 @@ def convert_circuit(
     for gate in circuit.gates:
         if not is_gate_name(gate.name):
             raise ValueError(f"Unknown gate name: {gate.name}")
+        if is_permutation_gate_name(gate.name):
+            raise ValueError("Permutation gates are not supported by TensorNetwork.")
 
         if is_single_qubit_gate_name(gate.name):
             if gate.name in _single_qubit_gate_tensornetwork:

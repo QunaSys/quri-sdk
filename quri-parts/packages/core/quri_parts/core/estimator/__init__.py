@@ -496,7 +496,7 @@ class GeneralQuantumEstimator(Generic[_StateT, _ParametricStateT]):
     ]
 
     @overload
-    def __call__(  # type: ignore[overload-overlap]
+    def __call__(
         self,
         op: Estimatable,
         state: _StateT,

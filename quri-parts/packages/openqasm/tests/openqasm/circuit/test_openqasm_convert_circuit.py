@@ -10,7 +10,9 @@
 
 import io
 
-from quri_parts.circuit import QuantumCircuit, gates
+import pytest
+
+from quri_parts.circuit import PermutationTable, QuantumCircuit, gates
 from quri_parts.openqasm.circuit import convert_gate_to_qasm_line, convert_to_qasm
 
 
@@ -131,3 +133,9 @@ z q[6];
 c = measure q;"""
 
         assert actual == expected
+
+
+def test_permutation_gate_not_supported() -> None:
+    gate = gates.Permutation((0, 1), PermutationTable([1, 2, 3, 0]))
+    with pytest.raises(ValueError, match="Permutation gates are not supported"):
+        convert_gate_to_qasm_line(gate)

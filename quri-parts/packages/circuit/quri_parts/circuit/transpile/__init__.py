@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Transpile (:mod:`quri_parts.circuit.transpile`)
+===============================================
+
+Circuit transpilation protocols, decomposers, and
+optimisation passes.
+
+Contents:
+
+- :data:`RZSetTranspiler`: transpile to X, SqrtX, CNOT, and RZ
+- :data:`RotationSetTranspiler`: transpile to RX, RY, RZ, and CNOT
+- :class:`CliffordRZSetTranspiler`: transpile to Clifford gates, RZ, CZ, and CNOT
+- :data:`STARSetTranspiler`: transpile to the STAR architecture gate set (H, S, RZ,
+  and CNOT)
+"""
+
+
 from typing import Callable
 
 from quri_parts.circuit import gate_names
@@ -197,8 +214,8 @@ class CliffordRZSetTranspiler(SequentialTranspiler):
         )
 
 
-#: CircuitTranspiler to transpile a QuntumCircuit into another
-#: QuantumCircuit containing only basic gates for STAR architecture (H, RZ, and CNOT).
+#: CircuitTranspiler to transpile a QuntumCircuit into another QuantumCircuit
+#: containing only basic gates for STAR architecture (H, S, RZ, and CNOT).
 #: (UnitaryMatrix gate for 3 or more qubits are not decomposed.)
 STARSetTranspiler: Callable[[], CircuitTranspiler] = lambda: SequentialTranspiler(
     [

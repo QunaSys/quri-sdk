@@ -146,6 +146,8 @@ class SubBuilder:
         self._aux_reg_id = arg_reg_count
         self._aux_regs: list[Register] = []
         self._phase: float = 0
+        self._defined_qubits = set(self._qubits)
+        self._defined_registers = set(self._registers)
 
         self._arg_qregs = arg_qregs
         self._qregs = self._get_qregs()
@@ -186,10 +188,10 @@ class SubBuilder:
     def add_op(
         self, op: Op, qubits: Sequence[Qubit], regs: Sequence[Register] = ()
     ) -> None:
-        uq = set(qubits) - set(self.qubits) - set(self.aux_qubits)
+        uq = set(qubits) - self._defined_qubits
         if uq:
             raise ValueError(f"undefined qubits: {uq}")
-        ur = set(regs) - set(self.registers) - set(self.aux_registers)
+        ur = set(regs) - self._defined_registers
         if ur:
             raise ValueError(f"undefined registers: {ur}")
         if len(qubits) != len(set(qubits)):
@@ -229,6 +231,7 @@ class SubBuilder:
         qubit = Qubit(self._aux_id)
         self._aux_id += 1
         self._aux_qubits.append(qubit)
+        self._defined_qubits.add(qubit)
         return qubit
 
     def add_aux_qubit(self) -> Qubit:
@@ -252,6 +255,7 @@ class SubBuilder:
         reg = Register(self._aux_reg_id)
         self._aux_reg_id += 1
         self._aux_regs.append(reg)
+        self._defined_registers.add(reg)
         return reg
 
     def add_aux_registers(self, count: int) -> Sequence[Register]:
@@ -316,11 +320,13 @@ class ParamSubDef(ParametricMixin[Params]):
 def param_sub(sub_def: type[ParamSubDef[Params]]) -> SubFactory[Params]:
     d = sub_def()
 
-    def s(*params: Params.args, **_: Params.kwargs) -> Sub:
+    def s(*params: Params.args, **kwargs: Params.kwargs) -> Sub:
         builder = SubBuilder(
-            d.qubit_count_fn(*params), d.reg_count_fn(*params), d.qregs_fn(*params)
+            d.qubit_count_fn(*params, **kwargs),
+            d.reg_count_fn(*params, **kwargs),
+            d.qregs_fn(*params, **kwargs),
         )
-        d.sub(builder, *params)
+        d.sub(builder, *params, **kwargs)
         return builder.build()
 
     return s

@@ -8,6 +8,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Post-selection filters (:mod:`quri_parts.openfermion.utils.post_selection_filters`)
+===================================================================================
+
+Post-selection filter factories for measurement results obtained under
+different fermion-to-qubit mappings, checking electron number and
+optionally spin conservation.
+
+Contents:
+
+- :func:`create_jw_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number (and Sz) of a Jordan-Wigner state
+- :func:`create_bk_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number (and Sz) of a Bravyi-Kitaev state
+- :func:`create_scbk_electron_number_post_selection_filter_fn`: create a filter that
+  checks the electron number of a symmetry-conserving Bravyi-Kitaev state
+"""
+
 from typing import Optional
 
 from quri_parts.algo.mitigation.post_selection import PostSelectionFilterFunction

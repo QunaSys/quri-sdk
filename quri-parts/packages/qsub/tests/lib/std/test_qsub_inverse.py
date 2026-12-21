@@ -26,6 +26,7 @@ from quri_parts.qsub.lib.std import (
     X,
     Y,
     Z,
+    scoped_and_single_toffoli,
 )
 from quri_parts.qsub.lib.std.inverse import inverse_sub_resolver
 from quri_parts.qsub.namespace import NameSpace
@@ -56,11 +57,9 @@ class TestInverseSub:
         F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 2, 1)
         builder = SubBuilder(2, 1)
         q0, q1 = builder.qubits
-        (r,) = builder.registers
         builder.add_op(CNOT, (q0, q1))
         builder.add_op(S, (q1,))
         builder.add_op(CZ, (q1, q0))
-        builder.add_op(M, (q1,), (r,))
         f_sub = builder.build()
         repository = SimpleSubRepository()
         repository.register_sub(F, f_sub)
@@ -73,9 +72,7 @@ class TestInverseSub:
         assert len(sub.registers) == 1
         assert len(sub.aux_registers) == 0
         q0, q1 = sub.qubits
-        (r,) = sub.registers
         assert tuple(sub.operations) == (
-            (M, (q1,), (r,)),
             (CZ, (q1, q0), ()),
             (Inverse(S), (q1,), ()),
             (CNOT, (q0, q1), ()),
@@ -141,10 +138,9 @@ class TestInverseSub:
         F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1)
         builder = SubBuilder(1)
         (q,) = builder.qubits
-        r = builder.add_aux_register()
+        builder.add_aux_register()
         builder.add_op(H, (q,))
         builder.add_op(S, (q,))
-        builder.add_op(M, (q,), (r,))
         f_sub = builder.build()
         repository = SimpleSubRepository()
         repository.register_sub(F, f_sub)
@@ -157,13 +153,34 @@ class TestInverseSub:
         assert len(sub.registers) == 0
         assert len(sub.aux_registers) == 1
         (q,) = sub.qubits
-        (r,) = sub.aux_registers
         assert tuple(sub.operations) == (
-            (M, (q,), (r,)),
             (Inverse(S), (q,), ()),
             (H, (q,), ()),
         )
         assert sub.phase == 0
+
+    def test_inverse_sub_with_measurement_raises(self) -> None:
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1, 1)
+        builder = SubBuilder(1, 1)
+        builder.add_op(H, builder.qubits)
+        builder.add_op(M, builder.qubits, builder.registers)
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        with pytest.raises(ValueError, match="non-unitary"):
+            inverse_sub_resolver(Inverse(F), repository)
+
+    def test_inverse_sub_with_conditional_raises(self) -> None:
+        # Reversed M, Cbz, Label would branch before measuring.
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 2)
+        builder = SubBuilder(2)
+        with scoped_and_single_toffoli(builder, *builder.qubits):
+            pass
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        with pytest.raises(ValueError):
+            inverse_sub_resolver(Inverse(F), repository)
 
     def test_inverse_global_phase(self) -> None:
         F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 1, 0)

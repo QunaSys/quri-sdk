@@ -121,7 +121,12 @@ def get_inverted_sub(target_sub: Sub) -> Sub:
         elif o.unitary:
             io = Inverse(o)
         else:
-            io = o
+            # A non-unitary op (M, Cbz, Label) has no inverse, and reversing it
+            # in place puts a branch before the M that sets its condition.
+            raise ValueError(
+                f"Cannot invert a Sub holding the non-unitary op {o}; register an"
+                " explicit inverse resolver for the target op instead."
+            )
         builder.add_op(io, qubits, regs)
     phase = target_sub.phase
     builder.add_phase(-phase)
@@ -197,6 +202,8 @@ def inverse_multicontrolled_resolver(op: Op, repository: SubRepository) -> Sub:
     assert target.base_id == MultiControlled.base_id
     inner_op, control_bits, control_value = target.id.params
     assert isinstance(inner_op, Op)
+    assert isinstance(control_bits, int)
+    assert isinstance(control_value, int)
     builder = SubBuilder(op.qubit_count, op.reg_count, op.qregs)
     builder.add_op(
         MultiControlled(Inverse(inner_op), control_bits, control_value), builder.qubits

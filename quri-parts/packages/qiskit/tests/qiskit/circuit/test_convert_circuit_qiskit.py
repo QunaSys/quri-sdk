@@ -13,6 +13,7 @@ from typing import Callable, Type, cast
 
 import numpy as np
 import numpy.typing as npt
+import pytest
 import qiskit.circuit.library as qgate
 import qiskit.quantum_info as qi
 from qiskit import qasm3
@@ -20,7 +21,7 @@ from qiskit.circuit import QuantumCircuit as QiskitQuantumCircuit
 from qiskit.circuit.gate import Gate as QiskitGate
 from qiskit.circuit.library import UnitaryGate
 
-from quri_parts.circuit import QuantumCircuit, QuantumGate, gates
+from quri_parts.circuit import PermutationTable, QuantumCircuit, QuantumGate, gates
 from quri_parts.circuit.transpile import TwoQubitUnitaryMatrixKAKTranspiler
 from quri_parts.qiskit.circuit import convert_circuit, convert_gate
 
@@ -271,3 +272,9 @@ def test_convert_circuit_with_measurement() -> None:
 
     # Gate order and number of registers remain same.
     assert qasm3.dumps(converted) == qasm3.dumps(expected)
+
+
+def test_permutation_gate_not_supported() -> None:
+    gate = gates.Permutation((0, 1), PermutationTable([1, 2, 3, 0]))
+    with pytest.raises(ValueError, match="Permutation gates are not supported"):
+        convert_gate(gate)

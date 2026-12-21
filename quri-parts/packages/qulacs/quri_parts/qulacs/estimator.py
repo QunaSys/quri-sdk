@@ -55,7 +55,7 @@ from quri_parts.qulacs.circuit.compiled_circuit import (
 )
 
 from .circuit import convert_circuit, convert_parametric_circuit
-from .circuit.noise import convert_circuit_with_noise_model
+from .circuit.noise import convert_circuit_for_density_matrix
 from .operator import convert_operator
 from .types import QulacsParametricStateT, QulacsStateT
 from .utils import cast_to_list
@@ -260,7 +260,7 @@ def create_qulacs_density_matrix_estimator(
     ) -> Estimate[complex]:
         if operator == zero():
             return _Estimate(value=0.0)
-        circuit = convert_circuit_with_noise_model(state.circuit, model)
+        circuit = convert_circuit_for_density_matrix(state.circuit, model)
         qs_state = qulacs.DensityMatrix(state.qubit_count)
         if isinstance(state, QuantumStateVector):
             qs_state.load(cast_to_list(state.vector))
@@ -295,7 +295,7 @@ def create_qulacs_density_matrix_concurrent_estimator(
     def _estimate_single_state_sequentially(
         state: QulacsStateT, operators: Sequence[Estimatable]
     ) -> Sequence[Estimate[complex]]:
-        circuit = convert_circuit_with_noise_model(state.circuit, model)
+        circuit = convert_circuit_for_density_matrix(state.circuit, model)
         qubit_count = state.qubit_count
         qs_state = qulacs.DensityMatrix(qubit_count)
         if isinstance(state, QuantumStateVector):
@@ -342,7 +342,7 @@ def create_qulacs_density_matrix_concurrent_parametric_estimator(
         estimates = []
         for param in params:
             circuit = parametric_circuit.bind_parameters(param)
-            qs_circuit = convert_circuit_with_noise_model(circuit, model)
+            qs_circuit = convert_circuit_for_density_matrix(circuit, model)
             qs_state = qulacs.DensityMatrix(qubit_count)
             if isinstance(state, (QuantumStateVector, ParametricQuantumStateVector)):
                 qs_state.load(cast_to_list(state.vector))

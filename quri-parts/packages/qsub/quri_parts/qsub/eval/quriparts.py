@@ -179,7 +179,7 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
 
     def reset(self) -> None:
         self._gates: list[QuantumGate] = []
-        self._qubit_map_stack: list[dict[Qubit, Qubit]] = []
+        self._qubit_map_undo: list[list[tuple[Qubit, Optional[Qubit]]]] = []
         self._qubit_map: Optional[dict[Qubit, Qubit]] = None
         self._allocator: Optional[QubitAllocator] = None
         self._cache: dict[
@@ -203,15 +203,20 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         circ.extend(self._gates)
         return circ
 
-    def _update_qubit_map(self) -> None:
-        self._qubit_map = {}
+    def _push_qubit_map(self, qubit_map: Mapping[Qubit, Qubit]) -> None:
+        assert self._qubit_map is not None
+        self._qubit_map_undo.append([(k, self._qubit_map.get(k)) for k in qubit_map])
+        self._qubit_map.update(
+            {k: self._qubit_map.get(v, v) for k, v in qubit_map.items()}
+        )
 
-        for qubit_map in reversed(self._qubit_map_stack):
-            rep = self._qubit_map.copy()
-            for k, v in self._qubit_map.items():
-                if v in qubit_map:
-                    rep[k] = qubit_map[v]
-            self._qubit_map = qubit_map | rep
+    def _pop_qubit_map(self) -> None:
+        assert self._qubit_map is not None
+        for k, v in self._qubit_map_undo.pop():
+            if v is None:
+                del self._qubit_map[k]
+            else:
+                self._qubit_map[k] = v
 
     def enter_sub(
         self,
@@ -222,11 +227,11 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
     ) -> bool:
         if self._allocator is None:
             self._allocator = QubitAllocator()
-            self._qubit_map_stack.append(dict(self._allocator.allocate_map(sub.qubits)))
+            self._qubit_map = {}
+            self._push_qubit_map(self._allocator.allocate_map(sub.qubits))
         else:
-            self._qubit_map_stack.append(dict(zip(sub.qubits, qubits)))
-        self._qubit_map_stack.append(dict(self._allocator.allocate_map(sub.aux_qubits)))
-        self._update_qubit_map()
+            self._push_qubit_map(dict(zip(sub.qubits, qubits)))
+        self._push_qubit_map(self._allocator.allocate_map(sub.aux_qubits))
 
         assert self._qubit_map is not None
         mapped_qs = tuple(self._qubit_map[q].uid for q in sub.qubits)
@@ -248,15 +253,40 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         if self._allocator is None:
             raise ValueError("Uninitialized allocator")
         self._allocator.free_last(len(sub.aux_qubits))
-        self._qubit_map_stack.pop()
-        self._qubit_map_stack.pop()
-        self._update_qubit_map()
+        self._pop_qubit_map()
+        self._pop_qubit_map()
 
         if enter_sub:
             gates = self._gate_stack.pop()
             self._cache[self._arg_stack.pop()] = gates
             if self._gate_stack:
                 self._gate_stack[-1].extend(gates)
+
+    def convert_op(
+        self,
+        op: Op,
+        qubits: Sequence[Qubit],
+        regs: Sequence[Register],
+        qubit_map: Mapping[Qubit, Qubit],
+    ) -> QuantumGate:
+        """Convert one primitive op to a gate.
+
+        Override this in a subclass to emit other gates for some ops, for
+        example a ``Permutation`` gate for an op that has a lookup table.
+        The returned gates take part in the per-sub gate cache like any
+        other gate.
+
+        Args:
+            op: The primitive op.
+            qubits: The op's qubits, before ``qubit_map``.
+            regs: The op's classical registers.
+            qubit_map: Maps the op's qubits to circuit qubits; ``uid`` of the
+                mapped qubit is the circuit qubit index.
+
+        Returns:
+            The gate.
+        """
+        return convert_op(op, qubits, regs, qubit_map)
 
     def primitive(
         self,
@@ -268,7 +298,7 @@ class QURIPartsEvaluatorHooks(EvaluatorHooks[QuantumCircuit]):
         if self._qubit_map is None:
             raise ValueError("Uninitialized qubit mapping")
 
-        g = convert_op(mop.op, qubits, regs, self._qubit_map)
+        g = self.convert_op(mop.op, qubits, regs, self._qubit_map)
         self._gates.append(g)
 
         self._gate_stack[-1].append(g)
