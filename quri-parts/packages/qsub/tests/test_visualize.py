@@ -22,18 +22,21 @@ from quri_parts.qsub.eval.subwiseprofile import (
 from quri_parts.qsub.lib.std import (
     CNOT,
     CZ,
+    RZ,
     SWAP,
     Cbz,
     Controlled,
     H,
+    Inverse,
     M,
     MultiControlled,
+    S,
     Toffoli,
     X,
     conditional,
 )
 from quri_parts.qsub.namespace import NameSpace
-from quri_parts.qsub.op import Ident
+from quri_parts.qsub.op import Ident, Op
 from quri_parts.qsub.qubit import Qubit
 from quri_parts.qsub.register import Register
 from quri_parts.qsub.sub import Sub, SubBuilder
@@ -151,6 +154,39 @@ class TestOpToVisData:
             "SWAP",
             [6, 1],
             [ControlBitInfo(i, c) for i, c in [(4, 1), (2, 0), (3, 1), (5, 0)]],
+        )
+
+    def test_inverse_gate(self) -> None:
+        qft = Op.from_qubit_count(_ident("QFT"), 2)
+        d = op_to_vis_data(Inverse(qft), (Qubit(2), Qubit(3)), ())
+        assert d == GateData("QFT\u207b\u00b9", [2, 3], [])
+
+    def test_inverse_gate_with_params(self) -> None:
+        d = op_to_vis_data(Inverse(RZ(0.5)), (Qubit(2),), ())
+        assert d == GateData("RZ<0.5>\u207b\u00b9", [2], [])
+
+    def test_inverse_of_self_inverse_gate(self) -> None:
+        d = op_to_vis_data(Inverse(CNOT), (Qubit(4), Qubit(2)), ())
+        assert d == GateData("CNOT", [2], [ControlBitInfo(4, 1)])
+
+    def test_double_inverse_gate(self) -> None:
+        d = op_to_vis_data(Inverse(Inverse(S)), (Qubit(2),), ())
+        assert d == GateData("S", [2], [])
+
+    def test_controlled_inverse_gate(self) -> None:
+        expected = GateData("S\u207b\u00b9", [2], [ControlBitInfo(4, 1)])
+        qubits = (Qubit(4), Qubit(2))
+        assert op_to_vis_data(Controlled(Inverse(S)), qubits, ()) == expected
+        assert op_to_vis_data(Inverse(Controlled(S)), qubits, ()) == expected
+
+    def test_inverse_multi_controlled_gate(self) -> None:
+        d = op_to_vis_data(
+            Inverse(MultiControlled(S, 2, 0b01)),
+            (Qubit(4), Qubit(1), Qubit(2)),
+            (),
+        )
+        assert d == GateData(
+            "S\u207b\u00b9", [2], [ControlBitInfo(4, 1), ControlBitInfo(1, 0)]
         )
 
     def test_controlled_cnot_gate(self) -> None:

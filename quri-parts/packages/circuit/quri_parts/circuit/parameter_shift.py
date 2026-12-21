@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Parameter shift (:mod:`quri_parts.circuit.parameter_shift`)
+===========================================================
+
+Data structures for parameter-shift gradient rules applied
+to parametric quantum circuits.
+
+Contents:
+
+- :class:`ParameterShiftsAndCoef`: shift vector paired with its coefficient
+- :class:`ShiftedParameters`: parameter shifts and coefficients from the shift rule
+"""
+
+
 import math
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass

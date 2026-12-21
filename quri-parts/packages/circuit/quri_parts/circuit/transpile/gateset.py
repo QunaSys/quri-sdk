@@ -8,6 +8,30 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Gateset (:mod:`quri_parts.circuit.transpile.gateset`)
+=====================================================
+
+Transpilers that convert gate sets (e.g. Clifford gates,
+rotation axes) to target-native equivalents.
+
+Contents:
+
+- :class:`CliffordConversionTranspiler`: rewrite Clifford gates to a target set
+- :class:`RZ2RXRYTranspiler`: RZ to RX + RY
+- :class:`RY2RXRZTranspiler`: RY to RX + RZ
+- :class:`RX2RYRZTranspiler`: RX to RY + RZ
+- :class:`RX2RZHTranspiler`: RX to RZ + H
+- :class:`RY2RZHTranspiler`: RY to RZ + H
+- :class:`ParametricRX2RZHTranspiler`: parametric RX to RZ + H
+- :class:`ParametricRY2RZHTranspiler`: parametric RY to RZ + H
+- :class:`IdentityTranspiler`: return the input circuit unchanged
+- :class:`RotationConversionTranspiler`: convert between RX, RY, and RZ
+- :class:`GateSetConversionTranspiler`: convert a circuit to a given gate set
+- :class:`CliffordTSetTranspiler`: transpile to Clifford gates, T, and Tdag
+"""
+
+
 from collections.abc import Iterable, Mapping, Sequence
 from functools import lru_cache
 from math import pi
