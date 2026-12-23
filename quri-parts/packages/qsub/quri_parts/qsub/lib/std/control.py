@@ -42,7 +42,7 @@ from quri_parts.qsub.op import (
     param_op,
 )
 from quri_parts.qsub.qubit import Qubit
-from quri_parts.qsub.register import CTRL_QNAME, QRegSpec
+from quri_parts.qsub.register import CTRL_QNAME, QRegSpec, Register
 from quri_parts.qsub.resolve import (
     SimpleSubRepository,
     SubRepository,
@@ -54,7 +54,9 @@ from quri_parts.qsub.sub import Sub, SubBuilder
 
 from . import NS
 from .cnot import CNOT
+from .conditional import Cbz, Label
 from .cz import CZ
+from .measure import M
 from .rotation import RX, RY, RZ, Phase
 from .single_clifford import H, S, Sdag, SqrtX, SqrtXdag, SqrtY, SqrtYdag, X, Y, Z
 from .swap import SWAP
@@ -94,6 +96,88 @@ Controlled: OpFactory[Op] = param_op(_Controlled)
 # Sub resolver definitions
 
 
+def _keeps_basis_state(o: Op, pos: int) -> bool:
+    """Return whether ``o`` keeps its qubit at ``pos`` in a computational basis
+    state.
+
+    Args:
+        o: The op to check.
+        pos: The position of the qubit among the qubits of ``o``.
+
+    Returns:
+        True for ``X``, ``CNOT``, ``Toffoli``, diagonal gates, and a control qubit
+        of ``Controlled`` or ``MultiControlled``; for a target qubit of those, the
+        result for the target op.
+    """
+    if o in (X, CNOT, Toffoli, Z, S, Sdag, T, Tdag, CZ):
+        return True
+    if o.base_id in (RZ.base_id, Phase.base_id):
+        return True
+    # MultiControlled is matched by its id because multi_control imports this module.
+    if o.base_id == Controlled.base_id:
+        control_bits = 1
+    elif o.base_id == (NS, "MultiControlled"):
+        multi_control_bits = o.id.params[1]
+        assert isinstance(multi_control_bits, int)
+        control_bits = multi_control_bits
+    else:
+        return False
+    target_op = o.id.params[0]
+    assert isinstance(target_op, Op)
+    return pos < control_bits or _keeps_basis_state(target_op, pos - control_bits)
+
+
+def _find_measured_aux_op_indices(target_sub: Sub) -> set[int]:
+    """Find the ops of a measured AND uncompute that a control must leave bare.
+
+    These are the ``H`` right before ``M`` on an aux qubit that every op before
+    kept in a computational basis state, and the ``X`` that resets that aux qubit inside
+    the block conditioned on the ``M`` outcome. With the control off the aux qubit
+    is :math:`|0\\rangle`, so a controlled ``H`` would measure it in the Z basis
+    instead of the X basis, and the outcome would reveal the control. In a basis
+    state the X-basis outcome is uniform with the control on or off, so only the
+    conditional correction needs the control.
+
+    Args:
+        target_sub: The Sub that a :data:`Controlled` op wraps.
+
+    Returns:
+        Indices into ``target_sub.operations`` of the ops to add without control.
+    """
+    aux_qubits = set(target_sub.aux_qubits)
+    # Aux qubits that are in a computational basis state before the current op.
+    basis_aux = set(aux_qubits)
+    # Aux qubit -> index of its latest op, kept only while that op is such an H.
+    h_idx_by_aux: dict[Qubit, int] = {}
+    # Register written by M -> the aux qubit it measured.
+    aux_by_measured_reg: dict[Register, Qubit] = {}
+    # Label of an open conditional block -> the aux qubit its M measured.
+    aux_by_open_label: dict[Register, Qubit] = {}
+    indices: set[int] = set()
+    for op_idx, (o, qs, rs) in enumerate(target_sub.operations):
+        if o == X and qs[0] in aux_by_open_label.values():
+            indices.add(op_idx)
+        if o == M and qs[0] in h_idx_by_aux:
+            indices.add(h_idx_by_aux[qs[0]])
+        if o == M and qs[0] in aux_qubits:
+            aux_by_measured_reg[rs[0]] = qs[0]
+        if o == Cbz and rs[0] in aux_by_measured_reg:
+            aux_by_open_label[rs[1]] = aux_by_measured_reg[rs[0]]
+        if o == Label:
+            aux_by_open_label.pop(rs[0], None)
+        for q in qs:
+            h_idx_by_aux.pop(q, None)
+        if o == H and qs[0] in basis_aux:
+            h_idx_by_aux[qs[0]] = op_idx
+        basis_aux.difference_update(
+            q for pos, q in enumerate(qs) if not _keeps_basis_state(o, pos)
+        )
+        # M leaves its qubit in the basis state |r>.
+        if o == M and qs[0] in aux_qubits:
+            basis_aux.add(qs[0])
+    return indices
+
+
 def controlled_sub_resolver(op: Op, repository: SubRepository) -> Sub | None:
     target_op = op.id.params[0]
     assert isinstance(target_op, Op)
@@ -121,8 +205,9 @@ def controlled_sub_resolver(op: Op, repository: SubRepository) -> Sub | None:
         zip(target_sub.aux_registers, target_ar)
     )
 
-    for o, qs, rs in target_sub.operations:
-        if o.unitary:
+    uncontrolled_op_indices = _find_measured_aux_op_indices(target_sub)
+    for op_idx, (o, qs, rs) in enumerate(target_sub.operations):
+        if o.unitary and op_idx not in uncontrolled_op_indices:
             builder.add_op(
                 Controlled(o),
                 (c, *(qubit_map[q] for q in qs)),
