@@ -74,22 +74,24 @@ class AdjacentGateFuser(CircuitTranspilerProtocol, ABC):
     def __call__(self, circuit: ImmutableQuantumCircuit) -> ImmutableQuantumCircuit:
         """Applies the fuser to every matching adjacent gate sequence in the
         circuit."""
-        xs = list(circuit.gates)
-        ys: list[QuantumGate] = []
+        # Keep the next gate at the end so advancing or replacing a match
+        # does not shift the remaining gates.
+        pending = list(reversed(circuit.gates))
+        output: list[QuantumGate] = []
 
-        while len(xs) >= self.target_gate_count:
-            ts = xs[: self.target_gate_count]
+        while len(pending) >= self.target_gate_count:
+            seq = pending[-self.target_gate_count :]
+            seq.reverse()
 
-            if self.is_target_sequence(ts):
-                xs[: self.target_gate_count] = self.fuse(ts)
+            if self.is_target_sequence(seq):
+                pending[-self.target_gate_count :] = reversed(self.fuse(seq))
             else:
-                ys.append(xs[0])
-                xs = xs[1:]
+                output.append(pending.pop())
 
-        ys.extend(xs)
+        output.extend(reversed(pending))
 
         ret = QuantumCircuit(circuit.qubit_count)
-        ret.extend(ys)
+        ret.extend(output)
         return ret
 
 
