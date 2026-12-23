@@ -28,6 +28,8 @@ Contents:
 - :func:`is_three_qubit_gate_name`: type-guard for 3-qubit gate names
 - :data:`MULTI_QUBIT_GATE_NAMES`: set of multi-qubit gate name strings
 - :func:`is_multi_qubit_gate_name`: type-guard for multi-qubit gate names
+- :data:`PERMUTATION_GATE_NAMES`: set of permutation gate name strings
+- :func:`is_permutation_gate_name`: type-guard for permutation gate names
 - :data:`MC_GATE_NAMES`: set of multi-controlled gate name strings
 - :func:`is_mc_gate_name`: type-guard for multi-controlled gate names
 - :func:`is_non_parametric_gate_name`: type-guard for non-parametric gate names
@@ -126,6 +128,7 @@ U1: Literal["U1"] = "U1"
 U2: Literal["U2"] = "U2"
 U3: Literal["U3"] = "U3"
 
+#: Multi-controlled gate names.
 MC_GATE_NAMES: set[MCGateNameType] = {
     MCX,
     MCY,
@@ -153,11 +156,12 @@ def is_mc_gate_name(gate_name: str) -> TypeGuard[MCGateNameType]:
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is in ``MC_GATE_NAMES``.
+        ``True`` if the name is in :data:`MC_GATE_NAMES`.
     """
     return gate_name in MC_GATE_NAMES
 
 
+#: Single-qubit gate names.
 SINGLE_QUBIT_GATE_NAMES: set[SingleQubitGateNameType] = {
     Identity,
     X,
@@ -188,7 +192,7 @@ def is_single_qubit_gate_name(gate_name: str) -> TypeGuard[SingleQubitGateNameTy
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is in ``SINGLE_QUBIT_GATE_NAMES``.
+        ``True`` if the name is in :data:`SINGLE_QUBIT_GATE_NAMES`.
     """
     return gate_name in SINGLE_QUBIT_GATE_NAMES
 
@@ -203,6 +207,7 @@ CNOT: Literal["CNOT"] = "CNOT"
 CZ: Literal["CZ"] = "CZ"
 SWAP: Literal["SWAP"] = "SWAP"
 
+#: Two-qubit gate names.
 TWO_QUBIT_GATE_NAMES: set[TwoQubitGateNameType] = {CNOT, CZ, SWAP}
 
 
@@ -213,7 +218,7 @@ def is_two_qubit_gate_name(gate_name: str) -> TypeGuard[TwoQubitGateNameType]:
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``CNOT``, ``CZ``, or ``SWAP``.
+        ``True`` if the name is in :data:`TWO_QUBIT_GATE_NAMES`.
     """
     return gate_name in TWO_QUBIT_GATE_NAMES
 
@@ -222,6 +227,7 @@ ThreeQubitGateNameType: TypeAlias = Literal["TOFFOLI"]
 
 TOFFOLI: Literal["TOFFOLI"] = "TOFFOLI"
 
+#: Three-qubit gate names.
 THREE_QUBIT_GATE_NAMES: set[ThreeQubitGateNameType] = {TOFFOLI}
 
 
@@ -232,7 +238,7 @@ def is_three_qubit_gate_name(gate_name: str) -> TypeGuard[ThreeQubitGateNameType
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``TOFFOLI``.
+        ``True`` if the name is in :data:`THREE_QUBIT_GATE_NAMES`.
     """
     return gate_name in THREE_QUBIT_GATE_NAMES
 
@@ -245,6 +251,7 @@ MultiQubitGateNameType: TypeAlias = Literal[
 Pauli: Literal["Pauli"] = "Pauli"
 PauliRotation: Literal["PauliRotation"] = "PauliRotation"
 
+#: Multi-qubit gate names.
 MULTI_QUBIT_GATE_NAMES: set[MultiQubitGateNameType] = {
     Pauli,
     PauliRotation,
@@ -258,7 +265,7 @@ def is_multi_qubit_gate_name(gate_name: str) -> TypeGuard[MultiQubitGateNameType
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``Pauli`` or ``PauliRotation``.
+        ``True`` if the name is in :data:`MULTI_QUBIT_GATE_NAMES`.
     """
     return gate_name in MULTI_QUBIT_GATE_NAMES
 
@@ -267,6 +274,7 @@ PermutationGateNameType: TypeAlias = Literal["Permutation"]
 
 Permutation: Literal["Permutation"] = "Permutation"
 
+#: Permutation gate names.
 PERMUTATION_GATE_NAMES: set[PermutationGateNameType] = {Permutation}
 
 
@@ -277,12 +285,12 @@ def is_permutation_gate_name(gate_name: str) -> TypeGuard[PermutationGateNameTyp
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``Permutation``.
+        ``True`` if the name is in :data:`PERMUTATION_GATE_NAMES`.
     """
     return gate_name in PERMUTATION_GATE_NAMES
 
 
-#: A set of strings representing gate names.
+#: Valid non-parametric gate names.
 NonParametricGateNameType: TypeAlias = Union[
     SingleQubitGateNameType,
     TwoQubitGateNameType,
@@ -293,14 +301,13 @@ NonParametricGateNameType: TypeAlias = Union[
 
 
 def is_non_parametric_gate_name(gate_name: str) -> TypeGuard[NonParametricGateNameType]:
-    """Check whether the name belongs to ``NonParametricGateNameType``.
+    """Check whether the name identifies a non-parametric gate.
 
     Args:
         gate_name: Name to check.
 
     Returns:
-        ``True`` for single-, two-, and three-qubit gate names, ``Pauli``,
-        ``PauliRotation``, and ``Permutation``.
+        ``True`` if the name belongs to :data:`NonParametricGateNameType`.
     """
     return gate_name in (
         SINGLE_QUBIT_GATE_NAMES
@@ -315,6 +322,7 @@ UnitaryMatrixGateNameType: TypeAlias = Literal["UnitaryMatrix"]
 
 UnitaryMatrix: Literal["UnitaryMatrix"] = "UnitaryMatrix"
 
+#: Unitary matrix gate names.
 UNITARY_MATRIX_GATE_NAMES: set[UnitaryMatrixGateNameType] = {
     UnitaryMatrix,
 }
@@ -327,7 +335,7 @@ def is_unitary_matrix_gate_name(gate_name: str) -> TypeGuard[UnitaryMatrixGateNa
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``UnitaryMatrix``.
+        ``True`` if the name is in :data:`UNITARY_MATRIX_GATE_NAMES`.
     """
     return gate_name in UNITARY_MATRIX_GATE_NAMES
 
@@ -344,6 +352,7 @@ ParametricRY: Literal["ParametricRY"] = "ParametricRY"
 ParametricRZ: Literal["ParametricRZ"] = "ParametricRZ"
 ParametricPauliRotation: Literal["ParametricPauliRotation"] = "ParametricPauliRotation"
 
+#: Parametric gate names.
 PARAMETRIC_GATE_NAMES: set[ParametricGateNameType] = {
     ParametricRX,
     ParametricRY,
@@ -359,7 +368,7 @@ def is_parametric_gate_name(gate_name: str) -> TypeGuard[ParametricGateNameType]
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is in ``PARAMETRIC_GATE_NAMES``.
+        ``True`` if the name is in :data:`PARAMETRIC_GATE_NAMES`.
     """
     return gate_name in PARAMETRIC_GATE_NAMES
 
@@ -372,6 +381,7 @@ MEASUREMENT_GATE_NAMES: set[MeasurementGateNameType] = {Measurement}
 #: Valid Pauli gate names.
 PauliNameType: TypeAlias = Literal["X", "Y", "Z", "Pauli"]
 
+#: Pauli gate names.
 PAULI_NAMES: set[PauliNameType] = {
     X,
     Y,
@@ -387,7 +397,7 @@ def is_pauli_name(gate_name: str) -> TypeGuard[PauliNameType]:
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is ``X``, ``Y``, ``Z``, or ``Pauli``.
+        ``True`` if the name is in :data:`PAULI_NAMES`.
     """
     return gate_name in PAULI_NAMES
 
@@ -441,6 +451,7 @@ GateNameType: TypeAlias = Literal[
     PermutationGateNameType,
 ]
 
+#: All valid gate names.
 GATE_NAMES: set[GateNameType] = (
     SINGLE_QUBIT_GATE_NAMES
     | TWO_QUBIT_GATE_NAMES
@@ -461,6 +472,6 @@ def is_gate_name(gate_name: str) -> TypeGuard[GateNameType]:
         gate_name: Name to check.
 
     Returns:
-        ``True`` if the name is in ``GATE_NAMES``.
+        ``True`` if the name is in :data:`GATE_NAMES`.
     """
     return gate_name in GATE_NAMES
