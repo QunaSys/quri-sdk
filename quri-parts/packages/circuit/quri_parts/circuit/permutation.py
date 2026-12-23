@@ -64,16 +64,7 @@ class PermutationTable:
     def __init__(
         self, table: npt.ArrayLike, diagonal: Optional[npt.ArrayLike] = None
     ) -> None:
-        """Validate the permutation and compute its inverse.
-
-        Args:
-            table: Output index for each input basis state, in input order.
-            diagonal: Optional phase for each output basis state.
-
-        Raises:
-            ValueError: If the table or phases violate the constraints in
-                :class:`PermutationTable`.
-        """
+        """Validate the table and compute its inverse."""
         t = np.asarray(table)
         size = t.size
         if t.ndim != 1 or size == 0 or size & (size - 1) or size > 2**32:
