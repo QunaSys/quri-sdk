@@ -8,6 +8,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from collections.abc import Sequence
+
 import numpy as np
 import pytest
 import qulacs
@@ -28,6 +30,7 @@ from quri_parts.circuit.transpile import (
     RZ2NamedTranspiler,
     ZeroRotationEliminationTranspiler,
 )
+from quri_parts.circuit.transpile.fuse import AdjacentGateFuser
 from quri_parts.qulacs.circuit import convert_circuit
 
 
@@ -46,6 +49,23 @@ def _gates_close(x: QuantumGate, y: QuantumGate) -> bool:
         and x.pauli_ids == y.pauli_ids
         and np.allclose(x.unitary_matrix, y.unitary_matrix)
     )
+
+
+class TestAdjacentGateFuser:
+    def test_fuse_in_circuit_order(self) -> None:
+        h, x, z = gates.H(0), gates.X(0), gates.Z(0)
+
+        class CommuteXThroughH(AdjacentGateFuser):
+            target_gate_count = 2
+
+            def is_target_sequence(self, seq: Sequence[QuantumGate]) -> bool:
+                return seq[0] == h and seq[1] == x
+
+            def fuse(self, seq: Sequence[QuantumGate]) -> Sequence[QuantumGate]:
+                return [z, seq[0]]
+
+        circuit = QuantumCircuit(1, gates=[h, x, x])
+        assert CommuteXThroughH()(circuit) == QuantumCircuit(1, gates=[z, z, h])
 
 
 class TestFuseRotation:
