@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Weighted shots allocator (:mod:`quri_parts.core.sampling.weighted_shots_allocator`)
+===================================================================================
+
+Generic (type-parameterised) shot-allocation factories that
+work with user-defined weight types.
+
+Contents:
+
+- :func:`create_equipartition_generic_shots_allocator`: equal shots per group (generic)
+- :func:`create_proportional_generic_shots_allocator`: proportional allocation (generic)
+- :func:`create_weighted_random_generic_shots_allocator`: randomised weighted allocation
+  (generic)
+"""
+
+
 import math
 from collections.abc import Sequence
 from typing import Union

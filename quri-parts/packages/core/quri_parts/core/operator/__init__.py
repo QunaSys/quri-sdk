@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Operator (:mod:`quri_parts.core.operator`)
+==========================================
+
+Pauli operators, labels, and algebraic utilities for
+representing Hamiltonians and observables.
+"""
+
+
 from .operator import Operator, commutator, is_hermitian, is_ops_close, truncate, zero
 from .pauli import (
     PAULI_IDENTITY,

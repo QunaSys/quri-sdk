@@ -8,6 +8,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Measurement (:mod:`quri_parts.core.measurement`)
+================================================
+
+Measurement scheme construction for Pauli-operator
+expectation-value estimation via circuit sampling.
+
+Contents:
+
+- :class:`CachedMeasurementFactory`: wraps a measurement factory and caches its grouping
+  results
+"""
+
+
 from typing import Iterable, Union
 
 from quri_parts.core.operator import Operator, PauliLabel

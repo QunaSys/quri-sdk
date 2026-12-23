@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Single-Pauli exponential (:mod:`quri_parts.core.circuit.exp_single_pauli_gate`)
+===============================================================================
+
+Convert a single-Pauli exponential gate into native
+rotation gates.
+
+Contents:
+
+- :func:`convert_exp_single_pauli_gate`: decompose exp(i*a*P) into rotation gates
+"""
+
+
 from quri_parts.circuit import PauliRotation, QuantumGate
 from quri_parts.core.operator import PauliLabel
 

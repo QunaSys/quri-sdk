@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Physical units (:mod:`quri_parts.backend.units`)
+================================================
+
+Enumerations and value types for time and frequency units used in
+device property descriptions.
+
+Contents:
+
+- :class:`TimeUnit`: units of time
+- :class:`TimeValue`: time value with a unit
+- :class:`FrequencyUnit`: units of frequency
+- :class:`FrequencyValue`: frequency value with a unit
+"""
+
 from dataclasses import dataclass
 from enum import Enum, auto
 

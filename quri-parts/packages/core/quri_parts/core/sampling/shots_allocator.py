@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Shots allocator (:mod:`quri_parts.core.sampling.shots_allocator`)
+=================================================================
+
+Factories for shot-allocation strategies that distribute
+a total shot budget across commuting Pauli groups.
+
+Contents:
+
+- :func:`create_equipartition_shots_allocator`: equal shots per group
+- :func:`create_proportional_shots_allocator`: shots proportional to coefficient weights
+- :func:`create_weighted_random_shots_allocator`: randomised weighted allocation
+"""
+
+
 import math
 from collections.abc import Collection
 
