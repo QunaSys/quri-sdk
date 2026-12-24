@@ -9,6 +9,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Permutation tables (:mod:`quri_parts.circuit.permutation`)
+==========================================================
+
+A :class:`PermutationTable` stores a basis permutation and optional phases
+for reuse across gates.
+"""
+
 import weakref
 from typing import Any, Optional
 
@@ -56,6 +64,7 @@ class PermutationTable:
     def __init__(
         self, table: npt.ArrayLike, diagonal: Optional[npt.ArrayLike] = None
     ) -> None:
+        """Validate the table and compute its inverse."""
         t = np.asarray(table)
         size = t.size
         if t.ndim != 1 or size == 0 or size & (size - 1) or size > 2**32:
@@ -147,6 +156,15 @@ class PermutationTable:
         return self._inverted
 
     def __eq__(self, other: object) -> bool:
+        """Compare the permutation and the optional phases exactly.
+
+        Args:
+            other: Object to compare with this table.
+
+        Returns:
+            ``True`` if both tables have the same permutation and phases,
+            ``False`` if they differ, or ``NotImplemented`` for other types.
+        """
         if self is other:
             return True
         if not isinstance(other, PermutationTable):
@@ -158,13 +176,28 @@ class PermutationTable:
         return np.array_equal(self._diagonal, other._diagonal)
 
     def __hash__(self) -> int:
+        """Hash the permutation and its optional phases.
+
+        Returns:
+            The hash computed when the table was created.
+        """
         return self._hash
 
     def __repr__(self) -> str:
+        """Summarize the table without printing its arrays.
+
+        Returns:
+            A string showing the qubit count and whether phases are present.
+        """
         return (
             f"PermutationTable(qubit_count={self.qubit_count}, "
             f"diagonal={self._diagonal is not None})"
         )
 
     def __reduce__(self) -> tuple[Any, ...]:
+        """Provide the data needed to unpickle this table.
+
+        Returns:
+            The constructor and its arguments, omitting the cached inverse.
+        """
         return (PermutationTable, (self._table, self._diagonal))
