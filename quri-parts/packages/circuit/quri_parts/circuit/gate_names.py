@@ -303,6 +303,9 @@ NonParametricGateNameType: TypeAlias = Union[
 def is_non_parametric_gate_name(gate_name: str) -> TypeGuard[NonParametricGateNameType]:
     """Check whether the name identifies a non-parametric gate.
 
+    This excludes names in :data:`UNITARY_MATRIX_GATE_NAMES`,
+    :data:`MEASUREMENT_GATE_NAMES`, and :data:`MC_GATE_NAMES`.
+
     Args:
         gate_name: Name to check.
 
@@ -375,6 +378,8 @@ def is_parametric_gate_name(gate_name: str) -> TypeGuard[ParametricGateNameType]
 
 MeasurementGateNameType: TypeAlias = Literal["Measurement"]
 Measurement: Literal["Measurement"] = "Measurement"
+
+#: Measurement gate names.
 MEASUREMENT_GATE_NAMES: set[MeasurementGateNameType] = {Measurement}
 
 
@@ -420,6 +425,7 @@ CliffordGateNameType: TypeAlias = Literal[
     "Pauli",
 ]
 
+#: Clifford gate names.
 CLIFFORD_GATE_NAMES: set[CliffordGateNameType] = {
     Identity,
     X,
