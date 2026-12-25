@@ -1,5 +1,92 @@
 # Release Notes
 
+## v0.30.0
+
+**Behavior changes**
+
+**`Inverse` of a Qsub sub that contains a measurement now raises an error (#656)**
+
+`std.Inverse` used to accept a sub that contains a non-unitary op (`M`, `Cbz` or `Label`) and built a wrong circuit, without an error. It now raises a `ValueError`. If the op has a valid inverse, register an explicit inverse resolver for it.
+
+**Measured ANDs in Qsub reset their ancilla (#657)**
+
+`scoped_and_single_toffoli` and `scoped_and_clifford_t` now contain an additional `X` on the ancilla, which runs only when the measurement gives 1. Gate counts that include `X` can be larger than in 0.29.0. The number of Toffoli gates does not change. See also "Bug fixes".
+
+**The hash of controlled gates changed (#671)**
+
+The hash of a `QuantumGate` no longer depends on the order of its control qubits, in the same way as equality. The hash value of every controlled gate is different from 0.29.0.
+
+**New features**
+
+**`Permutation` gate (#671)**
+
+The new gate `quri_parts.circuit.gates.Permutation` applies a permutation of basis states, with optional phases, that is given as a lookup table. The table is a `PermutationTable`, which is validated once and shared by all gates that use it.
+
+```python
+from quri_parts.circuit import PermutationTable, QuantumCircuit
+from quri_parts.circuit.gates import Permutation
+
+# |i> -> |i + 1 mod 4> on qubits 0 and 1, when qubit 2 is 0
+table = PermutationTable([1, 2, 3, 0])
+circuit = QuantumCircuit(3)
+circuit.add_gate(Permutation((0, 1), table, control_indices=(2,), control_values=(0,)))
+```
+
+* `inverse_circuit`, parametric circuits, `QubitRemappingTranspiler` and the circuit drawer support the gate.
+* The Qulacs converter supports it for state vector simulation. It builds a sparse matrix of size `2**(targets + controls)`, so use it only for small gates. Density matrix simulation with Qulacs raises a `ValueError`.
+* The Qiskit, Braket, OpenQASM and tensor network converters raise a `ValueError`.
+
+In Qsub, subclasses of `QURIPartsEvaluatorHooks` can now override `convert_op` to emit their own gates, for example a `Permutation` gate.
+
+**Performance**
+
+* `FuseRotationTranspiler`, `CNOTHCNOTFusingTranspiler` and other transpilers based on `AdjacentGateFuser` now run in linear time instead of quadratic time. For a random circuit with 100,000 gates, the time went from about 11 s to 0.04 s. The output is the same (#676)
+* `compile_sub` of Qsub is now linear in the number of distinct ops. For 20,000 distinct ops, the time went from 158 s to 2.2 s (#658)
+* Building and evaluating Qsub programs with many ancilla qubits is now linear in the number of ancillas. For 20,000 ancillas, building went from 4.4 s to 0.06 s. Evaluating 20,000 calls that each use an ancilla went from 9.3 s to 0.15 s (#650)
+
+**Bug fixes**
+
+* `inverse_gate`, `inverse_circuit` and `QuantumCircuit.inverse` returned multi-controlled gates such as `MCS`, `MCT`, `MCRX` and `MCU1` unchanged, so the result was not the inverse. Zero-noise extrapolation with circuit folding was also affected (#665)
+* Qsub: `scoped_and_single_toffoli` and `scoped_and_clifford_t` released their ancilla without a reset when the measurement gave 1, so the next op that used the ancilla could give a wrong result (#657)
+* Qsub: `Controlled` of a sub that uses `scoped_and_single_toffoli` gave a wrong result when the control qubit was in a superposition (#663). The fix covers the case where only gates such as `CNOT`, `CZ` and `Toffoli` act on the ancilla. See "Known limitations"
+* Qsub: circuit diagrams now show the inverse of an op as the name of the op with a superscript -1, instead of a cut-off `Inverse<...` label (#664)
+
+**Known limitations**
+
+* Qsub: `Controlled` of a sub that uses `scoped_and_clifford_t` still gives a wrong result, without an error. The fix in #663 covers only `scoped_and_single_toffoli`.
+* Qsub: `Controlled` of a sub that uses `scoped_and_single_toffoli` can still give a wrong result, without an error, when the ancilla is passed to an op that the fix in #663 does not recognize inside the scope (for example, `Inverse(CNOT)` or a user-defined op).
+
+**Other changes**
+
+* Documentation: the modules of `quri_parts.circuit`, the backend and simulator packages and QURI Algo now have module-level docstrings, which appear in the API reference (#575, #668, #669)
+* Documentation: missing docstrings for the permutation gate and the gate names are added (#672)
+
+**For contributors**
+
+* The type check now uses mypy 2.4.1 instead of 1.8.0 (#645)
+* The `licensed` records for tzdata, pytket and TensorFlow are updated (#667, #670, #675)
+
+**What's Changed**
+* Speed up ancilla handling in the qsub builder and evaluator by @yasuo-ozu in https://github.com/QunaSys/quri-sdk/pull/650
+* Fix/qsub inverse gate label by @toru4838 in https://github.com/QunaSys/quri-sdk/pull/664
+* Make SubCollector linear in the number of distinct ops by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/658
+* Add the tzdata license record for 2026.6 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/667
+* Invert multi-controlled gates in inverse_gate by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/665
+* Raise on Inverse of a measured Sub by @dchung0741 in https://github.com/QunaSys/quri-sdk/pull/656
+* Reset the measured AND ancilla by @dchung0741 in https://github.com/QunaSys/quri-sdk/pull/657
+* Add module-level docstrings to quri-parts circuit modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/575
+* Update the pytket license record for 2.18.6 by @kwkbtr in https://github.com/QunaSys/quri-sdk/pull/670
+* build(deps-dev): bump mypy from 1.8.0 to 2.4.1 by @dependabot[bot] in https://github.com/QunaSys/quri-sdk/pull/645
+* Add a permutation gate with a shared lookup table by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/671
+* Add module-level docstrings to quri-parts backend and simulator modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/669
+* Add module-level docstrings to quri-algo modules by @nils-wittemeier in https://github.com/QunaSys/quri-sdk/pull/668
+* Update the TensorFlow license record for 2.22.1 by @templepmet in https://github.com/QunaSys/quri-sdk/pull/675
+* Make AdjacentGateFuser run in linear time by @templepmet in https://github.com/QunaSys/quri-sdk/pull/676
+* Keep measured-AND aux uncontrolled by @dchung0741 in https://github.com/QunaSys/quri-sdk/pull/663
+* Add missing docstrings for the permutation gate by @templepmet in https://github.com/QunaSys/quri-sdk/pull/672
+
+**Full Changelog**: https://github.com/QunaSys/quri-sdk/compare/v0.29.0...v0.30.0
+
 ## v0.29.0
 
 **Behavior changes**
