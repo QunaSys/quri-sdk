@@ -136,8 +136,11 @@ class QiskitRuntimeSamplingBackend(SamplingBackend):
             ``{0: 4, 1: 2, 2: 5, 3: 0}``.
         sampler_options: Options for providing sampler. It can be a dictionary
             or a :class:`qiskit_ibm_runtime.Options`.
-        run_kwargs: Additional keyword arguments for
-            :meth:`qiskit.providers.backend.Backend.run` method.
+        run_kwargs: Deprecated and ignored.
+            :meth:`qiskit_ibm_runtime.SamplerV2.run` accepts no keyword arguments
+            other than ``shots``, so these values are not passed to it. Use
+            ``sampler_options`` instead. This argument will be removed in a future
+            release.
         save_data_while_sampling: If True, the circuit, n_shots and the
             sampling counts will be saved. Please use the `.jobs` or `.jobs_json`
             to access the saved data.
@@ -185,8 +188,16 @@ class QiskitRuntimeSamplingBackend(SamplingBackend):
         self._enable_shots_roundup = enable_shots_roundup
         self._min_shots, self._max_shots = get_backend_min_max_shot(backend)
 
-        # other kwargs
-        self._run_kwargs = run_kwargs
+        # SamplerV2.run() accepts only ``shots``, so run_kwargs cannot be forwarded.
+        if run_kwargs:
+            warnings.warn(
+                "The 'run_kwargs' argument of QiskitRuntimeSamplingBackend is "
+                "deprecated and ignored, because SamplerV2.run() accepts no "
+                "keyword arguments other than 'shots'. Use 'sampler_options' "
+                "instead. 'run_kwargs' will be removed in a future release.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
 
         # saving mode
         self._save_data_while_sampling = save_data_while_sampling
@@ -336,10 +347,7 @@ class QiskitRuntimeSamplingBackend(SamplingBackend):
             if self.tracker is not None:
                 self._run_tracker()
 
-            qiskit_runtime_job = runtime_sampler.run(
-                [qiskit_circuit], shots=s, **self._run_kwargs
-            )
-            print(qiskit_runtime_job)
+            qiskit_runtime_job = runtime_sampler.run([qiskit_circuit], shots=s)
             qiskit_runtime_sampling_job = QiskitRuntimeSamplingJob(qiskit_runtime_job)
 
             if self.tracker is not None:
