@@ -8,6 +8,56 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Sampling (:mod:`quri_parts.core.sampling`)
+==========================================
+
+Types and protocols for circuit sampling, including
+samplers, sampling jobs, and shot allocators.
+
+Contents:
+
+- :data:`MeasurementCounts`: counts of measured bit patterns
+- :data:`Sampler`: samples a non-parametric circuit
+- :data:`ConcurrentSampler`: samples several non-parametric circuits concurrently
+- :data:`ParametricSampler`: samples a parametric circuit with one parameter set
+- :data:`ConcurrentParametricSampler`: samples a parametric circuit with several
+  parameter sets
+- :data:`StateSampler`: samples a non-parametric state
+- :data:`ConcurrentStateSampler`: samples several non-parametric states concurrently
+- :data:`ParametricStateSampler`: samples a parametric state with one parameter set
+- :data:`ConcurrentParametricStateSampler`: samples a parametric state with several
+  parameter sets
+- :class:`GeneralSampler`: bundles a sampler and a state sampler with their parametric
+  versions
+- :func:`create_parametric_sampler_from_sampler`: create a :class:`ParametricSampler`
+  from a :class:`Sampler`
+- :func:`create_concurrent_parametric_sampler_from_concurrent_sampler`: create a
+  :class:`ConcurrentParametricSampler` from a :class:`ConcurrentSampler`
+- :func:`create_parametric_state_sampler_from_state_sampler`: create a
+  :class:`ParametricStateSampler` from a :class:`StateSampler`
+- :func:`create_concurrent_parametric_state_sampler_from_concurrent_state_sampler`:
+  create a :class:`ConcurrentParametricStateSampler` from a
+  :class:`ConcurrentStateSampler`
+- :func:`create_sampler_from_sampling_backend`: create a :class:`Sampler` from a
+  sampling backend
+- :func:`create_concurrent_sampler_from_sampling_backend`: create a
+  :class:`ConcurrentSampler` from a sampling backend
+- :func:`create_sampler_from_concurrent_sampler`: create a :class:`Sampler` from a
+  :class:`ConcurrentSampler`
+- :func:`sample_from_probability_distribution`: sample from a probability distribution
+- :func:`sample_from_state_vector`: sample from a state vector
+- :func:`ideal_sample_from_state_vector`: ideal (shot-noise-free) sampling from a state
+  vector
+- :func:`sample_from_density_matrix`: sample from a density matrix
+- :func:`ideal_sample_from_density_matrix`: ideal (shot-noise-free) sampling from a
+  density matrix
+- :class:`PauliSamplingSetting`: a commutable Pauli set and its number of shots
+- :data:`PauliSamplingShotsAllocator`: distributes shots over commutable Pauli sets
+- :data:`WeightedSamplingShotsAllocator`: distributes shots based on weights
+"""
+
+
 from collections import Counter
 from dataclasses import dataclass, field
 from numbers import Integral

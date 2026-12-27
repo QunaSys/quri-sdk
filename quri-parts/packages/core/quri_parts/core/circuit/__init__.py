@@ -8,6 +8,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Circuit (:mod:`quri_parts.core.circuit`)
+========================================
+
+Pauli exponentiation gate helpers for constructing
+time-evolution circuits from operator terms.
+"""
+
+
 from .exp_commuting_paulis_gate import add_parametric_commuting_paulis_exp_gate
 from .exp_single_pauli_gate import convert_exp_single_pauli_gate
 

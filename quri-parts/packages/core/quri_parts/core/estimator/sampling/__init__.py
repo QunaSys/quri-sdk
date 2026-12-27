@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Sampling (:mod:`quri_parts.core.estimator.sampling`)
+====================================================
+
+Sampling-based expectation-value estimation, combining
+measurement grouping, shot allocation, and Pauli reconstruction.
+
+Contents:
+
+- :data:`PauliExpectationEstimator`: estimates a Pauli expectation value from
+  measurement counts
+- :data:`PauliCovarianceEstimator`: estimates the covariance of two Pauli operators from
+  measurement counts
+"""
+
+
 from typing import Callable
 
 from typing_extensions import TypeAlias

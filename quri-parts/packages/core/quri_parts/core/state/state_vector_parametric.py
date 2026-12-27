@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Parametric state vector (:mod:`quri_parts.core.state.state_vector_parametric`)
+==============================================================================
+
+Parametric quantum states backed by a state vector with
+unbound circuit parameters.
+
+Contents:
+
+- :class:`ParametricQuantumStateVector`: parametric state with vector representation
+"""
+
+
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Optional, Union
 

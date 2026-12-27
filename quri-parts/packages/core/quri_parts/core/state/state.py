@@ -8,6 +8,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+State (:mod:`quri_parts.core.state.state`)
+==========================================
+
+Protocols and concrete classes for representing quantum
+states defined by circuits applied to an initial state.
+
+Contents:
+
+- :class:`QuantumState`: abstract quantum state protocol
+- :class:`CircuitQuantumState`: state defined by a circuit
+- :class:`CircuitQuantumStateMixin`: mixin with circuit property
+- :class:`GeneralCircuitQuantumState`: concrete circuit-based state
+"""
+
+
 from abc import ABC, abstractmethod, abstractproperty
 from typing import Mapping, Optional, Protocol, Union
 

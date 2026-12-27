@@ -8,6 +8,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Conjugation (:mod:`quri_parts.core.operator.conjugation`)
+=========================================================
+
+Clifford-gate conjugation of Pauli operators, mapping
+P to U P U^dag for Clifford gates U.
+
+Contents:
+
+- :func:`clifford_gate_conjugation`: conjugate a PauliLabel by a Clifford gate
+"""
+
+
 from quri_parts.circuit import QuantumGate, gate_names
 from quri_parts.circuit.gate_names import CLIFFORD_GATE_NAMES
 

@@ -8,6 +8,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Core abstractions (:mod:`quri_parts.core`)
+==========================================
+
+Provides the core abstractions for QURI Parts: operators, quantum
+states, estimators, sampling, and measurement.
+"""
+
 # Re-export some functions and classes from quri_parts.circuit for convenience
 from quri_parts.circuit import QuantumCircuit
 from quri_parts.circuit.utils.circuit_drawer import draw_circuit

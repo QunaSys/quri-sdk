@@ -8,6 +8,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Differentiation (:mod:`quri_parts.core.utils.differentiation`)
+==============================================================
+
+Numerical differentiation via finite differences for
+functions of parameter vectors.
+
+Contents:
+
+- :class:`DifferentiableObjectProtocol`: protocol for objects supporting +, -, /
+- :func:`forward_difference_gradient_formula`: forward-difference gradient
+- :func:`backward_difference_gradient_formula`: backward-difference gradient
+- :func:`central_difference_gradient_formula`: central-difference gradient
+- :func:`forward_difference_hessian_formula`: forward-difference Hessian
+"""
+
+
 from abc import abstractmethod
 from typing import Callable, Protocol, Sequence, TypeVar
 

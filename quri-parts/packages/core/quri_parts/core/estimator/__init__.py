@@ -8,6 +8,56 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Estimator (:mod:`quri_parts.core.estimator`)
+============================================
+
+Protocols and data classes for quantum expectation-value
+estimation, including concurrent and parametric variants.
+
+Contents:
+
+- :data:`EstimateValue`: type of an estimated value (float or complex)
+- :class:`Estimate`: interface for an estimate of a quantity
+- :class:`Estimates`: interface for estimates of several quantities
+- :class:`MatrixEstimates`: interface for an N x N matrix estimate
+- :data:`Estimatable`: a :class:`~quri_parts.core.operator.PauliLabel` or an
+  :class:`~quri_parts.core.operator.Operator`
+- :data:`QuantumEstimator`: estimates an expectation value for a non-parametric state
+- :data:`ConcurrentQuantumEstimator`: estimates expectation values for several states
+  concurrently
+- :data:`ParametricQuantumEstimator`: estimates an expectation value for a parametric
+  state
+- :data:`ConcurrentParametricQuantumEstimator`: estimates expectation values for a
+  parametric state and several parameter sets
+- :data:`GradientEstimator`: estimates the gradient of an expectation value
+- :data:`HessianEstimator`: estimates the Hessian of an expectation value
+- :data:`OverlapEstimator`: estimates the magnitude squared overlap of two states
+- :data:`OverlapWeightedSumEstimator`: estimates a weighted sum of magnitude squared
+  overlaps
+- :data:`ParametricOverlapWeightedSumEstimator`: weighted-sum overlap estimator for
+  parametric states
+- :class:`GeneralQuantumEstimator`: bundles the four estimator kinds in one callable
+- :func:`create_parametric_estimator`: create a parametric estimator from an estimator
+- :func:`create_concurrent_parametric_estimator`: create a concurrent parametric
+  estimator from a parametric estimator
+- :func:`create_parametric_overlap_weighted_sum_estimator`: create a parametric
+  weighted-sum overlap estimator
+- :func:`create_concurrent_parametric_estimator_from_concurrent_estimator`: create a
+  concurrent parametric estimator from a concurrent estimator
+- :func:`create_parametric_estimator_from_concurrent_estimator`: create a parametric
+  estimator from a concurrent estimator
+- :func:`create_estimator_from_concurrent_estimator`: create an estimator from a
+  concurrent estimator
+- :func:`create_concurrent_estimator_from_estimator`: create a concurrent estimator from
+  an estimator
+- :func:`create_general_estimator_from_estimator`: create a
+  :class:`GeneralQuantumEstimator` from an estimator
+- :func:`create_general_estimator_from_concurrent_estimator`: create a
+  :class:`GeneralQuantumEstimator` from a concurrent estimator
+"""
+
+
 from abc import abstractproperty
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass

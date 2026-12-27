@@ -8,6 +8,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""
+Bit utilities (:mod:`quri_parts.core.utils.bit`)
+================================================
+
+Low-level bit-manipulation helpers for integer bit-strings.
+
+Contents:
+
+- :func:`bit_length`: bit length of an integer
+- :func:`get_bit`: whether the bit at ``index`` is set
+- :func:`different_bit_index`: index of the lowest differing bit
+- :func:`lowest_bit_index`: index of the lowest set bit
+"""
+
+
 from typing import Union
 
 import numpy as np
