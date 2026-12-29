@@ -36,6 +36,7 @@ from quri_parts.qsub.lib.std.control import (
     controlled_sub_resolver,
     register_controlled_resolver,
 )
+from quri_parts.qsub.lib.std.logic import CLIFFORD_T_AND_OPS
 from quri_parts.qsub.namespace import NameSpace
 from quri_parts.qsub.op import Ident, Op, ParameterValidationError
 from quri_parts.qsub.opsub import OpSubDef, opsub
@@ -325,10 +326,6 @@ class TestControlledSub:
             Label,
         ]
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason="The Clifford+T AND puts the aux in |+> gate by gate; follow-up.",
-    )
     def test_expand_clifford_t_and_keeps_aux_measurement_uncontrolled(
         self,
     ) -> None:
@@ -349,6 +346,24 @@ class TestControlledSub:
             X,
             Label,
         ]
+
+    def test_expand_clifford_t_and_on_used_aux_keeps_h_controlled(self) -> None:
+        # The ops compute the AND only on a fresh aux: from |1> they leave it in a
+        # superposition, so the H before M needs the control.
+        F = Op.from_qubit_count(Ident(NameSpace("test"), "F"), 2)
+        builder = SubBuilder(2)
+        a = builder.add_aux_qubit()
+        builder.add_op(X, (a,))
+        for op, positions in CLIFFORD_T_AND_OPS:
+            builder.add_op(op, tuple((*builder.qubits, a)[pos] for pos in positions))
+        builder.add_op(H, (a,))
+        builder.add_op(M, (a,), (builder.add_aux_register(),))
+        repository = SimpleSubRepository()
+        repository.register_sub(F, builder.build())
+
+        sub = controlled_sub_resolver(Controlled(F), repository)
+        assert sub
+        assert [o for o, _, _ in sub.operations][-2:] == [Controlled(H), M]
 
     def test_expand_hadamard_test_keeps_h_controlled(self) -> None:
         # The aux is |+> before the last H, so a bare H changes P(r = 1) from

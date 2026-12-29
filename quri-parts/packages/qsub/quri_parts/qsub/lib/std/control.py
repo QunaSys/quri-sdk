@@ -56,6 +56,7 @@ from . import NS
 from .cnot import CNOT
 from .conditional import Cbz, Label
 from .cz import CZ
+from .logic import CLIFFORD_T_AND_OPS
 from .measure import M
 from .rotation import RX, RY, RZ, Phase
 from .single_clifford import H, S, Sdag, SqrtX, SqrtXdag, SqrtY, SqrtYdag, X, Y, Z
@@ -127,6 +128,23 @@ def _keeps_basis_state(o: Op, pos: int) -> bool:
     return pos < control_bits or _keeps_basis_state(target_op, pos - control_bits)
 
 
+def _computes_clifford_t_and(target_sub: Sub, end: int, aux: Qubit) -> bool:
+    """Return whether the ops up to index ``end`` compute a Clifford+T AND into
+    ``aux``, which no op used before."""
+    start = end + 1 - len(CLIFFORD_T_AND_OPS)
+    if start < 0 or any(aux in qs for _, qs, _ in target_sub.operations[:start]):
+        return False
+    block = target_sub.operations[start : end + 1]
+    if [o for o, _, _ in block] != [o for o, _ in CLIFFORD_T_AND_OPS]:
+        return False
+    # The first qubits of the first two CNOTs are the inputs of the AND.
+    and_qubits = (block[4][1][0], block[2][1][0], aux)
+    return all(
+        qs == tuple(and_qubits[pos] for pos in positions)
+        for (_, qs, _), (_, positions) in zip(block, CLIFFORD_T_AND_OPS)
+    )
+
+
 def _find_measured_aux_op_indices(target_sub: Sub) -> set[int]:
     """Find the ops of a measured AND uncompute that a control must leave bare.
 
@@ -174,6 +192,9 @@ def _find_measured_aux_op_indices(target_sub: Sub) -> set[int]:
         )
         # M leaves its qubit in the basis state |r>.
         if o == M and qs[0] in aux_qubits:
+            basis_aux.add(qs[0])
+        # The Clifford+T AND leaves the basis states gate by gate, but ends in one.
+        if o == Sdag and _computes_clifford_t_and(target_sub, op_idx, qs[0]):
             basis_aux.add(qs[0])
     return indices
 
