@@ -25,6 +25,7 @@ Contents:
 from contextlib import contextmanager
 from typing import Generator
 
+from quri_parts.qsub.op import Op
 from quri_parts.qsub.qubit import Qubit
 from quri_parts.qsub.sub import SubBuilder
 
@@ -47,6 +48,22 @@ def scoped_and(
     builder.add_op(Toffoli, (i0, i1, a))
 
 
+#: Ops of the Clifford+T AND with their positions in ``(i0, i1, a)``. They map ``a``
+#: from :math:`|0\rangle` to the AND of ``i0`` and ``i1``.
+CLIFFORD_T_AND_OPS: tuple[tuple[Op, tuple[int, ...]], ...] = (
+    (H, (2,)),
+    (T, (2,)),
+    (CNOT, (1, 2)),
+    (Tdag, (2,)),
+    (CNOT, (0, 2)),
+    (T, (2,)),
+    (CNOT, (1, 2)),
+    (Tdag, (2,)),
+    (H, (2,)),
+    (Sdag, (2,)),
+)
+
+
 # https://arxiv.org/abs/1709.06648
 # https://arxiv.org/abs/1805.03662
 @contextmanager
@@ -54,16 +71,9 @@ def scoped_and_clifford_t(
     builder: SubBuilder, i0: Qubit, i1: Qubit
 ) -> Generator[Qubit, None, None]:
     a = builder.add_aux_qubit()  # a is a qubit
-    builder.add_op(H, (a,))
-    builder.add_op(T, (a,))
-    builder.add_op(CNOT, (i1, a))
-    builder.add_op(Tdag, (a,))
-    builder.add_op(CNOT, (i0, a))
-    builder.add_op(T, (a,))
-    builder.add_op(CNOT, (i1, a))
-    builder.add_op(Tdag, (a,))
-    builder.add_op(H, (a,))
-    builder.add_op(Sdag, (a,))
+    qubits = (i0, i1, a)
+    for op, positions in CLIFFORD_T_AND_OPS:
+        builder.add_op(op, tuple(qubits[pos] for pos in positions))
     yield a
     builder.add_op(H, (a,))
     r = builder.add_aux_register()
